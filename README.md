@@ -1,6 +1,6 @@
 # Cash Flow Forecast (v1)
 
-Plain Python, no AI. It answers: *"Starting from today's balance, will I run out of money in the next 30 days?"* The same input always gives the same output, and all math uses `Decimal` so cents are exact.
+It answers: *"Starting from today's balance, will I run out of money in the next 30 days?"* The same input always gives the same output, and all math uses `Decimal` so cents are exact.
 
 ## How it works
 
