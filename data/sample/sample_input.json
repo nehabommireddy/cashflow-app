@@ -1,0 +1,16 @@
+{
+  "as_of": "2026-11-02",
+  "starting_balance": 1800.00,
+  "recurring_bills": [
+    {"id": "bill-1", "name": "Rent", "amount": 1400.00, "frequency": "monthly", "next_due": "2026-11-05"},
+    {"id": "bill-2", "name": "Software subscriptions", "amount": 60.00, "frequency": "monthly", "next_due": "2026-11-10"},
+    {"id": "bill-3", "name": "Phone and internet", "amount": 85.00, "frequency": "monthly", "next_due": "2026-11-15"},
+    {"id": "bill-4", "name": "Health insurance", "amount": 320.00, "frequency": "monthly", "next_due": "2026-11-18"}
+  ],
+  "invoices": [
+    {"id": "inv-11", "client": "Acme Co", "amount": 1800.00, "due_date": "2026-11-12", "status": "unpaid"},
+    {"id": "inv-12", "client": "Brightside Studio", "amount": 2500.00, "due_date": "2026-11-20", "status": "unpaid"},
+    {"id": "inv-13", "client": "Cobalt Labs", "amount": 900.00, "due_date": "2026-11-28", "status": "unpaid"},
+    {"id": "inv-14", "client": "Delta Print", "amount": 1200.00, "due_date": "2026-12-01", "status": "unpaid"}
+  ]
+}
