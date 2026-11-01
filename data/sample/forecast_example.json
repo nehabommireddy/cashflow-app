@@ -1,0 +1,12 @@
+{
+  "daily_balances": [
+    {"date": "2026-11-28", "balance": 1150.00},
+    {"date": "2026-12-01", "balance": 320.00},
+    {"date": "2026-12-03", "balance": -480.00},
+    {"date": "2026-12-05", "balance": -480.00},
+    {"date": "2026-12-08", "balance": 3720.00}
+  ],
+  "lowest_balance": -480.00,
+  "lowest_date": "2026-12-03",
+  "goes_below_zero": true
+}
