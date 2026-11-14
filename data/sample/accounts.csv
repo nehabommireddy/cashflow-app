@@ -1,0 +1,4 @@
+account_id,account_name,balance,currency,balance_datetime
+acct_operating,Operating Checking,19434.51,USD,2026-10-31 23:59:59
+acct_tax,Tax Reserve,4200.00,USD,2026-10-31 23:59:59
+acct_savings,Business Savings,7512.47,USD,2026-10-31 23:59:59
