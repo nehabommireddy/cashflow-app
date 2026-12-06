@@ -33,7 +33,7 @@ function SuggestedQuestions({
 
   if (questions === null) {
     return (
-      <div aria-hidden className={`flex ${compact ? "-mx-1 gap-1.5 overflow-x-auto px-1 py-1 whitespace-nowrap [scrollbar-width:thin]" : "flex-col flex-wrap items-start gap-2"}`}>
+      <div aria-hidden className={`flex ${compact ? "flex-wrap gap-1.5" : "flex-col flex-wrap items-start gap-2"}`}>
         {["w-56", "w-48", "w-64"].map((width) => (
           <span key={width} className={`${compact ? "h-6" : "h-9"} ${width} shrink-0 animate-pulse rounded-full bg-panel`} />
         ))}
@@ -44,10 +44,10 @@ function SuggestedQuestions({
   return (
     <ul
       aria-label="Suggested questions"
-      className={`flex ${compact ? "-mx-1 gap-1.5 overflow-x-auto px-1 py-1 whitespace-nowrap [scrollbar-width:thin]" : "flex-col flex-wrap items-start gap-2"}`}
+      className={`flex ${compact ? "flex-wrap gap-1.5" : "flex-col flex-wrap items-start gap-2"}`}
     >
       {questions.map((question) => (
-        <li key={question} className="shrink-0">
+        <li key={question} className="min-w-0">
           <button
             type="button"
             disabled={disabled}
@@ -70,6 +70,10 @@ export function ChatPanel() {
 
   const questions = summary ? summary.suggested_questions : null;
   const started = messages.length > 0;
+  // Once the conversation is going, offer only the suggestions not asked yet, so the
+  // next one is always in view.
+  const asked = new Set(messages.filter((message) => message.role === "user").map((message) => message.content));
+  const remaining = questions ? questions.filter((question) => !asked.has(question)) : null;
   const canReset = (scenario !== null || started) && !resetting && !asking;
   const canSend = draft.trim() !== "" && !asking;
 
@@ -139,7 +143,9 @@ export function ChatPanel() {
       </div>
 
       <div className="flex shrink-0 flex-col gap-3">
-        {started && <SuggestedQuestions questions={questions} compact disabled={asking} onPick={send} />}
+        {started && (remaining === null || remaining.length > 0) && (
+          <SuggestedQuestions questions={remaining} compact disabled={asking} onPick={send} />
+        )}
         <form
           className="flex gap-2"
           onSubmit={(event) => {

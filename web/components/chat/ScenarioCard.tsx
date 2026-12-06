@@ -14,12 +14,6 @@ function cashOut(runway: Runway): string {
   return longDate(runway.cash_out_date);
 }
 
-/** "−2.4 months" / "+4.7 months": the API's own delta with an explicit sign. */
-function signedMonths(change: number): string {
-  const sign = change < 0 ? "−" : change > 0 ? "+" : "";
-  return `${sign}${months(Math.abs(change))} months`;
-}
-
 function Arrow() {
   return (
     <span aria-hidden className="text-muted">
@@ -29,7 +23,7 @@ function Arrow() {
 }
 
 export function ScenarioCard({ scenario }: { scenario: ScenarioState }) {
-  const { runway_before, runway_after, status_before, status_after, months_change, changes } = scenario;
+  const { runway_before, runway_after, status_before, status_after, changes } = scenario;
   const before = runwayValue(runway_before);
   const after = runwayValue(runway_after);
   const dateBefore = cashOut(runway_before);
@@ -40,11 +34,6 @@ export function ScenarioCard({ scenario }: { scenario: ScenarioState }) {
     <section aria-label="Scenario applied" className="chat-in shrink-0 rounded-card border border-line bg-panel p-4">
       <div className="flex items-baseline justify-between gap-3">
         <p className="text-xs font-medium tracking-wide text-muted uppercase">Runway in this scenario</p>
-        {months_change !== null && (
-          <p key={months_change} className="chat-in money text-sm font-medium text-ink">
-            {signedMonths(months_change)}
-          </p>
-        )}
       </div>
 
       <p className="headline money mt-1.5 flex flex-wrap items-baseline gap-x-2 text-4xl text-ink">

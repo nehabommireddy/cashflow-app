@@ -21,8 +21,8 @@ export function UpcomingCosts({ costs, windowDays }: { costs: UpcomingCost[]; wi
                 key={`${cost.id}-${cost.date}-${i}`}
                 className="grid grid-cols-[minmax(0,1fr)_56px_88px] items-center gap-x-3 py-2.5 text-sm"
               >
-                <span className="flex min-w-0 items-center gap-2">
-                  <span className="truncate text-ink">{cost.name}</span>
+                <span className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
+                  <span className="min-w-0 text-ink">{cost.name}</span>
                   {cost.cost_type === "fixed" ? (
                     <Pill tone="outline">Fixed</Pill>
                   ) : (

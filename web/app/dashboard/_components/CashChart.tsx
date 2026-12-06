@@ -20,9 +20,7 @@ import type { Days, ForecastEvent, ForecastResponse, Series } from "@/lib/types"
 import { Card, SectionHeading } from "./parts";
 
 const DAY_OPTIONS: Days[] = [30, 60, 90];
-const CHART_HEIGHT = 340;
-// Where the plot area ends above the date axis; a label this low moves above its dot.
-const PLOT_BOTTOM = CHART_HEIGHT - 30;
+const CHART_HEIGHT = 300;
 // The red band runs from zero to the bottom of the axis, whatever the axis turns out to be:
 // this is a position far off the chart that gets clipped to the plot, not a figure.
 const FAR_BELOW = -1e12;
@@ -116,42 +114,16 @@ function ChartTooltip({ active, payload }: TooltipContentProps) {
   );
 }
 
-interface LabelBox {
-  viewBox?: { x?: number; y?: number; width?: number; height?: number };
-}
-
-/**
- * Label under a lowest-point dot (a line never runs below its own minimum), anchored away
- * from the nearer side edge and lifted above the dot when it would sit on the date axis.
- */
-function lowestLabel(series: Series, rows: Row[], fill: string) {
-  const index = rows.findIndex((row) => row.date === series.lowest_date);
-  const anchorEnd = index > rows.length * 0.55;
-  const text = `Lowest ${moneyWhole(series.lowest_balance)} · ${shortDate(series.lowest_date)}`;
-
-  return function renderLabel({ viewBox }: LabelBox) {
-    if (!viewBox) return null;
-    const cx = (viewBox.x ?? 0) + (viewBox.width ?? 0) / 2;
-    const cy = (viewBox.y ?? 0) + (viewBox.height ?? 0) / 2;
-    const above = cy + 28 > PLOT_BOTTOM;
-    return (
-      <text
-        x={cx + (anchorEnd ? 2 : -2)}
-        y={cy + (above ? -12 : 20)}
-        textAnchor={anchorEnd ? "end" : "start"}
-        fontSize={12}
-        fontWeight={500}
-        fill={fill}
-        stroke="#ffffff"
-        strokeWidth={5}
-        strokeLinejoin="round"
-        paintOrder="stroke"
-        className="money"
-      >
-        {text}
-      </text>
-    );
-  };
+function LowestNote({ swatch, name, series }: { swatch: string; name: string; series: Series }) {
+  return (
+    <span className="inline-flex items-center gap-2">
+      <span aria-hidden className={`h-2 w-2 rounded-full ${swatch}`} />
+      <span className="text-muted">{name} lowest</span>
+      <span className="money text-ink">
+        {moneyWhole(series.lowest_balance)} · {shortDate(series.lowest_date)}
+      </span>
+    </span>
+  );
 }
 
 function DaysToggle() {
@@ -218,9 +190,14 @@ export function CashChart({ forecast }: { forecast: ForecastResponse }) {
         </div>
       </div>
 
-      <div className="mt-5" style={{ height: CHART_HEIGHT }}>
+      <p className="mt-2 flex flex-wrap gap-x-6 gap-y-1 text-sm">
+        <LowestNote swatch="bg-chart-baseline" name={scenario ? "Baseline" : "Balance"} series={baseline} />
+        {scenario ? <LowestNote swatch="bg-chart-scenario" name="Scenario" series={scenario} /> : null}
+      </p>
+
+      <div className="mt-3" style={{ height: CHART_HEIGHT }}>
         <ResponsiveContainer width="100%" height="100%" initialDimension={{ width: 880, height: CHART_HEIGHT }}>
-          <LineChart data={rows} margin={{ top: 24, right: 16, bottom: 0, left: 0 }} accessibilityLayer>
+          <LineChart data={rows} margin={{ top: 8, right: 16, bottom: 0, left: 0 }} accessibilityLayer>
             <CartesianGrid stroke={GRID} strokeWidth={1} vertical={false} />
             <XAxis
               dataKey="date"
@@ -273,7 +250,7 @@ export function CashChart({ forecast }: { forecast: ForecastResponse }) {
                 dot={false}
                 activeDot={{ r: 4, fill: SCENARIO, stroke: "#ffffff", strokeWidth: 2 }}
                 isAnimationActive={settledKey !== scenarioKey}
-                animationDuration={400}
+                animationDuration={250}
                 animationEasing="ease-out"
                 onAnimationEnd={() => setSettledKey(scenarioKey)}
               />
@@ -286,7 +263,6 @@ export function CashChart({ forecast }: { forecast: ForecastResponse }) {
               fill={BASELINE}
               stroke="#ffffff"
               strokeWidth={2}
-              label={lowestLabel(baseline, rows, BASELINE)}
             />
             {scenario ? (
               <ReferenceDot
@@ -296,7 +272,6 @@ export function CashChart({ forecast }: { forecast: ForecastResponse }) {
                 fill={SCENARIO}
                 stroke="#ffffff"
                 strokeWidth={2}
-                label={lowestLabel(scenario, rows, SCENARIO)}
               />
             ) : null}
           </LineChart>

@@ -20,7 +20,6 @@ function Answer({ message }: { message: ChatMessage }) {
               {response.change.label}
             </span>
           )}
-          <span className="text-[11px] text-muted">{response.source === "fallback" ? "rules" : "model"}</span>
         </div>
       )}
     </li>

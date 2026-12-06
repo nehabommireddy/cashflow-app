@@ -76,12 +76,12 @@ export function RunwayHero({ summary }: { summary: Summary }) {
   return (
     <section aria-label="Runway" className="grid grid-cols-[minmax(0,1fr)_auto] items-end gap-x-12 gap-y-6">
       <div className="min-w-0">
-        <div className="flex h-7 items-center gap-3">
+        <div className="flex min-h-7 flex-wrap items-center gap-x-3 gap-y-1">
           <span className="text-sm font-medium text-muted">Runway</span>
           {scenario ? (
             <>
               <Pill tone="dark">Scenario</Pill>
-              <span className="min-w-0 truncate text-sm text-muted">
+              <span className="min-w-0 text-sm text-muted">
                 {scenario.changes.map((change) => change.label).join(" + ")}
               </span>
             </>

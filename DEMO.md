@@ -47,8 +47,8 @@ and how long is our runway. Money we hold for customers never counts."
 Point at the two demo datasets and the upload option (three CSVs, row preview, tag each
 account as operating or customer funds).
 
-**0:25 Load the danger dataset.** Click the card described as "A held payout and rising
-vendor fees."
+**0:25 Load the danger dataset.** On the card described as "A held payout and rising
+vendor fees", click **Open forecast**.
 
 **0:35 The warning.** The dashboard opens on **4.3 months of runway**, status **Urgent**,
 cash runs out **Apr 16, 2027**.
@@ -56,7 +56,8 @@ cash runs out **Apr 16, 2027**.
 shown, and it is not counted."
 Point at the accounts strip.
 
-**1:00 Why.** Scroll to the chart and the two lists.
+**1:00 Why.** The chart sits right under the runway number; the two lists are further
+down.
 "Our main processor usually pays about four days late, so the forecast already expects
 that. One large payout is being held until mid January. And the usage-based vendor fees
 are climbing every month." Toggle 30 / 60 / 90 days; the lowest point is marked.
@@ -94,7 +95,7 @@ safe (20.4 months).
 - **Real:** every dollar figure and date. They come from the team's forecast, runway,
   scenario and late-payout code, called as is.
 - **Standing in:** the question-to-change step. With no model key on the machine, `/ask`
-  uses built-in rules (answers are tagged "rules"). With a key and `langchain` installed
+  uses built-in rules. With a key and `langchain` installed
   it calls the team's translator and explainer for the two change types they support.
 - **Standing in:** the CSV loader. `src/api/adapter.py` maps uploaded CSVs to the
   forecast's input until the team's loader exists.

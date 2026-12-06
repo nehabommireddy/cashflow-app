@@ -12,7 +12,10 @@ import { UpcomingCosts } from "./UpcomingCosts";
 import { UpcomingPayouts } from "./UpcomingPayouts";
 
 export function Dashboard() {
-  const { summary, forecast, scenario, error, refresh } = useForecast();
+  const { summary, forecast, scenario, messages, error, refresh } = useForecast();
+  // The explanation of the scenario on screen: the latest answer that applied a change.
+  const scenarioText =
+    [...messages].reverse().find((message) => message.response?.understood)?.content ?? null;
   const retry = () => void refresh();
 
   const noDataset = error?.code === "no_dataset";
@@ -30,12 +33,12 @@ export function Dashboard() {
         <div className="mx-auto grid w-full max-w-[1440px] grid-cols-1 gap-8 px-8 py-6 lg:grid-cols-[minmax(0,1fr)_400px]">
           <main className="min-w-0 pb-16 pt-4">
             {ready ? (
-              <div className="flex flex-col gap-10">
+              <div className="flex flex-col gap-8">
                 {error ? <ErrorBanner message={error.message} onRetry={retry} /> : null}
                 <RunwayHero summary={summary} />
-                <SummaryPanel summary={summary} scenarioShown={scenario !== null} />
-                <AccountsStrip accounts={summary.accounts} />
                 <CashChart forecast={forecast} />
+                <SummaryPanel summary={summary} scenario={scenario} scenarioText={scenarioText} />
+                <AccountsStrip accounts={summary.accounts} />
                 <div className="grid grid-cols-1 items-start gap-6 xl:grid-cols-2">
                   <UpcomingPayouts payouts={summary.upcoming_payouts} windowDays={summary.upcoming_window_days} />
                   <UpcomingCosts costs={summary.upcoming_costs} windowDays={summary.upcoming_window_days} />
