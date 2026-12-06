@@ -1,0 +1,10 @@
+# API for the cash flow demo. Install: pip install -r src/api/requirements.txt
+fastapi>=0.110
+uvicorn[standard]>=0.27
+python-multipart>=0.0.9
+pydantic>=2.5
+httpx>=0.26
+pytest>=8.0
+# Optional, only needed for the live model path of /ask (the built-in rules work without them):
+# langchain
+# langchain-anthropic

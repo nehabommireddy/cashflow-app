@@ -1,0 +1,1102 @@
+{
+ "account_id": "acct_operating",
+ "currency": "USD",
+ "as_of": "2026-12-05",
+ "starting_balance": 900000.0,
+ "recurring_bills": [
+  {
+   "id": "payroll",
+   "name": "Payroll",
+   "amount": 30000,
+   "frequency": "biweekly",
+   "next_due": "2026-12-11",
+   "category": "fixed"
+  },
+  {
+   "id": "rent",
+   "name": "Office lease",
+   "amount": 9500,
+   "frequency": "monthly",
+   "next_due": "2027-01-01",
+   "category": "fixed"
+  },
+  {
+   "id": "kyc-2026-12",
+   "name": "Veridian KYC checks",
+   "amount": 21000.0,
+   "frequency": "one_time",
+   "next_due": "2026-12-10",
+   "category": "usage"
+  },
+  {
+   "id": "kyc-2027-01",
+   "name": "Veridian KYC checks",
+   "amount": 21000.0,
+   "frequency": "one_time",
+   "next_due": "2027-01-10",
+   "category": "usage"
+  },
+  {
+   "id": "kyc-2027-02",
+   "name": "Veridian KYC checks",
+   "amount": 21000.0,
+   "frequency": "one_time",
+   "next_due": "2027-02-10",
+   "category": "usage"
+  },
+  {
+   "id": "kyc-2027-03",
+   "name": "Veridian KYC checks",
+   "amount": 21000.0,
+   "frequency": "one_time",
+   "next_due": "2027-03-10",
+   "category": "usage"
+  },
+  {
+   "id": "kyc-2027-04",
+   "name": "Veridian KYC checks",
+   "amount": 21000.0,
+   "frequency": "one_time",
+   "next_due": "2027-04-10",
+   "category": "usage"
+  },
+  {
+   "id": "kyc-2027-05",
+   "name": "Veridian KYC checks",
+   "amount": 21000.0,
+   "frequency": "one_time",
+   "next_due": "2027-05-10",
+   "category": "usage"
+  },
+  {
+   "id": "kyc-2027-06",
+   "name": "Veridian KYC checks",
+   "amount": 21000.0,
+   "frequency": "one_time",
+   "next_due": "2027-06-10",
+   "category": "usage"
+  },
+  {
+   "id": "kyc-2027-07",
+   "name": "Veridian KYC checks",
+   "amount": 21000.0,
+   "frequency": "one_time",
+   "next_due": "2027-07-10",
+   "category": "usage"
+  },
+  {
+   "id": "kyc-2027-08",
+   "name": "Veridian KYC checks",
+   "amount": 21000.0,
+   "frequency": "one_time",
+   "next_due": "2027-08-10",
+   "category": "usage"
+  },
+  {
+   "id": "kyc-2027-09",
+   "name": "Veridian KYC checks",
+   "amount": 21000.0,
+   "frequency": "one_time",
+   "next_due": "2027-09-10",
+   "category": "usage"
+  },
+  {
+   "id": "kyc-2027-10",
+   "name": "Veridian KYC checks",
+   "amount": 21000.0,
+   "frequency": "one_time",
+   "next_due": "2027-10-10",
+   "category": "usage"
+  },
+  {
+   "id": "kyc-2027-11",
+   "name": "Veridian KYC checks",
+   "amount": 21000.0,
+   "frequency": "one_time",
+   "next_due": "2027-11-10",
+   "category": "usage"
+  },
+  {
+   "id": "kyc-2027-12",
+   "name": "Veridian KYC checks",
+   "amount": 21000.0,
+   "frequency": "one_time",
+   "next_due": "2027-12-10",
+   "category": "usage"
+  },
+  {
+   "id": "kyc-2028-01",
+   "name": "Veridian KYC checks",
+   "amount": 21000.0,
+   "frequency": "one_time",
+   "next_due": "2028-01-10",
+   "category": "usage"
+  },
+  {
+   "id": "kyc-2028-02",
+   "name": "Veridian KYC checks",
+   "amount": 21000.0,
+   "frequency": "one_time",
+   "next_due": "2028-02-10",
+   "category": "usage"
+  },
+  {
+   "id": "kyc-2028-03",
+   "name": "Veridian KYC checks",
+   "amount": 21000.0,
+   "frequency": "one_time",
+   "next_due": "2028-03-10",
+   "category": "usage"
+  },
+  {
+   "id": "kyc-2028-04",
+   "name": "Veridian KYC checks",
+   "amount": 21000.0,
+   "frequency": "one_time",
+   "next_due": "2028-04-10",
+   "category": "usage"
+  },
+  {
+   "id": "kyc-2028-05",
+   "name": "Veridian KYC checks",
+   "amount": 21000.0,
+   "frequency": "one_time",
+   "next_due": "2028-05-10",
+   "category": "usage"
+  },
+  {
+   "id": "kyc-2028-06",
+   "name": "Veridian KYC checks",
+   "amount": 21000.0,
+   "frequency": "one_time",
+   "next_due": "2028-06-10",
+   "category": "usage"
+  },
+  {
+   "id": "kyc-2028-07",
+   "name": "Veridian KYC checks",
+   "amount": 21000.0,
+   "frequency": "one_time",
+   "next_due": "2028-07-10",
+   "category": "usage"
+  },
+  {
+   "id": "kyc-2028-08",
+   "name": "Veridian KYC checks",
+   "amount": 21000.0,
+   "frequency": "one_time",
+   "next_due": "2028-08-10",
+   "category": "usage"
+  },
+  {
+   "id": "kyc-2028-09",
+   "name": "Veridian KYC checks",
+   "amount": 21000.0,
+   "frequency": "one_time",
+   "next_due": "2028-09-10",
+   "category": "usage"
+  },
+  {
+   "id": "kyc-2028-10",
+   "name": "Veridian KYC checks",
+   "amount": 21000.0,
+   "frequency": "one_time",
+   "next_due": "2028-10-10",
+   "category": "usage"
+  },
+  {
+   "id": "kyc-2028-11",
+   "name": "Veridian KYC checks",
+   "amount": 21000.0,
+   "frequency": "one_time",
+   "next_due": "2028-11-10",
+   "category": "usage"
+  }
+ ],
+ "invoices": [],
+ "payouts": [
+  {
+   "id": "po-ng-1009",
+   "source": "Northgate Payments",
+   "amount": 19400.0,
+   "scheduled_date": "2026-10-09",
+   "status": "received",
+   "paid_date": "2026-10-09"
+  },
+  {
+   "id": "po-ng-1016",
+   "source": "Northgate Payments",
+   "amount": 19400.0,
+   "scheduled_date": "2026-10-16",
+   "status": "received",
+   "paid_date": "2026-10-16"
+  },
+  {
+   "id": "po-ng-1023",
+   "source": "Northgate Payments",
+   "amount": 19400.0,
+   "scheduled_date": "2026-10-23",
+   "status": "received",
+   "paid_date": "2026-10-23"
+  },
+  {
+   "id": "po-ng-1030",
+   "source": "Northgate Payments",
+   "amount": 19400.0,
+   "scheduled_date": "2026-10-30",
+   "status": "received",
+   "paid_date": "2026-10-30"
+  },
+  {
+   "id": "po-ng-1106",
+   "source": "Northgate Payments",
+   "amount": 19400.0,
+   "scheduled_date": "2026-11-06",
+   "status": "received",
+   "paid_date": "2026-11-06"
+  },
+  {
+   "id": "po-ng-1113",
+   "source": "Northgate Payments",
+   "amount": 19400.0,
+   "scheduled_date": "2026-11-13",
+   "status": "received",
+   "paid_date": "2026-11-13"
+  },
+  {
+   "id": "po-ng-1120",
+   "source": "Northgate Payments",
+   "amount": 19400.0,
+   "scheduled_date": "2026-11-20",
+   "status": "received",
+   "paid_date": "2026-11-20"
+  },
+  {
+   "id": "po-ng-1127",
+   "source": "Northgate Payments",
+   "amount": 19400.0,
+   "scheduled_date": "2026-11-27",
+   "status": "received",
+   "paid_date": "2026-11-27"
+  },
+  {
+   "id": "po-ng-261211",
+   "source": "Northgate Payments",
+   "amount": 19400.0,
+   "scheduled_date": "2026-12-11",
+   "status": "scheduled"
+  },
+  {
+   "id": "po-ng-261218",
+   "source": "Northgate Payments",
+   "amount": 19400.0,
+   "scheduled_date": "2026-12-18",
+   "status": "scheduled"
+  },
+  {
+   "id": "po-ng-261225",
+   "source": "Northgate Payments",
+   "amount": 19400.0,
+   "scheduled_date": "2026-12-25",
+   "status": "scheduled"
+  },
+  {
+   "id": "po-ng-270101",
+   "source": "Northgate Payments",
+   "amount": 19400.0,
+   "scheduled_date": "2027-01-01",
+   "status": "scheduled"
+  },
+  {
+   "id": "po-ng-270108",
+   "source": "Northgate Payments",
+   "amount": 19400.0,
+   "scheduled_date": "2027-01-08",
+   "status": "scheduled"
+  },
+  {
+   "id": "po-ng-270115",
+   "source": "Northgate Payments",
+   "amount": 19400.0,
+   "scheduled_date": "2027-01-15",
+   "status": "scheduled"
+  },
+  {
+   "id": "po-ng-270122",
+   "source": "Northgate Payments",
+   "amount": 19400.0,
+   "scheduled_date": "2027-01-22",
+   "status": "scheduled"
+  },
+  {
+   "id": "po-ng-270129",
+   "source": "Northgate Payments",
+   "amount": 19400.0,
+   "scheduled_date": "2027-01-29",
+   "status": "scheduled"
+  },
+  {
+   "id": "po-ng-270205",
+   "source": "Northgate Payments",
+   "amount": 19400.0,
+   "scheduled_date": "2027-02-05",
+   "status": "scheduled"
+  },
+  {
+   "id": "po-ng-270212",
+   "source": "Northgate Payments",
+   "amount": 19400.0,
+   "scheduled_date": "2027-02-12",
+   "status": "scheduled"
+  },
+  {
+   "id": "po-ng-270219",
+   "source": "Northgate Payments",
+   "amount": 19400.0,
+   "scheduled_date": "2027-02-19",
+   "status": "scheduled"
+  },
+  {
+   "id": "po-ng-270226",
+   "source": "Northgate Payments",
+   "amount": 19400.0,
+   "scheduled_date": "2027-02-26",
+   "status": "scheduled"
+  },
+  {
+   "id": "po-ng-270305",
+   "source": "Northgate Payments",
+   "amount": 19400.0,
+   "scheduled_date": "2027-03-05",
+   "status": "scheduled"
+  },
+  {
+   "id": "po-ng-270312",
+   "source": "Northgate Payments",
+   "amount": 19400.0,
+   "scheduled_date": "2027-03-12",
+   "status": "scheduled"
+  },
+  {
+   "id": "po-ng-270319",
+   "source": "Northgate Payments",
+   "amount": 19400.0,
+   "scheduled_date": "2027-03-19",
+   "status": "scheduled"
+  },
+  {
+   "id": "po-ng-270326",
+   "source": "Northgate Payments",
+   "amount": 19400.0,
+   "scheduled_date": "2027-03-26",
+   "status": "scheduled"
+  },
+  {
+   "id": "po-ng-270402",
+   "source": "Northgate Payments",
+   "amount": 19400.0,
+   "scheduled_date": "2027-04-02",
+   "status": "scheduled"
+  },
+  {
+   "id": "po-ng-270409",
+   "source": "Northgate Payments",
+   "amount": 19400.0,
+   "scheduled_date": "2027-04-09",
+   "status": "scheduled"
+  },
+  {
+   "id": "po-ng-270416",
+   "source": "Northgate Payments",
+   "amount": 19400.0,
+   "scheduled_date": "2027-04-16",
+   "status": "scheduled"
+  },
+  {
+   "id": "po-ng-270423",
+   "source": "Northgate Payments",
+   "amount": 19400.0,
+   "scheduled_date": "2027-04-23",
+   "status": "scheduled"
+  },
+  {
+   "id": "po-ng-270430",
+   "source": "Northgate Payments",
+   "amount": 19400.0,
+   "scheduled_date": "2027-04-30",
+   "status": "scheduled"
+  },
+  {
+   "id": "po-ng-270507",
+   "source": "Northgate Payments",
+   "amount": 19400.0,
+   "scheduled_date": "2027-05-07",
+   "status": "scheduled"
+  },
+  {
+   "id": "po-ng-270514",
+   "source": "Northgate Payments",
+   "amount": 19400.0,
+   "scheduled_date": "2027-05-14",
+   "status": "scheduled"
+  },
+  {
+   "id": "po-ng-270521",
+   "source": "Northgate Payments",
+   "amount": 19400.0,
+   "scheduled_date": "2027-05-21",
+   "status": "scheduled"
+  },
+  {
+   "id": "po-ng-270528",
+   "source": "Northgate Payments",
+   "amount": 19400.0,
+   "scheduled_date": "2027-05-28",
+   "status": "scheduled"
+  },
+  {
+   "id": "po-ng-270604",
+   "source": "Northgate Payments",
+   "amount": 19400.0,
+   "scheduled_date": "2027-06-04",
+   "status": "scheduled"
+  },
+  {
+   "id": "po-ng-270611",
+   "source": "Northgate Payments",
+   "amount": 19400.0,
+   "scheduled_date": "2027-06-11",
+   "status": "scheduled"
+  },
+  {
+   "id": "po-ng-270618",
+   "source": "Northgate Payments",
+   "amount": 19400.0,
+   "scheduled_date": "2027-06-18",
+   "status": "scheduled"
+  },
+  {
+   "id": "po-ng-270625",
+   "source": "Northgate Payments",
+   "amount": 19400.0,
+   "scheduled_date": "2027-06-25",
+   "status": "scheduled"
+  },
+  {
+   "id": "po-ng-270702",
+   "source": "Northgate Payments",
+   "amount": 19400.0,
+   "scheduled_date": "2027-07-02",
+   "status": "scheduled"
+  },
+  {
+   "id": "po-ng-270709",
+   "source": "Northgate Payments",
+   "amount": 19400.0,
+   "scheduled_date": "2027-07-09",
+   "status": "scheduled"
+  },
+  {
+   "id": "po-ng-270716",
+   "source": "Northgate Payments",
+   "amount": 19400.0,
+   "scheduled_date": "2027-07-16",
+   "status": "scheduled"
+  },
+  {
+   "id": "po-ng-270723",
+   "source": "Northgate Payments",
+   "amount": 19400.0,
+   "scheduled_date": "2027-07-23",
+   "status": "scheduled"
+  },
+  {
+   "id": "po-ng-270730",
+   "source": "Northgate Payments",
+   "amount": 19400.0,
+   "scheduled_date": "2027-07-30",
+   "status": "scheduled"
+  },
+  {
+   "id": "po-ng-270806",
+   "source": "Northgate Payments",
+   "amount": 19400.0,
+   "scheduled_date": "2027-08-06",
+   "status": "scheduled"
+  },
+  {
+   "id": "po-ng-270813",
+   "source": "Northgate Payments",
+   "amount": 19400.0,
+   "scheduled_date": "2027-08-13",
+   "status": "scheduled"
+  },
+  {
+   "id": "po-ng-270820",
+   "source": "Northgate Payments",
+   "amount": 19400.0,
+   "scheduled_date": "2027-08-20",
+   "status": "scheduled"
+  },
+  {
+   "id": "po-ng-270827",
+   "source": "Northgate Payments",
+   "amount": 19400.0,
+   "scheduled_date": "2027-08-27",
+   "status": "scheduled"
+  },
+  {
+   "id": "po-ng-270903",
+   "source": "Northgate Payments",
+   "amount": 19400.0,
+   "scheduled_date": "2027-09-03",
+   "status": "scheduled"
+  },
+  {
+   "id": "po-ng-270910",
+   "source": "Northgate Payments",
+   "amount": 19400.0,
+   "scheduled_date": "2027-09-10",
+   "status": "scheduled"
+  },
+  {
+   "id": "po-ng-270917",
+   "source": "Northgate Payments",
+   "amount": 19400.0,
+   "scheduled_date": "2027-09-17",
+   "status": "scheduled"
+  },
+  {
+   "id": "po-ng-270924",
+   "source": "Northgate Payments",
+   "amount": 19400.0,
+   "scheduled_date": "2027-09-24",
+   "status": "scheduled"
+  },
+  {
+   "id": "po-ng-271001",
+   "source": "Northgate Payments",
+   "amount": 19400.0,
+   "scheduled_date": "2027-10-01",
+   "status": "scheduled"
+  },
+  {
+   "id": "po-ng-271008",
+   "source": "Northgate Payments",
+   "amount": 19400.0,
+   "scheduled_date": "2027-10-08",
+   "status": "scheduled"
+  },
+  {
+   "id": "po-ng-271015",
+   "source": "Northgate Payments",
+   "amount": 19400.0,
+   "scheduled_date": "2027-10-15",
+   "status": "scheduled"
+  },
+  {
+   "id": "po-ng-271022",
+   "source": "Northgate Payments",
+   "amount": 19400.0,
+   "scheduled_date": "2027-10-22",
+   "status": "scheduled"
+  },
+  {
+   "id": "po-ng-271029",
+   "source": "Northgate Payments",
+   "amount": 19400.0,
+   "scheduled_date": "2027-10-29",
+   "status": "scheduled"
+  },
+  {
+   "id": "po-ng-271105",
+   "source": "Northgate Payments",
+   "amount": 19400.0,
+   "scheduled_date": "2027-11-05",
+   "status": "scheduled"
+  },
+  {
+   "id": "po-ng-271112",
+   "source": "Northgate Payments",
+   "amount": 19400.0,
+   "scheduled_date": "2027-11-12",
+   "status": "scheduled"
+  },
+  {
+   "id": "po-ng-271119",
+   "source": "Northgate Payments",
+   "amount": 19400.0,
+   "scheduled_date": "2027-11-19",
+   "status": "scheduled"
+  },
+  {
+   "id": "po-ng-271126",
+   "source": "Northgate Payments",
+   "amount": 19400.0,
+   "scheduled_date": "2027-11-26",
+   "status": "scheduled"
+  },
+  {
+   "id": "po-ng-271203",
+   "source": "Northgate Payments",
+   "amount": 19400.0,
+   "scheduled_date": "2027-12-03",
+   "status": "scheduled"
+  },
+  {
+   "id": "po-ng-271210",
+   "source": "Northgate Payments",
+   "amount": 19400.0,
+   "scheduled_date": "2027-12-10",
+   "status": "scheduled"
+  },
+  {
+   "id": "po-ng-271217",
+   "source": "Northgate Payments",
+   "amount": 19400.0,
+   "scheduled_date": "2027-12-17",
+   "status": "scheduled"
+  },
+  {
+   "id": "po-ng-271224",
+   "source": "Northgate Payments",
+   "amount": 19400.0,
+   "scheduled_date": "2027-12-24",
+   "status": "scheduled"
+  },
+  {
+   "id": "po-ng-271231",
+   "source": "Northgate Payments",
+   "amount": 19400.0,
+   "scheduled_date": "2027-12-31",
+   "status": "scheduled"
+  },
+  {
+   "id": "po-ng-280107",
+   "source": "Northgate Payments",
+   "amount": 19400.0,
+   "scheduled_date": "2028-01-07",
+   "status": "scheduled"
+  },
+  {
+   "id": "po-ng-280114",
+   "source": "Northgate Payments",
+   "amount": 19400.0,
+   "scheduled_date": "2028-01-14",
+   "status": "scheduled"
+  },
+  {
+   "id": "po-ng-280121",
+   "source": "Northgate Payments",
+   "amount": 19400.0,
+   "scheduled_date": "2028-01-21",
+   "status": "scheduled"
+  },
+  {
+   "id": "po-ng-280128",
+   "source": "Northgate Payments",
+   "amount": 19400.0,
+   "scheduled_date": "2028-01-28",
+   "status": "scheduled"
+  },
+  {
+   "id": "po-ng-280204",
+   "source": "Northgate Payments",
+   "amount": 19400.0,
+   "scheduled_date": "2028-02-04",
+   "status": "scheduled"
+  },
+  {
+   "id": "po-ng-280211",
+   "source": "Northgate Payments",
+   "amount": 19400.0,
+   "scheduled_date": "2028-02-11",
+   "status": "scheduled"
+  },
+  {
+   "id": "po-ng-280218",
+   "source": "Northgate Payments",
+   "amount": 19400.0,
+   "scheduled_date": "2028-02-18",
+   "status": "scheduled"
+  },
+  {
+   "id": "po-ng-280225",
+   "source": "Northgate Payments",
+   "amount": 19400.0,
+   "scheduled_date": "2028-02-25",
+   "status": "scheduled"
+  },
+  {
+   "id": "po-ng-280303",
+   "source": "Northgate Payments",
+   "amount": 19400.0,
+   "scheduled_date": "2028-03-03",
+   "status": "scheduled"
+  },
+  {
+   "id": "po-ng-280310",
+   "source": "Northgate Payments",
+   "amount": 19400.0,
+   "scheduled_date": "2028-03-10",
+   "status": "scheduled"
+  },
+  {
+   "id": "po-ng-280317",
+   "source": "Northgate Payments",
+   "amount": 19400.0,
+   "scheduled_date": "2028-03-17",
+   "status": "scheduled"
+  },
+  {
+   "id": "po-ng-280324",
+   "source": "Northgate Payments",
+   "amount": 19400.0,
+   "scheduled_date": "2028-03-24",
+   "status": "scheduled"
+  },
+  {
+   "id": "po-ng-280331",
+   "source": "Northgate Payments",
+   "amount": 19400.0,
+   "scheduled_date": "2028-03-31",
+   "status": "scheduled"
+  },
+  {
+   "id": "po-ng-280407",
+   "source": "Northgate Payments",
+   "amount": 19400.0,
+   "scheduled_date": "2028-04-07",
+   "status": "scheduled"
+  },
+  {
+   "id": "po-ng-280414",
+   "source": "Northgate Payments",
+   "amount": 19400.0,
+   "scheduled_date": "2028-04-14",
+   "status": "scheduled"
+  },
+  {
+   "id": "po-ng-280421",
+   "source": "Northgate Payments",
+   "amount": 19400.0,
+   "scheduled_date": "2028-04-21",
+   "status": "scheduled"
+  },
+  {
+   "id": "po-ng-280428",
+   "source": "Northgate Payments",
+   "amount": 19400.0,
+   "scheduled_date": "2028-04-28",
+   "status": "scheduled"
+  },
+  {
+   "id": "po-ng-280505",
+   "source": "Northgate Payments",
+   "amount": 19400.0,
+   "scheduled_date": "2028-05-05",
+   "status": "scheduled"
+  },
+  {
+   "id": "po-ng-280512",
+   "source": "Northgate Payments",
+   "amount": 19400.0,
+   "scheduled_date": "2028-05-12",
+   "status": "scheduled"
+  },
+  {
+   "id": "po-ng-280519",
+   "source": "Northgate Payments",
+   "amount": 19400.0,
+   "scheduled_date": "2028-05-19",
+   "status": "scheduled"
+  },
+  {
+   "id": "po-ng-280526",
+   "source": "Northgate Payments",
+   "amount": 19400.0,
+   "scheduled_date": "2028-05-26",
+   "status": "scheduled"
+  },
+  {
+   "id": "po-ng-280602",
+   "source": "Northgate Payments",
+   "amount": 19400.0,
+   "scheduled_date": "2028-06-02",
+   "status": "scheduled"
+  },
+  {
+   "id": "po-ng-280609",
+   "source": "Northgate Payments",
+   "amount": 19400.0,
+   "scheduled_date": "2028-06-09",
+   "status": "scheduled"
+  },
+  {
+   "id": "po-ng-280616",
+   "source": "Northgate Payments",
+   "amount": 19400.0,
+   "scheduled_date": "2028-06-16",
+   "status": "scheduled"
+  },
+  {
+   "id": "po-ng-280623",
+   "source": "Northgate Payments",
+   "amount": 19400.0,
+   "scheduled_date": "2028-06-23",
+   "status": "scheduled"
+  },
+  {
+   "id": "po-ng-280630",
+   "source": "Northgate Payments",
+   "amount": 19400.0,
+   "scheduled_date": "2028-06-30",
+   "status": "scheduled"
+  },
+  {
+   "id": "po-ng-280707",
+   "source": "Northgate Payments",
+   "amount": 19400.0,
+   "scheduled_date": "2028-07-07",
+   "status": "scheduled"
+  },
+  {
+   "id": "po-ng-280714",
+   "source": "Northgate Payments",
+   "amount": 19400.0,
+   "scheduled_date": "2028-07-14",
+   "status": "scheduled"
+  },
+  {
+   "id": "po-ng-280721",
+   "source": "Northgate Payments",
+   "amount": 19400.0,
+   "scheduled_date": "2028-07-21",
+   "status": "scheduled"
+  },
+  {
+   "id": "po-ng-280728",
+   "source": "Northgate Payments",
+   "amount": 19400.0,
+   "scheduled_date": "2028-07-28",
+   "status": "scheduled"
+  },
+  {
+   "id": "po-ng-280804",
+   "source": "Northgate Payments",
+   "amount": 19400.0,
+   "scheduled_date": "2028-08-04",
+   "status": "scheduled"
+  },
+  {
+   "id": "po-ng-280811",
+   "source": "Northgate Payments",
+   "amount": 19400.0,
+   "scheduled_date": "2028-08-11",
+   "status": "scheduled"
+  },
+  {
+   "id": "po-ng-280818",
+   "source": "Northgate Payments",
+   "amount": 19400.0,
+   "scheduled_date": "2028-08-18",
+   "status": "scheduled"
+  },
+  {
+   "id": "po-ng-280825",
+   "source": "Northgate Payments",
+   "amount": 19400.0,
+   "scheduled_date": "2028-08-25",
+   "status": "scheduled"
+  },
+  {
+   "id": "po-ng-280901",
+   "source": "Northgate Payments",
+   "amount": 19400.0,
+   "scheduled_date": "2028-09-01",
+   "status": "scheduled"
+  },
+  {
+   "id": "po-ng-280908",
+   "source": "Northgate Payments",
+   "amount": 19400.0,
+   "scheduled_date": "2028-09-08",
+   "status": "scheduled"
+  },
+  {
+   "id": "po-ng-280915",
+   "source": "Northgate Payments",
+   "amount": 19400.0,
+   "scheduled_date": "2028-09-15",
+   "status": "scheduled"
+  },
+  {
+   "id": "po-ng-280922",
+   "source": "Northgate Payments",
+   "amount": 19400.0,
+   "scheduled_date": "2028-09-22",
+   "status": "scheduled"
+  },
+  {
+   "id": "po-ng-280929",
+   "source": "Northgate Payments",
+   "amount": 19400.0,
+   "scheduled_date": "2028-09-29",
+   "status": "scheduled"
+  },
+  {
+   "id": "po-ng-281006",
+   "source": "Northgate Payments",
+   "amount": 19400.0,
+   "scheduled_date": "2028-10-06",
+   "status": "scheduled"
+  },
+  {
+   "id": "po-ng-281013",
+   "source": "Northgate Payments",
+   "amount": 19400.0,
+   "scheduled_date": "2028-10-13",
+   "status": "scheduled"
+  },
+  {
+   "id": "po-ng-281020",
+   "source": "Northgate Payments",
+   "amount": 19400.0,
+   "scheduled_date": "2028-10-20",
+   "status": "scheduled"
+  },
+  {
+   "id": "po-ng-281027",
+   "source": "Northgate Payments",
+   "amount": 19400.0,
+   "scheduled_date": "2028-10-27",
+   "status": "scheduled"
+  },
+  {
+   "id": "po-ng-281103",
+   "source": "Northgate Payments",
+   "amount": 19400.0,
+   "scheduled_date": "2028-11-03",
+   "status": "scheduled"
+  },
+  {
+   "id": "po-ng-281110",
+   "source": "Northgate Payments",
+   "amount": 19400.0,
+   "scheduled_date": "2028-11-10",
+   "status": "scheduled"
+  },
+  {
+   "id": "po-ng-281117",
+   "source": "Northgate Payments",
+   "amount": 19400.0,
+   "scheduled_date": "2028-11-17",
+   "status": "scheduled"
+  },
+  {
+   "id": "po-ng-281124",
+   "source": "Northgate Payments",
+   "amount": 19400.0,
+   "scheduled_date": "2028-11-24",
+   "status": "scheduled"
+  },
+  {
+   "id": "po-ng-281201",
+   "source": "Northgate Payments",
+   "amount": 19400.0,
+   "scheduled_date": "2028-12-01",
+   "status": "scheduled"
+  },
+  {
+   "id": "po-bl-261214",
+   "source": "Brightline Card Network",
+   "amount": 8200.0,
+   "scheduled_date": "2026-12-14",
+   "status": "scheduled"
+  },
+  {
+   "id": "po-bl-261228",
+   "source": "Brightline Card Network",
+   "amount": 8200.0,
+   "scheduled_date": "2026-12-28",
+   "status": "scheduled"
+  },
+  {
+   "id": "po-bl-270111",
+   "source": "Brightline Card Network",
+   "amount": 8200.0,
+   "scheduled_date": "2027-01-11",
+   "status": "scheduled"
+  },
+  {
+   "id": "po-bl-270125",
+   "source": "Brightline Card Network",
+   "amount": 8200.0,
+   "scheduled_date": "2027-01-25",
+   "status": "scheduled"
+  },
+  {
+   "id": "po-bl-270208",
+   "source": "Brightline Card Network",
+   "amount": 8200.0,
+   "scheduled_date": "2027-02-08",
+   "status": "scheduled"
+  },
+  {
+   "id": "po-bl-270222",
+   "source": "Brightline Card Network",
+   "amount": 8200.0,
+   "scheduled_date": "2027-02-22",
+   "status": "scheduled"
+  },
+  {
+   "id": "po-bl-270308",
+   "source": "Brightline Card Network",
+   "amount": 8200.0,
+   "scheduled_date": "2027-03-08",
+   "status": "scheduled"
+  },
+  {
+   "id": "po-bl-270322",
+   "source": "Brightline Card Network",
+   "amount": 8200.0,
+   "scheduled_date": "2027-03-22",
+   "status": "scheduled"
+  },
+  {
+   "id": "po-bl-270405",
+   "source": "Brightline Card Network",
+   "amount": 8200.0,
+   "scheduled_date": "2027-04-05",
+   "status": "scheduled"
+  },
+  {
+   "id": "po-bl-270419",
+   "source": "Brightline Card Network",
+   "amount": 8200.0,
+   "scheduled_date": "2027-04-19",
+   "status": "scheduled"
+  },
+  {
+   "id": "po-bl-270503",
+   "source": "Brightline Card Network",
+   "amount": 8200.0,
+   "scheduled_date": "2027-05-03",
+   "status": "scheduled"
+  },
+  {
+   "id": "po-bl-270517",
+   "source": "Brightline Card Network",
+   "amount": 8200.0,
+   "scheduled_date": "2027-05-17",
+   "status": "scheduled"
+  },
+  {
+   "id": "po-bl-270531",
+   "source": "Brightline Card Network",
+   "amount": 8200.0,
+   "scheduled_date": "2027-05-31",
+   "status": "scheduled"
+  }
+ ]
+}
