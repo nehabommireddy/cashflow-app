@@ -100,5 +100,9 @@ safe (20.4 months).
 - **Standing in:** the CSV loader. `src/api/adapter.py` maps uploaded CSVs to the
   forecast's input until the team's loader exists.
 
+To try the model path, copy `.env.example` to `.env`, add `ANTHROPIC_API_KEY=...`, and
+`pip install langchain langchain-anthropic` into `.venv`. `make demo` loads `.env` if it
+is there. If the model call fails for any reason the rules answer is used instead.
+
 Details: `docs/integration-notes.md` (gaps and owners), `docs/decisions.md` (calls made),
 `docs/contract.md` (API shapes).

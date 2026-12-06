@@ -10,6 +10,13 @@ DATASET="${DATASET:-danger}"
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 cd "$ROOT"
 
+# Optional local settings (for example a model key). The file is never committed.
+if [ -f .env ]; then
+  set -a
+  . ./.env
+  set +a
+fi
+
 for port in "$API_PORT" "$WEB_PORT"; do
   if lsof -iTCP:"$port" -sTCP:LISTEN >/dev/null 2>&1; then
     echo "Port $port is already in use. Stop whatever is on it, or run: make demo API_PORT=8001 WEB_PORT=3001" >&2
