@@ -43,3 +43,6 @@ next-env.d.ts
 
 # written by next dev on every run
 AGENTS.md
+
+# alternate build folders (NEXT_DIST_DIR)
+/.next-*/
