@@ -170,6 +170,7 @@ def _scale_income(out: dict, c: dict) -> None:
 def _delay_bill(out: dict, c: dict) -> None:
     bill = _find(out["recurring_bills"], c["bill_id"], "bill")
     bill["next_due"] = (_d(bill["next_due"]) + timedelta(days=_days(c))).isoformat()
+    bill.pop("day_of_month", None)
 
 
 def _cancel_bill(out: dict, c: dict) -> None:

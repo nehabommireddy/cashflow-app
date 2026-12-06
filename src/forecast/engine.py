@@ -119,7 +119,7 @@ def validate_input(data: dict) -> None:
 
 # ---------------------------------------------------------------- forecast
 
-def _schedule(first: date, freq: str, after: date, through: date, label: str):
+def _schedule(first: date, freq: str, after: date, through: date, label: str, day_of_month=None):
     """Dates of one repeating item that fall in (after, through]."""
     if freq == "one_time":
         if after < first <= through:
@@ -134,6 +134,8 @@ def _schedule(first: date, freq: str, after: date, through: date, label: str):
         n = 0
         while True:
             d = add_months(first, n)
+            if day_of_month is not None:
+                d = d.replace(day=min(day_of_month, calendar.monthrange(d.year, d.month)[1]))
             if d > through:
                 break
             if d > after:
@@ -144,7 +146,11 @@ def _schedule(first: date, freq: str, after: date, through: date, label: str):
 
 
 def _bill_dates(bill: dict, after: date, through: date):
-    return _schedule(_d(bill["next_due"]), bill["frequency"], after, through, f"bill {bill['id']}")
+    skip_months = {value[:7] for value in bill.get("skip_dates", ())}
+    for day in _schedule(_d(bill["next_due"]), bill["frequency"], after, through,
+                         f"bill {bill['id']}", bill.get("day_of_month")):
+        if day.isoformat()[:7] not in skip_months:
+            yield day
 
 
 def _collect_events(data: dict, as_of: date, through: date):

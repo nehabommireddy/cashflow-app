@@ -8,6 +8,9 @@ from datetime import date, datetime, timedelta
 from decimal import Decimal
 from pathlib import Path
 
+from .recurring import infer_monthly_bills
+
+
 def _read(path):
     with path.open(encoding="utf-8-sig", newline="") as stream:
         reader = csv.DictReader(stream, strict=True)
@@ -115,6 +118,8 @@ def build_forecast_input(folder):
     out = dict(as_of=as_of.isoformat(), starting_balance=sum(balances.values()),
                recurring_bills=[], invoices=[], payouts=[], processing_warnings=[])
     paid_dates = {}
+    invoice_payments = set()
+    known_outflows = set()
     completed_amounts = {key: Decimal(0) for key in remaining}
     for row in sorted(transactions, key=lambda item: (item["status"], item["when"])):
         allocations, ambiguous = _match(row, invoices, remaining)
@@ -122,6 +127,8 @@ def build_forecast_input(folder):
         if ambiguous:
             out["processing_warnings"].append(f"Could not confidently match {identifier} to an invoice.")
         if row["status"] == "completed":
+            if allocations or ambiguous:
+                invoice_payments.add(identifier)
             for invoice_id, amount in allocations:
                 remaining[invoice_id] -= amount
                 completed_amounts[invoice_id] += amount
@@ -135,6 +142,7 @@ def build_forecast_input(folder):
         for invoice_id, amount in allocations:
             remaining[invoice_id] -= amount
         if row["amount"] < 0:
+            known_outflows.add((row["counterparty_id"], when))
             out["recurring_bills"].append(_bill(identifier, row["counterparty_name"], -row["amount"], when))
         else:
             # Keep a fully covered receivable addressable by its invoice ID for scenarios.
@@ -167,7 +175,10 @@ def build_forecast_input(folder):
                 out["processing_warnings"].append(
                     f"Bill {identifier} is due or overdue. Forecasting it on the next day.")
             payment_day = max(due, as_of + timedelta(days=1))
+            known_outflows.add((inv["counterparty_id"], payment_day))
             out["recurring_bills"].append(_bill(identifier, inv["counterparty_name"], amount, payment_day))
+    out["recurring_bills"].extend(infer_monthly_bills(
+        transactions, as_of, invoice_payments=invoice_payments, known_outflows=known_outflows))
     return out
 
 
