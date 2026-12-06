@@ -2,7 +2,8 @@ import type { ChatMessage } from "@/lib/store";
 
 function Answer({ message }: { message: ChatMessage }) {
   const response = message.response;
-  const hint = response !== undefined && !response.understood;
+  // A reply the model wrote about the data reads as an answer; only the "try asking" help is a hint.
+  const hint = response !== undefined && !response.understood && response.source !== "llm";
 
   return (
     <li className="chat-in flex flex-col items-start gap-1.5">

@@ -41,14 +41,15 @@ make demo DATASET=normal   # start on the healthy dataset instead
 
 The numbers below are what the danger dataset produces. `make check` asserts them.
 
-**0:00 Start screen.** Open http://localhost:3000.
+**0:00 Data screen.** Open http://localhost:3000 (the **Data** tab).
 "This is for an early-stage fintech. Two questions: do we have enough operating cash,
 and how long is our runway. Money we hold for customers never counts."
-Point at the two demo datasets and the upload option (three CSVs, row preview, tag each
-account as operating or customer funds).
+Point at the current dataset panel (the customer funds account is marked **Not
+counted**), the dataset list, and the upload steps below (three CSVs, row preview, tag
+each account as operating or customer funds).
 
-**0:25 Load the danger dataset.** On the card described as "A held payout and rising
-vendor fees", click **Open forecast**.
+**0:25 Open the forecast.** The danger dataset ("A held payout and rising vendor fees")
+is already loaded. Click **Open forecast**.
 
 **0:35 The warning.** The dashboard opens on **4.3 months of runway**, status **Urgent**,
 cash runs out **Apr 16, 2027**.
@@ -67,6 +68,10 @@ late?**
 The runway counts down from 4.3 to **2.2 months**, cash-out moves to **Feb 10, 2027**,
 and a second line draws on the chart and drops below zero in the 90-day view.
 "Same forecast, one change. The explanation is written from the forecast's own numbers."
+With a model key the answer takes two to three seconds and ends with one extra sentence
+on why (for example which payments land on the day cash runs short). You can also type
+your own question here, such as "what if we drop the office lease" or "push the audit
+out two months".
 
 **2:10 Follow-up.** Click **What if we close a $400k bridge round on Feb 1?**
 Runway goes to **7.1 months**, cash-out **Jul 10, 2027**, and the status chip flips from
@@ -77,7 +82,7 @@ Runway goes to **7.1 months**, cash-out **Jul 10, 2027**, and the status chip fl
 "Everything on screen comes from the deterministic forecast. The language layer only
 picks the change and explains it."
 
-**2:50 Close.** If there is time, go back to the start screen and load the healthy
+**2:50 Close.** If there is time, go to the **Data** tab and load the healthy
 dataset: more than 24 months, **Safe**, and the same late-processor question leaves it
 safe (20.4 months).
 
@@ -94,15 +99,28 @@ safe (20.4 months).
 
 - **Real:** every dollar figure and date. They come from the team's forecast, runway,
   scenario and late-payout code, called as is.
-- **Standing in:** the question-to-change step. With no model key on the machine, `/ask`
-  uses built-in rules. With a key and `langchain` installed
-  it calls the team's translator and explainer for the two change types they support.
+- **Real, with a key:** the language step. With `ANTHROPIC_API_KEY` set, a model reads
+  the question against the loaded data and picks the change (any kind the forecast
+  supports, plus follow-ups such as "what about 60 days?" or "make it $500k"). The
+  forecast then runs it, the answer is built from the forecast's output, and the model
+  adds one sentence that is kept only if every figure in it matches the forecast. It
+  also answers plain questions about the data ("what is our biggest cost?") the same
+  checked way.
+- **Fallback:** with no key, or if the model is slow or fails, built-in rules read the
+  question. They cover the suggested questions and common phrasings, and give the same
+  numbers.
 - **Standing in:** the CSV loader. `src/api/adapter.py` maps uploaded CSVs to the
   forecast's input until the team's loader exists.
 
-To try the model path, copy `.env.example` to `.env`, add `ANTHROPIC_API_KEY=...`, and
-`pip install langchain langchain-anthropic` into `.venv`. `make demo` loads `.env` if it
-is there. If the model call fails for any reason the rules answer is used instead.
+To use the model, put `ANTHROPIC_API_KEY=...` in a `.env` file in the repo root (it is
+not committed). `make demo` loads it. http://localhost:8000/health shows `"llm": true`
+when the model is in use. Switches, all optional:
+
+- `ASK_MODEL=off` presents on the rules alone, whatever keys are set.
+- `ASK_MODEL_NOTE=off` keeps the model for reading questions but drops its extra sentence.
+- `ASK_MODEL_SPEED=standard` turns off fast output (on by default; it costs more per
+  question and roughly halves the wait).
+- `ASK_MODEL_ID` picks the model (default `claude-opus-5-5`).
 
 Details: `docs/integration-notes.md` (gaps and owners), `docs/decisions.md` (calls made),
 `docs/contract.md` (API shapes).

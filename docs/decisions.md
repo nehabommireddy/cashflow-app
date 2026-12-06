@@ -116,3 +116,44 @@ scheduled receipts.
 
 **Fixtures regenerated.** `web/fixtures/*.json` now come from the live API on the danger
 dataset (`upload-invalid.json` is still hand-made).
+
+## Language layer and data screen (after the rehearsal)
+
+**A model reader in `src/api/llm_ask.py`, ahead of the team's agent.** The team's
+`ScenarioChange` has two types and its lookup tool reads a CSV column that does not
+exist, so most questions fell through to the rules. The new reader calls the model
+directly (Anthropic SDK, structured output), sees a text sheet of the loaded data plus
+the applied changes and recent turns, and can name any change type the engine accepts.
+It returns fields only. `agent_bridge._from_model` validates every field against the
+dataset (names and ids must exist, days and amounts in range, dates after `as_of`)
+before the engine runs. The team's agent is still used when the reader is unavailable
+and their module imports; the rules are the last fallback and need no key.
+
+**The answer is still built from engine output.** The model never writes the headline.
+After the engine-built answer it may add one sentence. That sentence is kept only if
+every dollar amount, date and number in it appears, to the cent, in the facts it was
+given, all of which are engine output (`llm_ask.figures_ok`). Otherwise it is dropped
+silently. The same check applies to model replies to plain questions about the data,
+against the data sheet. This closes the numbers check finding that model prose could
+replace the engine answer; the team's explainer stays behind `ASK_MODEL_EXPLAIN`.
+
+**One change per question, said out loud.** The contract returns one change per ask. When
+a question asks for two things, or for something that repeats monthly, the first is
+modelled and the answer ends "Not included here: ...".
+
+**Plain questions return `understood: false` with `source: "llm"`.** The contract has no
+shape for an answer without a change, so a grounded reply ("Payroll is your biggest
+cost at ...") uses the not-understood shape. The chat shows it as a normal answer.
+
+**Speed over cost for the wait.** Requests use fast output and low effort with one
+attempt and no retry, inside a 13 second overall budget (8 for reading, the note only if
+time remains). Measured on the demo data: 2 to 3 seconds per question. All of it can be
+turned off with `ASK_MODEL=off`.
+
+**The first screen is a Data workspace, not a landing page.** Feedback after the
+rehearsal was that it read as marketing. `/` now has the same top bar as the dashboard
+(Forecast and Data tabs), a current-dataset panel with real figures from `/summary`, a
+dataset list, and the upload flow as three numbered steps. The navy gradient and the
+pastel fill from the design direction are kept as accents on one panel and one row.
+
+**Sync before push.** `git fetch --all`: `origin/main` still at `93704ef`, nothing to merge, nothing switched to team code.
