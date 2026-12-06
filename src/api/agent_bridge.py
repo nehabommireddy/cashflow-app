@@ -685,6 +685,24 @@ def _late_payout(days: int, source: str | None) -> dict:
     return change
 
 
+def _biggest_payer(data: dict) -> str | None:
+    """The client owed the most across unpaid invoices; None when there are none."""
+    owed: dict[str, float] = {}
+    for invoice in data.get("invoices", []):
+        if invoice.get("status") == "unpaid" and isinstance(invoice.get("client"), str):
+            owed[invoice["client"]] = owed.get(invoice["client"], 0.0) + float(invoice.get("amount") or 0)
+    return max(sorted(owed), key=owed.get) if owed else None
+
+
+def _fit_data(change: dict, data: dict) -> dict:
+    """A late-payout change on data that has no payouts (an upload lists expected money in
+    as invoices) becomes the same delay for the named payer, or for the biggest one."""
+    if change.get("type") != "late_payout" or data.get("payouts"):
+        return change
+    client = _loose_match(str(change.get("source") or ""), _clients(data)) or _biggest_payer(data)
+    return {"type": "delay_client", "client": client, "days": change["days"]} if client else change
+
+
 def _parse(question: str, data: dict, context: dict, as_of: date) -> dict | None:
     """One question, on its own, to a rule result:
     {"change": {...}, "explicit": bool, "notes": [...]}, {"error": "..."} or None.
@@ -1374,6 +1392,7 @@ def _ask(question, history, data, applied, context) -> dict:
     problem = HELP
     for change, source, notes, model_change in candidates:
         try:
+            change = _fit_data(change, data)
             replaces = replaced_index(applied, change)
             kept = [c for i, c in enumerate(applied) if i != replaces]
             run = _run(data, kept, change)

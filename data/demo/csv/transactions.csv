@@ -1,0 +1,342 @@
+transaction_id,account_id,counterparty_id,counterparty_name,status,transaction_datetime,scheduled_datetime,amount,currency,description
+txn_0001,acct_operating,sponsor_bank_program_fee,Sponsor bank program fee,completed,2026-06-08 09:00:00,,-12500.00,USD,ACH DEBIT SPONSOR BANK PROGRAM FEE
+txn_0002,acct_operating,cyber_and_e_o_insurance,Cyber and E&O insurance,completed,2026-06-15 09:00:00,,-3186.50,USD,ACH DEBIT CYBER AND E&O INSURANCE
+txn_0003,acct_operating,health_benefits,Health benefits,completed,2026-06-28 09:00:00,,-11264.80,USD,ACH DEBIT HEALTH BENEFITS
+txn_0004,acct_operating,office_lease,Office lease,completed,2026-07-01 09:00:00,,-9450.00,USD,ACH DEBIT OFFICE LEASE
+txn_0005,acct_operating,sponsor_bank_program_fee,Sponsor bank program fee,completed,2026-07-08 09:00:00,,-12500.00,USD,ACH DEBIT SPONSOR BANK PROGRAM FEE
+txn_0006,acct_operating,cyber_and_e_o_insurance,Cyber and E&O insurance,completed,2026-07-15 09:00:00,,-3186.50,USD,ACH DEBIT CYBER AND E&O INSURANCE
+txn_0007,acct_operating,health_benefits,Health benefits,completed,2026-07-28 09:00:00,,-11264.80,USD,ACH DEBIT HEALTH BENEFITS
+txn_0008,acct_operating,office_lease,Office lease,completed,2026-08-01 09:00:00,,-9450.00,USD,ACH DEBIT OFFICE LEASE
+txn_0009,acct_operating,sponsor_bank_program_fee,Sponsor bank program fee,completed,2026-08-08 09:00:00,,-12500.00,USD,ACH DEBIT SPONSOR BANK PROGRAM FEE
+txn_0010,acct_operating,cyber_and_e_o_insurance,Cyber and E&O insurance,completed,2026-08-15 09:00:00,,-3186.50,USD,ACH DEBIT CYBER AND E&O INSURANCE
+txn_0011,acct_operating,health_benefits,Health benefits,completed,2026-08-28 09:00:00,,-11264.80,USD,ACH DEBIT HEALTH BENEFITS
+txn_0012,acct_operating,office_lease,Office lease,completed,2026-09-01 09:00:00,,-9450.00,USD,ACH DEBIT OFFICE LEASE
+txn_0013,acct_operating,northgate_payments,Northgate Payments,completed,2026-09-05 09:00:00,,22010.38,USD,ACH CREDIT NORTHGATE PAYMENTS PAYOUT po-ng-20260901
+txn_0014,acct_operating,quillon_bank_transfers,Quillon Bank Transfers,completed,2026-09-07 09:00:00,,8465.35,USD,ACH CREDIT QUILLON BANK TRANSFERS PAYOUT po-qb-20260907
+txn_0015,acct_operating,sponsor_bank_program_fee,Sponsor bank program fee,completed,2026-09-08 09:00:00,,-12500.00,USD,ACH DEBIT SPONSOR BANK PROGRAM FEE
+txn_0016,acct_operating,northgate_payments,Northgate Payments,completed,2026-09-12 09:00:00,,22898.40,USD,ACH CREDIT NORTHGATE PAYMENTS PAYOUT po-ng-20260908
+txn_0017,acct_operating,cyber_and_e_o_insurance,Cyber and E&O insurance,completed,2026-09-15 09:00:00,,-3186.50,USD,ACH DEBIT CYBER AND E&O INSURANCE
+txn_0018,acct_operating,northgate_payments,Northgate Payments,completed,2026-09-18 09:00:00,,22657.82,USD,ACH CREDIT NORTHGATE PAYMENTS PAYOUT po-ng-20260915
+txn_0019,acct_operating,quillon_bank_transfers,Quillon Bank Transfers,completed,2026-09-21 09:00:00,,8184.79,USD,ACH CREDIT QUILLON BANK TRANSFERS PAYOUT po-qb-20260921
+txn_0020,acct_operating,northgate_payments,Northgate Payments,completed,2026-09-27 09:00:00,,23010.50,USD,ACH CREDIT NORTHGATE PAYMENTS PAYOUT po-ng-20260922
+txn_0021,acct_operating,health_benefits,Health benefits,completed,2026-09-28 09:00:00,,-11264.80,USD,ACH DEBIT HEALTH BENEFITS
+txn_0022,acct_operating,orrin_vale_logistics,Orrin & Vale Logistics,completed,2026-09-30 09:00:00,,7500.00,USD,ACH CREDIT ORRIN & VALE LOGISTICS / inv-1041
+txn_0023,acct_operating,office_lease,Office lease,completed,2026-10-01 09:00:00,,-9450.00,USD,ACH DEBIT OFFICE LEASE
+txn_0024,acct_operating,northgate_payments,Northgate Payments,completed,2026-10-03 09:00:00,,24537.89,USD,ACH CREDIT NORTHGATE PAYMENTS PAYOUT po-ng-20260929
+txn_0025,acct_operating,quillon_bank_transfers,Quillon Bank Transfers,completed,2026-10-05 09:00:00,,8998.57,USD,ACH CREDIT QUILLON BANK TRANSFERS PAYOUT po-qb-20261005
+txn_0026,acct_operating,sponsor_bank_program_fee,Sponsor bank program fee,completed,2026-10-08 09:00:00,,-12500.00,USD,ACH DEBIT SPONSOR BANK PROGRAM FEE
+txn_0027,acct_operating,northgate_payments,Northgate Payments,completed,2026-10-08 09:00:00,,25056.47,USD,ACH CREDIT NORTHGATE PAYMENTS PAYOUT po-ng-20261006
+txn_0028,acct_operating,cyber_and_e_o_insurance,Cyber and E&O insurance,completed,2026-10-15 09:00:00,,-3186.50,USD,ACH DEBIT CYBER AND E&O INSURANCE
+txn_0029,acct_operating,northgate_payments,Northgate Payments,completed,2026-10-17 09:00:00,,25508.01,USD,ACH CREDIT NORTHGATE PAYMENTS PAYOUT po-ng-20261013
+txn_0030,acct_operating,quillon_bank_transfers,Quillon Bank Transfers,completed,2026-10-20 09:00:00,,8615.93,USD,ACH CREDIT QUILLON BANK TRANSFERS PAYOUT po-qb-20261019
+txn_0031,acct_operating,northgate_payments,Northgate Payments,completed,2026-10-25 09:00:00,,23703.58,USD,ACH CREDIT NORTHGATE PAYMENTS PAYOUT po-ng-20261020
+txn_0032,acct_operating,health_benefits,Health benefits,completed,2026-10-28 09:00:00,,-11264.80,USD,ACH DEBIT HEALTH BENEFITS
+txn_0033,acct_operating,northgate_payments,Northgate Payments,completed,2026-10-30 09:00:00,,25653.60,USD,ACH CREDIT NORTHGATE PAYMENTS PAYOUT po-ng-20261027
+txn_0034,acct_operating,office_lease,Office lease,completed,2026-11-01 09:00:00,,-9450.00,USD,ACH DEBIT OFFICE LEASE
+txn_0035,acct_operating,quillon_bank_transfers,Quillon Bank Transfers,completed,2026-11-02 09:00:00,,9166.77,USD,ACH CREDIT QUILLON BANK TRANSFERS PAYOUT po-qb-20261102
+txn_0036,acct_operating,pellham_dry_goods,Pellham Dry Goods,completed,2026-11-02 09:00:00,,4850.00,USD,ACH CREDIT PELLHAM DRY GOODS / inv-1047
+txn_0037,acct_operating,northgate_payments,Northgate Payments,completed,2026-11-07 09:00:00,,24189.13,USD,ACH CREDIT NORTHGATE PAYMENTS PAYOUT po-ng-20261103
+txn_0038,acct_operating,sponsor_bank_program_fee,Sponsor bank program fee,completed,2026-11-08 09:00:00,,-12500.00,USD,ACH DEBIT SPONSOR BANK PROGRAM FEE
+txn_0039,acct_operating,payroll,Payroll,completed,2026-11-13 09:00:00,,-64817.42,USD,ACH DEBIT PAYROLL
+txn_0040,acct_operating,northgate_payments,Northgate Payments,completed,2026-11-14 09:00:00,,24520.91,USD,ACH CREDIT NORTHGATE PAYMENTS PAYOUT po-ng-20261110
+txn_0041,acct_operating,cyber_and_e_o_insurance,Cyber and E&O insurance,completed,2026-11-15 09:00:00,,-3186.50,USD,ACH DEBIT CYBER AND E&O INSURANCE
+txn_0042,acct_operating,quillon_bank_transfers,Quillon Bank Transfers,completed,2026-11-16 09:00:00,,9255.45,USD,ACH CREDIT QUILLON BANK TRANSFERS PAYOUT po-qb-20261116
+txn_0043,acct_operating,orrin_vale_logistics,Orrin & Vale Logistics,completed,2026-11-20 09:00:00,,6200.00,USD,ACH CREDIT ORRIN & VALE LOGISTICS / inv-1052
+txn_0044,acct_operating,northgate_payments,Northgate Payments,completed,2026-11-22 09:00:00,,26425.67,USD,ACH CREDIT NORTHGATE PAYMENTS PAYOUT po-ng-20261117
+txn_0045,acct_operating,payroll,Payroll,completed,2026-11-27 09:00:00,,-64817.42,USD,ACH DEBIT PAYROLL
+txn_0046,acct_operating,northgate_payments,Northgate Payments,completed,2026-11-27 09:00:00,,25128.35,USD,ACH CREDIT NORTHGATE PAYMENTS PAYOUT po-ng-20261124
+txn_0047,acct_operating,health_benefits,Health benefits,completed,2026-11-28 09:00:00,,-11264.80,USD,ACH DEBIT HEALTH BENEFITS
+txn_0048,acct_operating,quillon_bank_transfers,Quillon Bank Transfers,completed,2026-11-30 09:00:00,,9651.37,USD,ACH CREDIT QUILLON BANK TRANSFERS PAYOUT po-qb-20261130
+txn_0049,acct_fbo,customer_settlement,Customer settlement,completed,2026-11-30 09:00:00,,212480.15,USD,"Customer deposits, daily settlement"
+txn_0050,acct_operating,office_lease,Office lease,completed,2026-12-01 09:00:00,,-9450.00,USD,ACH DEBIT OFFICE LEASE
+txn_0051,acct_fbo,customer_settlement,Customer settlement,completed,2026-12-01 09:00:00,,-198304.77,USD,"Customer withdrawals, daily settlement"
+txn_0052,acct_fbo,customer_settlement,Customer settlement,completed,2026-12-02 09:00:00,,187119.02,USD,"Customer deposits, daily settlement"
+txn_0053,acct_fbo,customer_settlement,Customer settlement,completed,2026-12-03 09:00:00,,-176542.61,USD,"Customer withdrawals, daily settlement"
+txn_0054,acct_fbo,customer_settlement,Customer settlement,completed,2026-12-04 09:00:00,,203871.94,USD,"Customer deposits, daily settlement"
+txn_0055,acct_operating,northgate_payments,Northgate Payments,completed,2026-12-05 09:00:00,,26325.58,USD,ACH CREDIT NORTHGATE PAYMENTS PAYOUT po-ng-20261201
+txn_0056,acct_operating,northgate_payments,Northgate Payments,scheduled,,2026-12-08 09:00:00,25836.12,USD,Payout po-ng-20261208
+txn_0057,acct_operating,idenza_verify_identity_checks,Idenza Verify identity checks,scheduled,,2026-12-10 09:00:00,-24028.27,USD,Idenza Verify identity checks (kyc-2026-12)
+txn_0058,acct_operating,payroll,Payroll,scheduled,,2026-12-11 09:00:00,-64817.42,USD,Scheduled payroll run
+txn_0059,acct_operating,quillon_bank_transfers,Quillon Bank Transfers,scheduled,,2026-12-14 09:00:00,9292.01,USD,Payout po-qb-20261214
+txn_0060,acct_operating,northgate_payments,Northgate Payments,scheduled,,2026-12-15 09:00:00,26980.18,USD,Payout po-ng-20261215
+txn_0061,acct_operating,cumulon_cloud_hosting,Cumulon Cloud hosting,scheduled,,2026-12-18 09:00:00,-14474.34,USD,Cumulon Cloud hosting (cloud-2026-12)
+txn_0062,acct_operating,wardline_fraud_screening,Wardline fraud screening,scheduled,,2026-12-22 09:00:00,-8397.65,USD,Wardline fraud screening (fraud-2026-12)
+txn_0063,acct_operating,northgate_payments,Northgate Payments,scheduled,,2026-12-22 09:00:00,27103.40,USD,Payout po-ng-20261222
+txn_0064,acct_operating,payroll,Payroll,scheduled,,2026-12-25 09:00:00,-64817.42,USD,Scheduled payroll run
+txn_0065,acct_operating,quillon_bank_transfers,Quillon Bank Transfers,scheduled,,2026-12-28 09:00:00,9634.09,USD,Payout po-qb-20261228
+txn_0066,acct_operating,northgate_payments,Northgate Payments,scheduled,,2026-12-29 09:00:00,26865.47,USD,Payout po-ng-20261229
+txn_0067,acct_operating,northgate_payments,Northgate Payments,scheduled,,2027-01-05 09:00:00,26657.41,USD,Payout po-ng-20270105
+txn_0068,acct_operating,payroll,Payroll,scheduled,,2027-01-08 09:00:00,-64817.42,USD,Scheduled payroll run
+txn_0069,acct_operating,idenza_verify_identity_checks,Idenza Verify identity checks,scheduled,,2027-01-10 09:00:00,-25812.85,USD,Idenza Verify identity checks (kyc-2027-01)
+txn_0070,acct_operating,quillon_bank_transfers,Quillon Bank Transfers,scheduled,,2027-01-11 09:00:00,9874.74,USD,Payout po-qb-20270111
+txn_0071,acct_operating,northgate_payments,Northgate Payments,scheduled,,2027-01-12 09:00:00,26770.87,USD,Payout po-ng-20270112
+txn_0072,acct_operating,northgate_payments,Northgate Payments,scheduled,,2027-01-15 09:00:00,87912.46,USD,"Payout po-ng-reserve-2026q3 (held, expected date)"
+txn_0073,acct_operating,cumulon_cloud_hosting,Cumulon Cloud hosting,scheduled,,2027-01-18 09:00:00,-15179.58,USD,Cumulon Cloud hosting (cloud-2027-01)
+txn_0074,acct_operating,northgate_payments,Northgate Payments,scheduled,,2027-01-19 09:00:00,26644.94,USD,Payout po-ng-20270119
+txn_0075,acct_operating,payroll,Payroll,scheduled,,2027-01-22 09:00:00,-64817.42,USD,Scheduled payroll run
+txn_0076,acct_operating,wardline_fraud_screening,Wardline fraud screening,scheduled,,2027-01-22 09:00:00,-8811.55,USD,Wardline fraud screening (fraud-2027-01)
+txn_0077,acct_operating,quillon_bank_transfers,Quillon Bank Transfers,scheduled,,2027-01-25 09:00:00,9420.97,USD,Payout po-qb-20270125
+txn_0078,acct_operating,northgate_payments,Northgate Payments,scheduled,,2027-01-26 09:00:00,27276.21,USD,Payout po-ng-20270126
+txn_0079,acct_operating,northgate_payments,Northgate Payments,scheduled,,2027-02-02 09:00:00,27899.75,USD,Payout po-ng-20270202
+txn_0080,acct_operating,payroll,Payroll,scheduled,,2027-02-05 09:00:00,-64817.42,USD,Scheduled payroll run
+txn_0081,acct_operating,quillon_bank_transfers,Quillon Bank Transfers,scheduled,,2027-02-08 09:00:00,9624.47,USD,Payout po-qb-20270208
+txn_0082,acct_operating,northgate_payments,Northgate Payments,scheduled,,2027-02-09 09:00:00,28166.70,USD,Payout po-ng-20270209
+txn_0083,acct_operating,annual_pci_and_soc_2_audit,Annual PCI and SOC 2 audit,scheduled,,2027-02-10 09:00:00,-24750.00,USD,Annual PCI and SOC 2 audit (audit-2027)
+txn_0084,acct_operating,idenza_verify_identity_checks,Idenza Verify identity checks,scheduled,,2027-02-10 09:00:00,-27772.75,USD,Idenza Verify identity checks (kyc-2027-02)
+txn_0085,acct_operating,northgate_payments,Northgate Payments,scheduled,,2027-02-16 09:00:00,28438.03,USD,Payout po-ng-20270216
+txn_0086,acct_operating,cumulon_cloud_hosting,Cumulon Cloud hosting,scheduled,,2027-02-18 09:00:00,-15944.88,USD,Cumulon Cloud hosting (cloud-2027-02)
+txn_0087,acct_operating,payroll,Payroll,scheduled,,2027-02-19 09:00:00,-64817.42,USD,Scheduled payroll run
+txn_0088,acct_operating,wardline_fraud_screening,Wardline fraud screening,scheduled,,2027-02-22 09:00:00,-9187.72,USD,Wardline fraud screening (fraud-2027-02)
+txn_0089,acct_operating,quillon_bank_transfers,Quillon Bank Transfers,scheduled,,2027-02-22 09:00:00,9590.91,USD,Payout po-qb-20270222
+txn_0090,acct_operating,northgate_payments,Northgate Payments,scheduled,,2027-02-23 09:00:00,28236.35,USD,Payout po-ng-20270223
+txn_0091,acct_operating,northgate_payments,Northgate Payments,scheduled,,2027-03-02 09:00:00,27908.54,USD,Payout po-ng-20270302
+txn_0092,acct_operating,payroll,Payroll,scheduled,,2027-03-05 09:00:00,-64817.42,USD,Scheduled payroll run
+txn_0093,acct_operating,quillon_bank_transfers,Quillon Bank Transfers,scheduled,,2027-03-08 09:00:00,9985.73,USD,Payout po-qb-20270308
+txn_0094,acct_operating,northgate_payments,Northgate Payments,scheduled,,2027-03-09 09:00:00,29235.41,USD,Payout po-ng-20270309
+txn_0095,acct_operating,idenza_verify_identity_checks,Idenza Verify identity checks,scheduled,,2027-03-10 09:00:00,-29757.26,USD,Idenza Verify identity checks (kyc-2027-03)
+txn_0096,acct_operating,northgate_payments,Northgate Payments,scheduled,,2027-03-16 09:00:00,28759.26,USD,Payout po-ng-20270316
+txn_0097,acct_operating,cumulon_cloud_hosting,Cumulon Cloud hosting,scheduled,,2027-03-18 09:00:00,-16749.65,USD,Cumulon Cloud hosting (cloud-2027-03)
+txn_0098,acct_operating,payroll,Payroll,scheduled,,2027-03-19 09:00:00,-64817.42,USD,Scheduled payroll run
+txn_0099,acct_operating,wardline_fraud_screening,Wardline fraud screening,scheduled,,2027-03-22 09:00:00,-9741.09,USD,Wardline fraud screening (fraud-2027-03)
+txn_0100,acct_operating,quillon_bank_transfers,Quillon Bank Transfers,scheduled,,2027-03-22 09:00:00,9766.08,USD,Payout po-qb-20270322
+txn_0101,acct_operating,northgate_payments,Northgate Payments,scheduled,,2027-03-23 09:00:00,29256.21,USD,Payout po-ng-20270323
+txn_0102,acct_operating,northgate_payments,Northgate Payments,scheduled,,2027-03-30 09:00:00,28815.70,USD,Payout po-ng-20270330
+txn_0103,acct_operating,payroll,Payroll,scheduled,,2027-04-02 09:00:00,-64817.42,USD,Scheduled payroll run
+txn_0104,acct_operating,quillon_bank_transfers,Quillon Bank Transfers,scheduled,,2027-04-05 09:00:00,9855.50,USD,Payout po-qb-20270405
+txn_0105,acct_operating,northgate_payments,Northgate Payments,scheduled,,2027-04-06 09:00:00,29572.80,USD,Payout po-ng-20270406
+txn_0106,acct_operating,idenza_verify_identity_checks,Idenza Verify identity checks,scheduled,,2027-04-10 09:00:00,-31534.79,USD,Idenza Verify identity checks (kyc-2027-04)
+txn_0107,acct_operating,northgate_payments,Northgate Payments,scheduled,,2027-04-13 09:00:00,28355.52,USD,Payout po-ng-20270413
+txn_0108,acct_operating,payroll,Payroll,scheduled,,2027-04-16 09:00:00,-64817.42,USD,Scheduled payroll run
+txn_0109,acct_operating,cumulon_cloud_hosting,Cumulon Cloud hosting,scheduled,,2027-04-18 09:00:00,-17267.40,USD,Cumulon Cloud hosting (cloud-2027-04)
+txn_0110,acct_operating,quillon_bank_transfers,Quillon Bank Transfers,scheduled,,2027-04-19 09:00:00,9997.49,USD,Payout po-qb-20270419
+txn_0111,acct_operating,northgate_payments,Northgate Payments,scheduled,,2027-04-20 09:00:00,29389.62,USD,Payout po-ng-20270420
+txn_0112,acct_operating,wardline_fraud_screening,Wardline fraud screening,scheduled,,2027-04-22 09:00:00,-10400.74,USD,Wardline fraud screening (fraud-2027-04)
+txn_0113,acct_operating,northgate_payments,Northgate Payments,scheduled,,2027-04-27 09:00:00,29697.77,USD,Payout po-ng-20270427
+txn_0114,acct_operating,payroll,Payroll,scheduled,,2027-04-30 09:00:00,-64817.42,USD,Scheduled payroll run
+txn_0115,acct_operating,quillon_bank_transfers,Quillon Bank Transfers,scheduled,,2027-05-03 09:00:00,10305.08,USD,Payout po-qb-20270503
+txn_0116,acct_operating,northgate_payments,Northgate Payments,scheduled,,2027-05-04 09:00:00,30334.45,USD,Payout po-ng-20270504
+txn_0117,acct_operating,idenza_verify_identity_checks,Idenza Verify identity checks,scheduled,,2027-05-10 09:00:00,-34623.26,USD,Idenza Verify identity checks (kyc-2027-05)
+txn_0118,acct_operating,northgate_payments,Northgate Payments,scheduled,,2027-05-11 09:00:00,30070.88,USD,Payout po-ng-20270511
+txn_0119,acct_operating,payroll,Payroll,scheduled,,2027-05-14 09:00:00,-64817.42,USD,Scheduled payroll run
+txn_0120,acct_operating,quillon_bank_transfers,Quillon Bank Transfers,scheduled,,2027-05-17 09:00:00,10547.00,USD,Payout po-qb-20270517
+txn_0121,acct_operating,cumulon_cloud_hosting,Cumulon Cloud hosting,scheduled,,2027-05-18 09:00:00,-18418.23,USD,Cumulon Cloud hosting (cloud-2027-05)
+txn_0122,acct_operating,northgate_payments,Northgate Payments,scheduled,,2027-05-18 09:00:00,30300.63,USD,Payout po-ng-20270518
+txn_0123,acct_operating,wardline_fraud_screening,Wardline fraud screening,scheduled,,2027-05-22 09:00:00,-10943.95,USD,Wardline fraud screening (fraud-2027-05)
+txn_0124,acct_operating,northgate_payments,Northgate Payments,scheduled,,2027-05-25 09:00:00,30083.56,USD,Payout po-ng-20270525
+txn_0125,acct_operating,payroll,Payroll,scheduled,,2027-05-28 09:00:00,-64817.42,USD,Scheduled payroll run
+txn_0126,acct_operating,quillon_bank_transfers,Quillon Bank Transfers,scheduled,,2027-05-31 09:00:00,10242.69,USD,Payout po-qb-20270531
+txn_0127,acct_operating,northgate_payments,Northgate Payments,scheduled,,2027-06-01 09:00:00,29569.52,USD,Payout po-ng-20270601
+txn_0128,acct_operating,northgate_payments,Northgate Payments,scheduled,,2027-06-08 09:00:00,30131.11,USD,Payout po-ng-20270608
+txn_0129,acct_operating,idenza_verify_identity_checks,Idenza Verify identity checks,scheduled,,2027-06-10 09:00:00,-36963.06,USD,Idenza Verify identity checks (kyc-2027-06)
+txn_0130,acct_operating,payroll,Payroll,scheduled,,2027-06-11 09:00:00,-64817.42,USD,Scheduled payroll run
+txn_0131,acct_operating,quillon_bank_transfers,Quillon Bank Transfers,scheduled,,2027-06-14 09:00:00,10835.99,USD,Payout po-qb-20270614
+txn_0132,acct_operating,northgate_payments,Northgate Payments,scheduled,,2027-06-15 09:00:00,30589.99,USD,Payout po-ng-20270615
+txn_0133,acct_operating,cumulon_cloud_hosting,Cumulon Cloud hosting,scheduled,,2027-06-18 09:00:00,-18995.89,USD,Cumulon Cloud hosting (cloud-2027-06)
+txn_0134,acct_operating,wardline_fraud_screening,Wardline fraud screening,scheduled,,2027-06-22 09:00:00,-11484.70,USD,Wardline fraud screening (fraud-2027-06)
+txn_0135,acct_operating,northgate_payments,Northgate Payments,scheduled,,2027-06-22 09:00:00,29847.25,USD,Payout po-ng-20270622
+txn_0136,acct_operating,payroll,Payroll,scheduled,,2027-06-25 09:00:00,-64817.42,USD,Scheduled payroll run
+txn_0137,acct_operating,quillon_bank_transfers,Quillon Bank Transfers,scheduled,,2027-06-28 09:00:00,10366.36,USD,Payout po-qb-20270628
+txn_0138,acct_operating,northgate_payments,Northgate Payments,scheduled,,2027-06-29 09:00:00,31351.35,USD,Payout po-ng-20270629
+txn_0139,acct_operating,northgate_payments,Northgate Payments,scheduled,,2027-07-06 09:00:00,31154.53,USD,Payout po-ng-20270706
+txn_0140,acct_operating,payroll,Payroll,scheduled,,2027-07-09 09:00:00,-64817.42,USD,Scheduled payroll run
+txn_0141,acct_operating,idenza_verify_identity_checks,Idenza Verify identity checks,scheduled,,2027-07-10 09:00:00,-39417.72,USD,Idenza Verify identity checks (kyc-2027-07)
+txn_0142,acct_operating,quillon_bank_transfers,Quillon Bank Transfers,scheduled,,2027-07-12 09:00:00,11020.13,USD,Payout po-qb-20270712
+txn_0143,acct_operating,northgate_payments,Northgate Payments,scheduled,,2027-07-13 09:00:00,30227.21,USD,Payout po-ng-20270713
+txn_0144,acct_operating,cumulon_cloud_hosting,Cumulon Cloud hosting,scheduled,,2027-07-18 09:00:00,-19698.26,USD,Cumulon Cloud hosting (cloud-2027-07)
+txn_0145,acct_operating,northgate_payments,Northgate Payments,scheduled,,2027-07-20 09:00:00,30783.24,USD,Payout po-ng-20270720
+txn_0146,acct_operating,wardline_fraud_screening,Wardline fraud screening,scheduled,,2027-07-22 09:00:00,-12059.09,USD,Wardline fraud screening (fraud-2027-07)
+txn_0147,acct_operating,payroll,Payroll,scheduled,,2027-07-23 09:00:00,-64817.42,USD,Scheduled payroll run
+txn_0148,acct_operating,quillon_bank_transfers,Quillon Bank Transfers,scheduled,,2027-07-26 09:00:00,10986.65,USD,Payout po-qb-20270726
+txn_0149,acct_operating,northgate_payments,Northgate Payments,scheduled,,2027-07-27 09:00:00,31326.17,USD,Payout po-ng-20270727
+txn_0150,acct_operating,northgate_payments,Northgate Payments,scheduled,,2027-08-03 09:00:00,30810.97,USD,Payout po-ng-20270803
+txn_0151,acct_operating,payroll,Payroll,scheduled,,2027-08-06 09:00:00,-64817.42,USD,Scheduled payroll run
+txn_0152,acct_operating,quillon_bank_transfers,Quillon Bank Transfers,scheduled,,2027-08-09 09:00:00,11161.21,USD,Payout po-qb-20270809
+txn_0153,acct_operating,idenza_verify_identity_checks,Idenza Verify identity checks,scheduled,,2027-08-10 09:00:00,-42992.90,USD,Idenza Verify identity checks (kyc-2027-08)
+txn_0154,acct_operating,northgate_payments,Northgate Payments,scheduled,,2027-08-10 09:00:00,32344.18,USD,Payout po-ng-20270810
+txn_0155,acct_operating,northgate_payments,Northgate Payments,scheduled,,2027-08-17 09:00:00,30896.43,USD,Payout po-ng-20270817
+txn_0156,acct_operating,cumulon_cloud_hosting,Cumulon Cloud hosting,scheduled,,2027-08-18 09:00:00,-20650.60,USD,Cumulon Cloud hosting (cloud-2027-08)
+txn_0157,acct_operating,payroll,Payroll,scheduled,,2027-08-20 09:00:00,-64817.42,USD,Scheduled payroll run
+txn_0158,acct_operating,wardline_fraud_screening,Wardline fraud screening,scheduled,,2027-08-22 09:00:00,-12835.76,USD,Wardline fraud screening (fraud-2027-08)
+txn_0159,acct_operating,quillon_bank_transfers,Quillon Bank Transfers,scheduled,,2027-08-23 09:00:00,10805.09,USD,Payout po-qb-20270823
+txn_0160,acct_operating,northgate_payments,Northgate Payments,scheduled,,2027-08-24 09:00:00,31574.83,USD,Payout po-ng-20270824
+txn_0161,acct_operating,northgate_payments,Northgate Payments,scheduled,,2027-08-31 09:00:00,32170.57,USD,Payout po-ng-20270831
+txn_0162,acct_operating,payroll,Payroll,scheduled,,2027-09-03 09:00:00,-64817.42,USD,Scheduled payroll run
+txn_0163,acct_operating,quillon_bank_transfers,Quillon Bank Transfers,scheduled,,2027-09-06 09:00:00,11404.33,USD,Payout po-qb-20270906
+txn_0164,acct_operating,northgate_payments,Northgate Payments,scheduled,,2027-09-07 09:00:00,32939.01,USD,Payout po-ng-20270907
+txn_0165,acct_operating,idenza_verify_identity_checks,Idenza Verify identity checks,scheduled,,2027-09-10 09:00:00,-45868.89,USD,Idenza Verify identity checks (kyc-2027-09)
+txn_0166,acct_operating,northgate_payments,Northgate Payments,scheduled,,2027-09-14 09:00:00,32339.51,USD,Payout po-ng-20270914
+txn_0167,acct_operating,payroll,Payroll,scheduled,,2027-09-17 09:00:00,-64817.42,USD,Scheduled payroll run
+txn_0168,acct_operating,cumulon_cloud_hosting,Cumulon Cloud hosting,scheduled,,2027-09-18 09:00:00,-21947.96,USD,Cumulon Cloud hosting (cloud-2027-09)
+txn_0169,acct_operating,quillon_bank_transfers,Quillon Bank Transfers,scheduled,,2027-09-20 09:00:00,11574.71,USD,Payout po-qb-20270920
+txn_0170,acct_operating,northgate_payments,Northgate Payments,scheduled,,2027-09-21 09:00:00,33065.15,USD,Payout po-ng-20270921
+txn_0171,acct_operating,wardline_fraud_screening,Wardline fraud screening,scheduled,,2027-09-22 09:00:00,-13446.69,USD,Wardline fraud screening (fraud-2027-09)
+txn_0172,acct_operating,northgate_payments,Northgate Payments,scheduled,,2027-09-28 09:00:00,33264.66,USD,Payout po-ng-20270928
+txn_0173,acct_operating,payroll,Payroll,scheduled,,2027-10-01 09:00:00,-64817.42,USD,Scheduled payroll run
+txn_0174,acct_operating,quillon_bank_transfers,Quillon Bank Transfers,scheduled,,2027-10-04 09:00:00,11121.61,USD,Payout po-qb-20271004
+txn_0175,acct_operating,northgate_payments,Northgate Payments,scheduled,,2027-10-05 09:00:00,33767.98,USD,Payout po-ng-20271005
+txn_0176,acct_operating,idenza_verify_identity_checks,Idenza Verify identity checks,scheduled,,2027-10-10 09:00:00,-48923.86,USD,Idenza Verify identity checks (kyc-2027-10)
+txn_0177,acct_operating,northgate_payments,Northgate Payments,scheduled,,2027-10-12 09:00:00,34039.49,USD,Payout po-ng-20271012
+txn_0178,acct_operating,payroll,Payroll,scheduled,,2027-10-15 09:00:00,-64817.42,USD,Scheduled payroll run
+txn_0179,acct_operating,cumulon_cloud_hosting,Cumulon Cloud hosting,scheduled,,2027-10-18 09:00:00,-22907.51,USD,Cumulon Cloud hosting (cloud-2027-10)
+txn_0180,acct_operating,quillon_bank_transfers,Quillon Bank Transfers,scheduled,,2027-10-18 09:00:00,11482.34,USD,Payout po-qb-20271018
+txn_0181,acct_operating,northgate_payments,Northgate Payments,scheduled,,2027-10-19 09:00:00,32708.31,USD,Payout po-ng-20271019
+txn_0182,acct_operating,wardline_fraud_screening,Wardline fraud screening,scheduled,,2027-10-22 09:00:00,-14169.87,USD,Wardline fraud screening (fraud-2027-10)
+txn_0183,acct_operating,northgate_payments,Northgate Payments,scheduled,,2027-10-26 09:00:00,32596.10,USD,Payout po-ng-20271026
+txn_0184,acct_operating,payroll,Payroll,scheduled,,2027-10-29 09:00:00,-64817.42,USD,Scheduled payroll run
+txn_0185,acct_operating,quillon_bank_transfers,Quillon Bank Transfers,scheduled,,2027-11-01 09:00:00,11236.86,USD,Payout po-qb-20271101
+txn_0186,acct_operating,northgate_payments,Northgate Payments,scheduled,,2027-11-02 09:00:00,33064.50,USD,Payout po-ng-20271102
+txn_0187,acct_operating,northgate_payments,Northgate Payments,scheduled,,2027-11-09 09:00:00,34243.48,USD,Payout po-ng-20271109
+txn_0188,acct_operating,idenza_verify_identity_checks,Idenza Verify identity checks,scheduled,,2027-11-10 09:00:00,-52284.81,USD,Idenza Verify identity checks (kyc-2027-11)
+txn_0189,acct_operating,payroll,Payroll,scheduled,,2027-11-12 09:00:00,-64817.42,USD,Scheduled payroll run
+txn_0190,acct_operating,quillon_bank_transfers,Quillon Bank Transfers,scheduled,,2027-11-15 09:00:00,11916.70,USD,Payout po-qb-20271115
+txn_0191,acct_operating,northgate_payments,Northgate Payments,scheduled,,2027-11-16 09:00:00,34042.65,USD,Payout po-ng-20271116
+txn_0192,acct_operating,cumulon_cloud_hosting,Cumulon Cloud hosting,scheduled,,2027-11-18 09:00:00,-23819.27,USD,Cumulon Cloud hosting (cloud-2027-11)
+txn_0193,acct_operating,wardline_fraud_screening,Wardline fraud screening,scheduled,,2027-11-22 09:00:00,-14859.11,USD,Wardline fraud screening (fraud-2027-11)
+txn_0194,acct_operating,northgate_payments,Northgate Payments,scheduled,,2027-11-23 09:00:00,34438.84,USD,Payout po-ng-20271123
+txn_0195,acct_operating,payroll,Payroll,scheduled,,2027-11-26 09:00:00,-64817.42,USD,Scheduled payroll run
+txn_0196,acct_operating,quillon_bank_transfers,Quillon Bank Transfers,scheduled,,2027-11-29 09:00:00,11590.39,USD,Payout po-qb-20271129
+txn_0197,acct_operating,northgate_payments,Northgate Payments,scheduled,,2027-11-30 09:00:00,33605.83,USD,Payout po-ng-20271130
+txn_0198,acct_operating,northgate_payments,Northgate Payments,scheduled,,2027-12-07 09:00:00,34436.97,USD,Payout po-ng-20271207
+txn_0199,acct_operating,payroll,Payroll,scheduled,,2027-12-10 09:00:00,-64817.42,USD,Scheduled payroll run
+txn_0200,acct_operating,idenza_verify_identity_checks,Idenza Verify identity checks,scheduled,,2027-12-10 09:00:00,-56216.00,USD,Idenza Verify identity checks (kyc-2027-12)
+txn_0201,acct_operating,quillon_bank_transfers,Quillon Bank Transfers,scheduled,,2027-12-13 09:00:00,12155.47,USD,Payout po-qb-20271213
+txn_0202,acct_operating,northgate_payments,Northgate Payments,scheduled,,2027-12-14 09:00:00,33743.13,USD,Payout po-ng-20271214
+txn_0203,acct_operating,cumulon_cloud_hosting,Cumulon Cloud hosting,scheduled,,2027-12-18 09:00:00,-24918.58,USD,Cumulon Cloud hosting (cloud-2027-12)
+txn_0204,acct_operating,northgate_payments,Northgate Payments,scheduled,,2027-12-21 09:00:00,35843.49,USD,Payout po-ng-20271221
+txn_0205,acct_operating,wardline_fraud_screening,Wardline fraud screening,scheduled,,2027-12-22 09:00:00,-15820.97,USD,Wardline fraud screening (fraud-2027-12)
+txn_0206,acct_operating,payroll,Payroll,scheduled,,2027-12-24 09:00:00,-64817.42,USD,Scheduled payroll run
+txn_0207,acct_operating,quillon_bank_transfers,Quillon Bank Transfers,scheduled,,2027-12-27 09:00:00,12255.40,USD,Payout po-qb-20271227
+txn_0208,acct_operating,northgate_payments,Northgate Payments,scheduled,,2027-12-28 09:00:00,35471.31,USD,Payout po-ng-20271228
+txn_0209,acct_operating,northgate_payments,Northgate Payments,scheduled,,2028-01-04 09:00:00,35574.77,USD,Payout po-ng-20280104
+txn_0210,acct_operating,payroll,Payroll,scheduled,,2028-01-07 09:00:00,-64817.42,USD,Scheduled payroll run
+txn_0211,acct_operating,idenza_verify_identity_checks,Idenza Verify identity checks,scheduled,,2028-01-10 09:00:00,-60947.17,USD,Idenza Verify identity checks (kyc-2028-01)
+txn_0212,acct_operating,quillon_bank_transfers,Quillon Bank Transfers,scheduled,,2028-01-10 09:00:00,12400.51,USD,Payout po-qb-20280110
+txn_0213,acct_operating,northgate_payments,Northgate Payments,scheduled,,2028-01-11 09:00:00,35678.57,USD,Payout po-ng-20280111
+txn_0214,acct_operating,cumulon_cloud_hosting,Cumulon Cloud hosting,scheduled,,2028-01-18 09:00:00,-26181.42,USD,Cumulon Cloud hosting (cloud-2028-01)
+txn_0215,acct_operating,northgate_payments,Northgate Payments,scheduled,,2028-01-18 09:00:00,34719.47,USD,Payout po-ng-20280118
+txn_0216,acct_operating,payroll,Payroll,scheduled,,2028-01-21 09:00:00,-64817.42,USD,Scheduled payroll run
+txn_0217,acct_operating,wardline_fraud_screening,Wardline fraud screening,scheduled,,2028-01-22 09:00:00,-16479.68,USD,Wardline fraud screening (fraud-2028-01)
+txn_0218,acct_operating,quillon_bank_transfers,Quillon Bank Transfers,scheduled,,2028-01-24 09:00:00,12583.34,USD,Payout po-qb-20280124
+txn_0219,acct_operating,northgate_payments,Northgate Payments,scheduled,,2028-01-25 09:00:00,35341.43,USD,Payout po-ng-20280125
+txn_0220,acct_operating,northgate_payments,Northgate Payments,scheduled,,2028-02-01 09:00:00,35845.98,USD,Payout po-ng-20280201
+txn_0221,acct_operating,payroll,Payroll,scheduled,,2028-02-04 09:00:00,-64817.42,USD,Scheduled payroll run
+txn_0222,acct_operating,quillon_bank_transfers,Quillon Bank Transfers,scheduled,,2028-02-07 09:00:00,12286.00,USD,Payout po-qb-20280207
+txn_0223,acct_operating,northgate_payments,Northgate Payments,scheduled,,2028-02-08 09:00:00,36100.85,USD,Payout po-ng-20280208
+txn_0224,acct_operating,annual_pci_and_soc_2_audit,Annual PCI and SOC 2 audit,scheduled,,2028-02-10 09:00:00,-25500.00,USD,Annual PCI and SOC 2 audit (audit-2028)
+txn_0225,acct_operating,idenza_verify_identity_checks,Idenza Verify identity checks,scheduled,,2028-02-10 09:00:00,-65090.87,USD,Idenza Verify identity checks (kyc-2028-02)
+txn_0226,acct_operating,northgate_payments,Northgate Payments,scheduled,,2028-02-15 09:00:00,35191.82,USD,Payout po-ng-20280215
+txn_0227,acct_operating,payroll,Payroll,scheduled,,2028-02-18 09:00:00,-64817.42,USD,Scheduled payroll run
+txn_0228,acct_operating,cumulon_cloud_hosting,Cumulon Cloud hosting,scheduled,,2028-02-18 09:00:00,-27155.48,USD,Cumulon Cloud hosting (cloud-2028-02)
+txn_0229,acct_operating,quillon_bank_transfers,Quillon Bank Transfers,scheduled,,2028-02-21 09:00:00,12448.79,USD,Payout po-qb-20280221
+txn_0230,acct_operating,wardline_fraud_screening,Wardline fraud screening,scheduled,,2028-02-22 09:00:00,-17382.42,USD,Wardline fraud screening (fraud-2028-02)
+txn_0231,acct_operating,northgate_payments,Northgate Payments,scheduled,,2028-02-22 09:00:00,37319.52,USD,Payout po-ng-20280222
+txn_0232,acct_operating,northgate_payments,Northgate Payments,scheduled,,2028-02-29 09:00:00,36509.51,USD,Payout po-ng-20280229
+txn_0233,acct_operating,payroll,Payroll,scheduled,,2028-03-03 09:00:00,-64817.42,USD,Scheduled payroll run
+txn_0234,acct_operating,quillon_bank_transfers,Quillon Bank Transfers,scheduled,,2028-03-06 09:00:00,12408.26,USD,Payout po-qb-20280306
+txn_0235,acct_operating,northgate_payments,Northgate Payments,scheduled,,2028-03-07 09:00:00,35926.38,USD,Payout po-ng-20280307
+txn_0236,acct_operating,idenza_verify_identity_checks,Idenza Verify identity checks,scheduled,,2028-03-10 09:00:00,-69801.26,USD,Idenza Verify identity checks (kyc-2028-03)
+txn_0237,acct_operating,northgate_payments,Northgate Payments,scheduled,,2028-03-14 09:00:00,37191.10,USD,Payout po-ng-20280314
+txn_0238,acct_operating,payroll,Payroll,scheduled,,2028-03-17 09:00:00,-64817.42,USD,Scheduled payroll run
+txn_0239,acct_operating,cumulon_cloud_hosting,Cumulon Cloud hosting,scheduled,,2028-03-18 09:00:00,-28170.64,USD,Cumulon Cloud hosting (cloud-2028-03)
+txn_0240,acct_operating,quillon_bank_transfers,Quillon Bank Transfers,scheduled,,2028-03-20 09:00:00,13025.54,USD,Payout po-qb-20280320
+txn_0241,acct_operating,northgate_payments,Northgate Payments,scheduled,,2028-03-21 09:00:00,37837.94,USD,Payout po-ng-20280321
+txn_0242,acct_operating,wardline_fraud_screening,Wardline fraud screening,scheduled,,2028-03-22 09:00:00,-18565.50,USD,Wardline fraud screening (fraud-2028-03)
+txn_0243,acct_operating,northgate_payments,Northgate Payments,scheduled,,2028-03-28 09:00:00,37076.94,USD,Payout po-ng-20280328
+txn_0244,acct_operating,payroll,Payroll,scheduled,,2028-03-31 09:00:00,-64817.42,USD,Scheduled payroll run
+txn_0245,acct_operating,quillon_bank_transfers,Quillon Bank Transfers,scheduled,,2028-04-03 09:00:00,12509.60,USD,Payout po-qb-20280403
+txn_0246,acct_operating,northgate_payments,Northgate Payments,scheduled,,2028-04-04 09:00:00,38341.29,USD,Payout po-ng-20280404
+txn_0247,acct_operating,idenza_verify_identity_checks,Idenza Verify identity checks,scheduled,,2028-04-10 09:00:00,-76159.68,USD,Idenza Verify identity checks (kyc-2028-04)
+txn_0248,acct_operating,northgate_payments,Northgate Payments,scheduled,,2028-04-11 09:00:00,37707.01,USD,Payout po-ng-20280411
+txn_0249,acct_operating,payroll,Payroll,scheduled,,2028-04-14 09:00:00,-64817.42,USD,Scheduled payroll run
+txn_0250,acct_operating,quillon_bank_transfers,Quillon Bank Transfers,scheduled,,2028-04-17 09:00:00,12719.76,USD,Payout po-qb-20280417
+txn_0251,acct_operating,cumulon_cloud_hosting,Cumulon Cloud hosting,scheduled,,2028-04-18 09:00:00,-29507.50,USD,Cumulon Cloud hosting (cloud-2028-04)
+txn_0252,acct_operating,northgate_payments,Northgate Payments,scheduled,,2028-04-18 09:00:00,38068.91,USD,Payout po-ng-20280418
+txn_0253,acct_operating,wardline_fraud_screening,Wardline fraud screening,scheduled,,2028-04-22 09:00:00,-19661.76,USD,Wardline fraud screening (fraud-2028-04)
+txn_0254,acct_operating,northgate_payments,Northgate Payments,scheduled,,2028-04-25 09:00:00,37604.21,USD,Payout po-ng-20280425
+txn_0255,acct_operating,payroll,Payroll,scheduled,,2028-04-28 09:00:00,-64817.42,USD,Scheduled payroll run
+txn_0256,acct_operating,quillon_bank_transfers,Quillon Bank Transfers,scheduled,,2028-05-01 09:00:00,13115.21,USD,Payout po-qb-20280501
+txn_0257,acct_operating,northgate_payments,Northgate Payments,scheduled,,2028-05-02 09:00:00,38181.08,USD,Payout po-ng-20280502
+txn_0258,acct_operating,northgate_payments,Northgate Payments,scheduled,,2028-05-09 09:00:00,38923.64,USD,Payout po-ng-20280509
+txn_0259,acct_operating,idenza_verify_identity_checks,Idenza Verify identity checks,scheduled,,2028-05-10 09:00:00,-81699.86,USD,Idenza Verify identity checks (kyc-2028-05)
+txn_0260,acct_operating,payroll,Payroll,scheduled,,2028-05-12 09:00:00,-64817.42,USD,Scheduled payroll run
+txn_0261,acct_operating,quillon_bank_transfers,Quillon Bank Transfers,scheduled,,2028-05-15 09:00:00,12744.74,USD,Payout po-qb-20280515
+txn_0262,acct_operating,northgate_payments,Northgate Payments,scheduled,,2028-05-16 09:00:00,38540.13,USD,Payout po-ng-20280516
+txn_0263,acct_operating,cumulon_cloud_hosting,Cumulon Cloud hosting,scheduled,,2028-05-18 09:00:00,-31096.56,USD,Cumulon Cloud hosting (cloud-2028-05)
+txn_0264,acct_operating,wardline_fraud_screening,Wardline fraud screening,scheduled,,2028-05-22 09:00:00,-20833.06,USD,Wardline fraud screening (fraud-2028-05)
+txn_0265,acct_operating,northgate_payments,Northgate Payments,scheduled,,2028-05-23 09:00:00,39484.87,USD,Payout po-ng-20280523
+txn_0266,acct_operating,payroll,Payroll,scheduled,,2028-05-26 09:00:00,-64817.42,USD,Scheduled payroll run
+txn_0267,acct_operating,quillon_bank_transfers,Quillon Bank Transfers,scheduled,,2028-05-29 09:00:00,13470.52,USD,Payout po-qb-20280529
+txn_0268,acct_operating,northgate_payments,Northgate Payments,scheduled,,2028-05-30 09:00:00,38127.73,USD,Payout po-ng-20280530
+txn_0269,acct_operating,northgate_payments,Northgate Payments,scheduled,,2028-06-06 09:00:00,40358.79,USD,Payout po-ng-20280606
+txn_0270,acct_operating,payroll,Payroll,scheduled,,2028-06-09 09:00:00,-64817.42,USD,Scheduled payroll run
+txn_0271,acct_operating,idenza_verify_identity_checks,Idenza Verify identity checks,scheduled,,2028-06-10 09:00:00,-88731.03,USD,Idenza Verify identity checks (kyc-2028-06)
+txn_0272,acct_operating,quillon_bank_transfers,Quillon Bank Transfers,scheduled,,2028-06-12 09:00:00,13123.15,USD,Payout po-qb-20280612
+txn_0273,acct_operating,northgate_payments,Northgate Payments,scheduled,,2028-06-13 09:00:00,38817.40,USD,Payout po-ng-20280613
+txn_0274,acct_operating,cumulon_cloud_hosting,Cumulon Cloud hosting,scheduled,,2028-06-18 09:00:00,-32379.40,USD,Cumulon Cloud hosting (cloud-2028-06)
+txn_0275,acct_operating,northgate_payments,Northgate Payments,scheduled,,2028-06-20 09:00:00,39808.91,USD,Payout po-ng-20280620
+txn_0276,acct_operating,wardline_fraud_screening,Wardline fraud screening,scheduled,,2028-06-22 09:00:00,-21885.40,USD,Wardline fraud screening (fraud-2028-06)
+txn_0277,acct_operating,payroll,Payroll,scheduled,,2028-06-23 09:00:00,-64817.42,USD,Scheduled payroll run
+txn_0278,acct_operating,quillon_bank_transfers,Quillon Bank Transfers,scheduled,,2028-06-26 09:00:00,13151.90,USD,Payout po-qb-20280626
+txn_0279,acct_operating,northgate_payments,Northgate Payments,scheduled,,2028-06-27 09:00:00,40058.16,USD,Payout po-ng-20280627
+txn_0280,acct_operating,northgate_payments,Northgate Payments,scheduled,,2028-07-04 09:00:00,38988.38,USD,Payout po-ng-20280704
+txn_0281,acct_operating,payroll,Payroll,scheduled,,2028-07-07 09:00:00,-64817.42,USD,Scheduled payroll run
+txn_0282,acct_operating,idenza_verify_identity_checks,Idenza Verify identity checks,scheduled,,2028-07-10 09:00:00,-93665.32,USD,Idenza Verify identity checks (kyc-2028-07)
+txn_0283,acct_operating,quillon_bank_transfers,Quillon Bank Transfers,scheduled,,2028-07-10 09:00:00,13888.90,USD,Payout po-qb-20280710
+txn_0284,acct_operating,northgate_payments,Northgate Payments,scheduled,,2028-07-11 09:00:00,40609.91,USD,Payout po-ng-20280711
+txn_0285,acct_operating,cumulon_cloud_hosting,Cumulon Cloud hosting,scheduled,,2028-07-18 09:00:00,-33832.16,USD,Cumulon Cloud hosting (cloud-2028-07)
+txn_0286,acct_operating,northgate_payments,Northgate Payments,scheduled,,2028-07-18 09:00:00,40262.71,USD,Payout po-ng-20280718
+txn_0287,acct_operating,payroll,Payroll,scheduled,,2028-07-21 09:00:00,-64817.42,USD,Scheduled payroll run
+txn_0288,acct_operating,wardline_fraud_screening,Wardline fraud screening,scheduled,,2028-07-22 09:00:00,-23023.04,USD,Wardline fraud screening (fraud-2028-07)
+txn_0289,acct_operating,quillon_bank_transfers,Quillon Bank Transfers,scheduled,,2028-07-24 09:00:00,13482.72,USD,Payout po-qb-20280724
+txn_0290,acct_operating,northgate_payments,Northgate Payments,scheduled,,2028-07-25 09:00:00,40746.94,USD,Payout po-ng-20280725
+txn_0291,acct_operating,northgate_payments,Northgate Payments,scheduled,,2028-08-01 09:00:00,40971.28,USD,Payout po-ng-20280801
+txn_0292,acct_operating,payroll,Payroll,scheduled,,2028-08-04 09:00:00,-64817.42,USD,Scheduled payroll run
+txn_0293,acct_operating,quillon_bank_transfers,Quillon Bank Transfers,scheduled,,2028-08-07 09:00:00,14140.16,USD,Payout po-qb-20280807
+txn_0294,acct_operating,northgate_payments,Northgate Payments,scheduled,,2028-08-08 09:00:00,40193.94,USD,Payout po-ng-20280808
+txn_0295,acct_operating,idenza_verify_identity_checks,Idenza Verify identity checks,scheduled,,2028-08-10 09:00:00,-100202.19,USD,Idenza Verify identity checks (kyc-2028-08)
+txn_0296,acct_operating,northgate_payments,Northgate Payments,scheduled,,2028-08-15 09:00:00,40583.52,USD,Payout po-ng-20280815
+txn_0297,acct_operating,payroll,Payroll,scheduled,,2028-08-18 09:00:00,-64817.42,USD,Scheduled payroll run
+txn_0298,acct_operating,cumulon_cloud_hosting,Cumulon Cloud hosting,scheduled,,2028-08-18 09:00:00,-35299.47,USD,Cumulon Cloud hosting (cloud-2028-08)
+txn_0299,acct_operating,quillon_bank_transfers,Quillon Bank Transfers,scheduled,,2028-08-21 09:00:00,14314.68,USD,Payout po-qb-20280821
+txn_0300,acct_operating,wardline_fraud_screening,Wardline fraud screening,scheduled,,2028-08-22 09:00:00,-24280.95,USD,Wardline fraud screening (fraud-2028-08)
+txn_0301,acct_operating,northgate_payments,Northgate Payments,scheduled,,2028-08-22 09:00:00,41507.77,USD,Payout po-ng-20280822
+txn_0302,acct_operating,northgate_payments,Northgate Payments,scheduled,,2028-08-29 09:00:00,41369.18,USD,Payout po-ng-20280829
+txn_0303,acct_operating,payroll,Payroll,scheduled,,2028-09-01 09:00:00,-64817.42,USD,Scheduled payroll run
+txn_0304,acct_operating,quillon_bank_transfers,Quillon Bank Transfers,scheduled,,2028-09-04 09:00:00,13846.77,USD,Payout po-qb-20280904
+txn_0305,acct_operating,northgate_payments,Northgate Payments,scheduled,,2028-09-05 09:00:00,41887.41,USD,Payout po-ng-20280905
+txn_0306,acct_operating,idenza_verify_identity_checks,Idenza Verify identity checks,scheduled,,2028-09-10 09:00:00,-109588.58,USD,Idenza Verify identity checks (kyc-2028-09)
+txn_0307,acct_operating,northgate_payments,Northgate Payments,scheduled,,2028-09-12 09:00:00,41039.99,USD,Payout po-ng-20280912
+txn_0308,acct_operating,payroll,Payroll,scheduled,,2028-09-15 09:00:00,-64817.42,USD,Scheduled payroll run
+txn_0309,acct_operating,cumulon_cloud_hosting,Cumulon Cloud hosting,scheduled,,2028-09-18 09:00:00,-36769.94,USD,Cumulon Cloud hosting (cloud-2028-09)
+txn_0310,acct_operating,quillon_bank_transfers,Quillon Bank Transfers,scheduled,,2028-09-18 09:00:00,14177.69,USD,Payout po-qb-20280918
+txn_0311,acct_operating,northgate_payments,Northgate Payments,scheduled,,2028-09-19 09:00:00,42706.36,USD,Payout po-ng-20280919
+txn_0312,acct_operating,wardline_fraud_screening,Wardline fraud screening,scheduled,,2028-09-22 09:00:00,-25681.35,USD,Wardline fraud screening (fraud-2028-09)
+txn_0313,acct_operating,northgate_payments,Northgate Payments,scheduled,,2028-09-26 09:00:00,42369.39,USD,Payout po-ng-20280926
+txn_0314,acct_operating,payroll,Payroll,scheduled,,2028-09-29 09:00:00,-64817.42,USD,Scheduled payroll run
+txn_0315,acct_operating,quillon_bank_transfers,Quillon Bank Transfers,scheduled,,2028-10-02 09:00:00,14328.22,USD,Payout po-qb-20281002
+txn_0316,acct_operating,northgate_payments,Northgate Payments,scheduled,,2028-10-03 09:00:00,41927.44,USD,Payout po-ng-20281003
+txn_0317,acct_operating,idenza_verify_identity_checks,Idenza Verify identity checks,scheduled,,2028-10-10 09:00:00,-117905.94,USD,Idenza Verify identity checks (kyc-2028-10)
+txn_0318,acct_operating,northgate_payments,Northgate Payments,scheduled,,2028-10-10 09:00:00,42848.99,USD,Payout po-ng-20281010
+txn_0319,acct_operating,payroll,Payroll,scheduled,,2028-10-13 09:00:00,-64817.42,USD,Scheduled payroll run
+txn_0320,acct_operating,quillon_bank_transfers,Quillon Bank Transfers,scheduled,,2028-10-16 09:00:00,14563.62,USD,Payout po-qb-20281016
+txn_0321,acct_operating,northgate_payments,Northgate Payments,scheduled,,2028-10-17 09:00:00,43938.96,USD,Payout po-ng-20281017
+txn_0322,acct_operating,cumulon_cloud_hosting,Cumulon Cloud hosting,scheduled,,2028-10-18 09:00:00,-38636.63,USD,Cumulon Cloud hosting (cloud-2028-10)
+txn_0323,acct_operating,wardline_fraud_screening,Wardline fraud screening,scheduled,,2028-10-22 09:00:00,-27090.75,USD,Wardline fraud screening (fraud-2028-10)
+txn_0324,acct_operating,northgate_payments,Northgate Payments,scheduled,,2028-10-24 09:00:00,43057.41,USD,Payout po-ng-20281024
+txn_0325,acct_operating,payroll,Payroll,scheduled,,2028-10-27 09:00:00,-64817.42,USD,Scheduled payroll run
+txn_0326,acct_operating,quillon_bank_transfers,Quillon Bank Transfers,scheduled,,2028-10-30 09:00:00,14249.14,USD,Payout po-qb-20281030
+txn_0327,acct_operating,northgate_payments,Northgate Payments,scheduled,,2028-10-31 09:00:00,43455.69,USD,Payout po-ng-20281031
+txn_0328,acct_operating,northgate_payments,Northgate Payments,scheduled,,2028-11-07 09:00:00,42564.11,USD,Payout po-ng-20281107
+txn_0329,acct_operating,payroll,Payroll,scheduled,,2028-11-10 09:00:00,-64817.42,USD,Scheduled payroll run
+txn_0330,acct_operating,idenza_verify_identity_checks,Idenza Verify identity checks,scheduled,,2028-11-10 09:00:00,-125680.65,USD,Idenza Verify identity checks (kyc-2028-11)
+txn_0331,acct_operating,quillon_bank_transfers,Quillon Bank Transfers,scheduled,,2028-11-13 09:00:00,14717.37,USD,Payout po-qb-20281113
+txn_0332,acct_operating,northgate_payments,Northgate Payments,scheduled,,2028-11-14 09:00:00,43752.01,USD,Payout po-ng-20281114
+txn_0333,acct_operating,cumulon_cloud_hosting,Cumulon Cloud hosting,scheduled,,2028-11-18 09:00:00,-40191.77,USD,Cumulon Cloud hosting (cloud-2028-11)
+txn_0334,acct_operating,northgate_payments,Northgate Payments,scheduled,,2028-11-21 09:00:00,44243.10,USD,Payout po-ng-20281121
+txn_0335,acct_operating,wardline_fraud_screening,Wardline fraud screening,scheduled,,2028-11-22 09:00:00,-28728.62,USD,Wardline fraud screening (fraud-2028-11)
+txn_0336,acct_operating,payroll,Payroll,scheduled,,2028-11-24 09:00:00,-64817.42,USD,Scheduled payroll run
+txn_0337,acct_operating,quillon_bank_transfers,Quillon Bank Transfers,scheduled,,2028-11-27 09:00:00,14957.21,USD,Payout po-qb-20281127
+txn_0338,acct_operating,northgate_payments,Northgate Payments,scheduled,,2028-11-28 09:00:00,43566.23,USD,Payout po-ng-20281128
+txn_0339,acct_operating,northgate_payments,Northgate Payments,scheduled,,2028-12-05 09:00:00,44408.20,USD,Payout po-ng-20281205
+txn_0340,acct_operating,payroll,Payroll,scheduled,,2028-12-08 09:00:00,-64817.42,USD,Scheduled payroll run
+txn_0341,acct_operating,payroll,Payroll,scheduled,,2028-12-22 09:00:00,-64817.42,USD,Scheduled payroll run
