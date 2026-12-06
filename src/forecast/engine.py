@@ -16,7 +16,6 @@ Run from the project root:
 """
 from __future__ import annotations
 
-import argparse
 import calendar
 import json
 from datetime import date, timedelta
@@ -119,7 +118,7 @@ def validate_input(data: dict) -> None:
 
 # ---------------------------------------------------------------- forecast
 
-def _schedule(first: date, freq: str, after: date, through: date, label: str):
+def _schedule(first: date, freq: str, after: date, through: date, label: str, day_of_month=None):
     """Dates of one repeating item that fall in (after, through]."""
     if freq == "one_time":
         if after < first <= through:
@@ -134,6 +133,8 @@ def _schedule(first: date, freq: str, after: date, through: date, label: str):
         n = 0
         while True:
             d = add_months(first, n)
+            if day_of_month is not None:
+                d = d.replace(day=min(day_of_month, calendar.monthrange(d.year, d.month)[1]))
             if d > through:
                 break
             if d > after:
@@ -144,7 +145,11 @@ def _schedule(first: date, freq: str, after: date, through: date, label: str):
 
 
 def _bill_dates(bill: dict, after: date, through: date):
-    return _schedule(_d(bill["next_due"]), bill["frequency"], after, through, f"bill {bill['id']}")
+    skip_months = {value[:7] for value in bill.get("skip_dates", ())}
+    for day in _schedule(_d(bill["next_due"]), bill["frequency"], after, through,
+                         f"bill {bill['id']}", bill.get("day_of_month")):
+        if day.isoformat()[:7] not in skip_months:
+            yield day
 
 
 def _collect_events(data: dict, as_of: date, through: date):
@@ -244,7 +249,7 @@ def forecast(data: dict, horizon_days: int = HORIZON_DAYS) -> dict:
         "first_negative_date": first_negative.isoformat() if first_negative else None,
         "lowest_safe_to_spend": float(lowest_safe),
         "lowest_safe_to_spend_date": lowest_safe_date.isoformat(),
-        "warnings": warnings,
+        "warnings": [*data.get("processing_warnings", ()), *warnings],
     }
 
 
@@ -311,41 +316,3 @@ def format_batch_summary(results: list) -> str:
             lines.append(f"{str(r['account_id']):<{width}}{_usd(r['lowest_balance']):>12}  "
                          f"{r['lowest_date']:<11}{'YES' if r['goes_below_zero'] else 'no':<11}")
     return "\n".join(lines)
-
-
-def main(argv=None) -> None:
-    parser = argparse.ArgumentParser(prog="python -m forecast", description="Operating cash forecast")
-    parser.add_argument("input", help="input JSON: one account, or a list of accounts for a batch")
-    parser.add_argument("--scenario", help="path to a JSON file holding one scenario change")
-    parser.add_argument("--runway", action="store_true",
-                        help="show months of runway and the cash-out date instead of the 30-day forecast")
-    parser.add_argument("--json", action="store_true", help="print the full result as JSON")
-    args = parser.parse_args(argv)
-
-    data = load_input(args.input)
-    if isinstance(data, list):
-        results = forecast_batch(data)
-        print(json.dumps(results, indent=2) if args.json else format_batch_summary(results))
-        return
-    change = None
-    if args.scenario:
-        with open(args.scenario, encoding="utf-8") as f:
-            change = json.load(f)
-
-    if args.runway:
-        from .runway import (calculate_runway, format_runway, format_scenario_runway,
-                             scenario_runway)
-        if change:
-            report = scenario_runway(data, change)
-            print(json.dumps(report, indent=2) if args.json else format_scenario_runway(report))
-        else:
-            report = calculate_runway(data)
-            print(json.dumps(report, indent=2) if args.json else format_runway(report))
-        return
-
-    if change:
-        from .scenarios import forecast_with_scenario
-        result = forecast_with_scenario(data, change)
-    else:
-        result = forecast(data)
-    print(json.dumps(result, indent=2) if args.json else format_summary(result))
