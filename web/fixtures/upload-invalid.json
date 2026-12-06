@@ -1,0 +1,244 @@
+{
+ "status": "invalid",
+ "files": [
+  {
+   "file": "accounts",
+   "filename": "accounts.csv",
+   "row_count": 3,
+   "columns": [
+    "account_id",
+    "account_name",
+    "balance",
+    "currency",
+    "balance_datetime"
+   ],
+   "missing_columns": [],
+   "preview": [
+    {
+     "account_id": "acct_operating",
+     "account_name": "Operating Checking",
+     "balance": "19434.51",
+     "currency": "USD",
+     "balance_datetime": "2026-10-31 23:59:59"
+    },
+    {
+     "account_id": "acct_tax",
+     "account_name": "Tax Reserve",
+     "balance": "4200.00",
+     "currency": "USD",
+     "balance_datetime": "2026-10-31 23:59:59"
+    },
+    {
+     "account_id": "acct_savings",
+     "account_name": "Business Savings",
+     "balance": "7512.47",
+     "currency": "USD",
+     "balance_datetime": "2026-10-31 23:59:59"
+    }
+   ]
+  },
+  {
+   "file": "transactions",
+   "filename": "transactions.csv",
+   "row_count": 83,
+   "columns": [
+    "transaction_id",
+    "account_id",
+    "counterparty_id",
+    "counterparty_name",
+    "status",
+    "transaction_datetime",
+    "scheduled_datetime",
+    "amount",
+    "currency",
+    "description"
+   ],
+   "missing_columns": [],
+   "preview": [
+    {
+     "transaction_id": "txn_0001",
+     "account_id": "acct_operating",
+     "counterparty_id": "vendor_harbor",
+     "counterparty_name": "Harbor Workspace",
+     "status": "completed",
+     "transaction_datetime": "2026-05-05 08:11:00",
+     "scheduled_datetime": "2026-05-05 09:00:00",
+     "amount": "-950.00",
+     "currency": "USD",
+     "description": "ACH DEBIT HARBOR WORKSPACE HW-2026-05"
+    },
+    {
+     "transaction_id": "txn_0002",
+     "account_id": "acct_operating",
+     "counterparty_id": "vendor_adobe",
+     "counterparty_name": "Adobe",
+     "status": "completed",
+     "transaction_datetime": "2026-05-08 15:28:13",
+     "scheduled_datetime": "",
+     "amount": "-64.99",
+     "currency": "USD",
+     "description": "ADOBE CREATIVE CLOUD"
+    },
+    {
+     "transaction_id": "txn_0003",
+     "account_id": "acct_operating",
+     "counterparty_id": "vendor_google",
+     "counterparty_name": "Google Workspace",
+     "status": "completed",
+     "transaction_datetime": "2026-05-11 12:45:26",
+     "scheduled_datetime": "",
+     "amount": "-28.80",
+     "currency": "USD",
+     "description": "GOOGLE WORKSPACE JUNIPER"
+    },
+    {
+     "transaction_id": "txn_0004",
+     "account_id": "acct_operating",
+     "counterparty_id": "client_northstar",
+     "counterparty_name": "Northstar Labs",
+     "status": "completed",
+     "transaction_datetime": "2026-05-13 09:02:39",
+     "scheduled_datetime": "",
+     "amount": "3200.00",
+     "currency": "USD",
+     "description": "ACH CREDIT NORTHSTAR LABS / JDS-2605-01"
+    },
+    {
+     "transaction_id": "txn_0005",
+     "account_id": "acct_operating",
+     "counterparty_id": "vendor_internet",
+     "counterparty_name": "Metro Fiber",
+     "status": "completed",
+     "transaction_datetime": "2026-05-14 16:19:52",
+     "scheduled_datetime": "",
+     "amount": "-89.00",
+     "currency": "USD",
+     "description": "METRO FIBER AUTOPAY"
+    }
+   ]
+  },
+  {
+   "file": "invoices",
+   "filename": "invoices.csv",
+   "row_count": 30,
+   "columns": [
+    "invoice_id",
+    "account_id",
+    "counterparty_id",
+    "counterparty_name",
+    "direction",
+    "issue_date",
+    "amount",
+    "currency",
+    "description"
+   ],
+   "missing_columns": [
+    "due_date"
+   ],
+   "preview": [
+    {
+     "invoice_id": "HW-2026-05",
+     "account_id": "acct_operating",
+     "counterparty_id": "vendor_harbor",
+     "counterparty_name": "Harbor Workspace",
+     "direction": "payable",
+     "issue_date": "2026-05-01",
+     "amount": "950.00",
+     "currency": "USD",
+     "description": "May studio workspace"
+    },
+    {
+     "invoice_id": "JDS-2605-01",
+     "account_id": "acct_operating",
+     "counterparty_id": "client_northstar",
+     "counterparty_name": "Northstar Labs",
+     "direction": "receivable",
+     "issue_date": "2026-05-01",
+     "amount": "3200.00",
+     "currency": "USD",
+     "description": "May product design retainer"
+    },
+    {
+     "invoice_id": "JDS-2605-02",
+     "account_id": "acct_operating",
+     "counterparty_id": "client_cedar",
+     "counterparty_name": "Cedar & Finch Consulting",
+     "direction": "receivable",
+     "issue_date": "2026-05-04",
+     "amount": "2400.00",
+     "currency": "USD",
+     "description": "May brand and content services"
+    },
+    {
+     "invoice_id": "AM-2605",
+     "account_id": "acct_operating",
+     "counterparty_id": "vendor_alex",
+     "counterparty_name": "Alex Morgan",
+     "direction": "payable",
+     "issue_date": "2026-05-12",
+     "amount": "1150.00",
+     "currency": "USD",
+     "description": "May illustration and production support"
+    },
+    {
+     "invoice_id": "HW-2026-06",
+     "account_id": "acct_operating",
+     "counterparty_id": "vendor_harbor",
+     "counterparty_name": "Harbor Workspace",
+     "direction": "payable",
+     "issue_date": "2026-06-01",
+     "amount": "950.00",
+     "currency": "USD",
+     "description": "June studio workspace"
+    }
+   ]
+  }
+ ],
+ "accounts": [
+  {
+   "account_id": "acct_operating",
+   "account_name": "Operating Checking",
+   "balance": 19434.51,
+   "currency": "USD",
+   "suggested_type": "operating",
+   "type": "operating"
+  },
+  {
+   "account_id": "acct_tax",
+   "account_name": "Tax Reserve",
+   "balance": 4200.0,
+   "currency": "USD",
+   "suggested_type": "customer_funds",
+   "type": "customer_funds"
+  },
+  {
+   "account_id": "acct_savings",
+   "account_name": "Business Savings",
+   "balance": 7512.47,
+   "currency": "USD",
+   "suggested_type": "customer_funds",
+   "type": "customer_funds"
+  }
+ ],
+ "active": null,
+ "errors": [
+  {
+   "file": "invoices",
+   "row": null,
+   "column": "due_date",
+   "message": "Missing column: due_date"
+  },
+  {
+   "file": "transactions",
+   "row": 14,
+   "column": "amount",
+   "message": "\"12,00\" is not a number"
+  },
+  {
+   "file": "transactions",
+   "row": 31,
+   "column": "status",
+   "message": "\"pending\" is not one of: completed, scheduled"
+  }
+ ]
+}

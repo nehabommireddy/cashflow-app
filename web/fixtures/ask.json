@@ -1,0 +1,44 @@
+{
+ "question": "What if our processor pays 30 days late?",
+ "understood": true,
+ "answer": "If Northgate Payments pays 30 days late, operating cash runs out on Feb 5, 2027 instead of Apr 18, 2027. Runway goes from 4.4 to 2.0 months.",
+ "source": "fallback",
+ "change": {
+  "type": "late_payout",
+  "source": "Northgate Payments",
+  "days": 30,
+  "label": "Northgate Payments pays 30 days late"
+ },
+ "scenario": {
+  "changes": [
+   {
+    "type": "late_payout",
+    "source": "Northgate Payments",
+    "days": 30,
+    "label": "Northgate Payments pays 30 days late"
+   }
+  ],
+  "runway_before": {
+   "months": 4.4,
+   "cash_out_date": "2027-04-18",
+   "beyond_horizon": false,
+   "max_months": 24
+  },
+  "runway_after": {
+   "months": 2.0,
+   "cash_out_date": "2027-02-05",
+   "beyond_horizon": false,
+   "max_months": 24
+  },
+  "status_before": {
+   "level": "urgent",
+   "label": "Urgent"
+  },
+  "status_after": {
+   "level": "urgent",
+   "label": "Urgent"
+  },
+  "months_change": -2.4,
+  "engine_summary": "Runway changes from 4.4 to 2.0 months (-2.4); cash-out moves from 2027-04-18 to 2027-02-05."
+ }
+}

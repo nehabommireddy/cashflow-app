@@ -1,0 +1,181 @@
+{
+ "dataset": {
+  "id": "danger",
+  "name": "Larkfield Pay",
+  "kind": "demo"
+ },
+ "company": "Larkfield Pay",
+ "as_of": "2026-12-05",
+ "currency": "USD",
+ "accounts": [
+  {
+   "account_id": "acct_operating",
+   "account_name": "Operating",
+   "type": "operating",
+   "balance": 318400.0,
+   "counts_toward_runway": true
+  },
+  {
+   "account_id": "acct_fbo",
+   "account_name": "Customer funds (FBO)",
+   "type": "customer_funds",
+   "balance": 2350000.0,
+   "counts_toward_runway": false
+  }
+ ],
+ "operating_cash": 318400.0,
+ "runway": {
+  "months": 4.4,
+  "cash_out_date": "2027-04-18",
+  "beyond_horizon": false,
+  "max_months": 24
+ },
+ "status": {
+  "level": "urgent",
+  "label": "Urgent"
+ },
+ "headline": "About 4.4 months of operating cash left.",
+ "summary": [
+  "At the current pace, operating cash runs out on Apr 18, 2027.",
+  "The lowest point in the next 90 days is $115,659.03 on Mar 5, 2027.",
+  "Customer funds of $2,350,000.00 are held separately and are not counted."
+ ],
+ "warnings": [],
+ "upcoming_window_days": 30,
+ "upcoming_payouts": [
+  {
+   "id": "po-ng-held",
+   "source": "Northgate Payments",
+   "amount": 88400.0,
+   "scheduled_date": "2026-11-27",
+   "expected_date": "2027-01-15",
+   "days_late": 49,
+   "likely_late": true,
+   "p_late": 0.68,
+   "overdue": true,
+   "note": "Held by the processor; release date set by hand"
+  },
+  {
+   "id": "po-bl-261214",
+   "source": "Brightline Card Network",
+   "amount": 9239.97,
+   "scheduled_date": "2026-12-14",
+   "expected_date": "2026-12-14",
+   "days_late": 0,
+   "likely_late": false,
+   "p_late": 0.0,
+   "overdue": false,
+   "note": null
+  },
+  {
+   "id": "po-ng-261211",
+   "source": "Northgate Payments",
+   "amount": 26454.23,
+   "scheduled_date": "2026-12-11",
+   "expected_date": "2026-12-15",
+   "days_late": 4,
+   "likely_late": true,
+   "p_late": 0.68,
+   "overdue": false,
+   "note": null
+  },
+  {
+   "id": "po-ng-261218",
+   "source": "Northgate Payments",
+   "amount": 26612.95,
+   "scheduled_date": "2026-12-18",
+   "expected_date": "2026-12-22",
+   "days_late": 4,
+   "likely_late": true,
+   "p_late": 0.68,
+   "overdue": false,
+   "note": null
+  },
+  {
+   "id": "po-bl-261228",
+   "source": "Brightline Card Network",
+   "amount": 9295.41,
+   "scheduled_date": "2026-12-28",
+   "expected_date": "2026-12-28",
+   "days_late": 0,
+   "likely_late": false,
+   "p_late": 0.0,
+   "overdue": false,
+   "note": null
+  },
+  {
+   "id": "po-ng-261225",
+   "source": "Northgate Payments",
+   "amount": 26772.63,
+   "scheduled_date": "2026-12-25",
+   "expected_date": "2026-12-29",
+   "days_late": 4,
+   "likely_late": true,
+   "p_late": 0.68,
+   "overdue": false,
+   "note": null
+  },
+  {
+   "id": "po-ng-270101",
+   "source": "Northgate Payments",
+   "amount": 26933.26,
+   "scheduled_date": "2027-01-01",
+   "expected_date": "2027-01-05",
+   "days_late": 4,
+   "likely_late": true,
+   "p_late": 0.68,
+   "overdue": false,
+   "note": null
+  }
+ ],
+ "upcoming_costs": [
+  {
+   "id": "bank-program",
+   "name": "Sponsor bank program fee",
+   "amount": 12000.0,
+   "date": "2026-12-08",
+   "cost_type": "fixed"
+  },
+  {
+   "id": "kyc-2026-12",
+   "name": "Veridian KYC checks",
+   "amount": 21000.0,
+   "date": "2026-12-10",
+   "cost_type": "usage"
+  },
+  {
+   "id": "payroll",
+   "name": "Payroll",
+   "amount": 71500.0,
+   "date": "2026-12-11",
+   "cost_type": "fixed"
+  },
+  {
+   "id": "cloud-2026-12",
+   "name": "Cloud hosting",
+   "amount": 14000.0,
+   "date": "2026-12-18",
+   "cost_type": "usage"
+  },
+  {
+   "id": "payroll",
+   "name": "Payroll",
+   "amount": 71500.0,
+   "date": "2026-12-25",
+   "cost_type": "fixed"
+  },
+  {
+   "id": "rent",
+   "name": "Office lease",
+   "amount": 9500.0,
+   "date": "2027-01-01",
+   "cost_type": "fixed"
+  }
+ ],
+ "suggested_questions": [
+  "What if our processor pays 30 days late?",
+  "What if payment volume drops 20%?",
+  "What if we close a $400k bridge round on Feb 1?"
+ ],
+ "scenario": null
+}

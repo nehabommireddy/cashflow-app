@@ -1,0 +1,8 @@
+{
+ "question": "What is the weather?",
+ "understood": false,
+ "answer": "I can model late payouts, volume changes, new costs, cancelled costs, and new funding. Try one of the suggested questions.",
+ "source": "fallback",
+ "change": null,
+ "scenario": null
+}

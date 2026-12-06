@@ -1,0 +1,532 @@
+{
+ "days": 30,
+ "as_of": "2026-12-05",
+ "currency": "USD",
+ "baseline": {
+  "starting_balance": 318400.0,
+  "ending_balance": 217275.19,
+  "lowest_balance": 190707.15,
+  "lowest_date": "2026-12-25",
+  "goes_below_zero": false,
+  "first_negative_date": null,
+  "daily": [
+   {
+    "date": "2026-12-06",
+    "balance": 318400.0,
+    "change": 0.0,
+    "events": []
+   },
+   {
+    "date": "2026-12-07",
+    "balance": 318400.0,
+    "change": 0.0,
+    "events": []
+   },
+   {
+    "date": "2026-12-08",
+    "balance": 306400.0,
+    "change": -12000.0,
+    "events": [
+     {
+      "kind": "bill",
+      "id": "bank-program",
+      "name": "Sponsor bank program fee",
+      "amount": -12000.0,
+      "category": "fixed"
+     }
+    ]
+   },
+   {
+    "date": "2026-12-09",
+    "balance": 306400.0,
+    "change": 0.0,
+    "events": []
+   },
+   {
+    "date": "2026-12-10",
+    "balance": 285400.0,
+    "change": -21000.0,
+    "events": [
+     {
+      "kind": "bill",
+      "id": "kyc-2026-12",
+      "name": "Veridian KYC checks",
+      "amount": -21000.0,
+      "category": "usage"
+     }
+    ]
+   },
+   {
+    "date": "2026-12-11",
+    "balance": 213900.0,
+    "change": -71500.0,
+    "events": [
+     {
+      "kind": "bill",
+      "id": "payroll",
+      "name": "Payroll",
+      "amount": -71500.0,
+      "category": "fixed"
+     }
+    ]
+   },
+   {
+    "date": "2026-12-12",
+    "balance": 213900.0,
+    "change": 0.0,
+    "events": []
+   },
+   {
+    "date": "2026-12-13",
+    "balance": 213900.0,
+    "change": 0.0,
+    "events": []
+   },
+   {
+    "date": "2026-12-14",
+    "balance": 223139.97,
+    "change": 9239.97,
+    "events": [
+     {
+      "kind": "payout",
+      "id": "po-bl-261214",
+      "name": "Brightline Card Network",
+      "amount": 9239.97
+     }
+    ]
+   },
+   {
+    "date": "2026-12-15",
+    "balance": 249594.2,
+    "change": 26454.23,
+    "events": [
+     {
+      "kind": "payout",
+      "id": "po-ng-261211",
+      "name": "Northgate Payments",
+      "amount": 26454.23
+     }
+    ]
+   },
+   {
+    "date": "2026-12-16",
+    "balance": 249594.2,
+    "change": 0.0,
+    "events": []
+   },
+   {
+    "date": "2026-12-17",
+    "balance": 249594.2,
+    "change": 0.0,
+    "events": []
+   },
+   {
+    "date": "2026-12-18",
+    "balance": 235594.2,
+    "change": -14000.0,
+    "events": [
+     {
+      "kind": "bill",
+      "id": "cloud-2026-12",
+      "name": "Cloud hosting",
+      "amount": -14000.0,
+      "category": "usage"
+     }
+    ]
+   },
+   {
+    "date": "2026-12-19",
+    "balance": 235594.2,
+    "change": 0.0,
+    "events": []
+   },
+   {
+    "date": "2026-12-20",
+    "balance": 235594.2,
+    "change": 0.0,
+    "events": []
+   },
+   {
+    "date": "2026-12-21",
+    "balance": 235594.2,
+    "change": 0.0,
+    "events": []
+   },
+   {
+    "date": "2026-12-22",
+    "balance": 262207.15,
+    "change": 26612.95,
+    "events": [
+     {
+      "kind": "payout",
+      "id": "po-ng-261218",
+      "name": "Northgate Payments",
+      "amount": 26612.95
+     }
+    ]
+   },
+   {
+    "date": "2026-12-23",
+    "balance": 262207.15,
+    "change": 0.0,
+    "events": []
+   },
+   {
+    "date": "2026-12-24",
+    "balance": 262207.15,
+    "change": 0.0,
+    "events": []
+   },
+   {
+    "date": "2026-12-25",
+    "balance": 190707.15,
+    "change": -71500.0,
+    "events": [
+     {
+      "kind": "bill",
+      "id": "payroll",
+      "name": "Payroll",
+      "amount": -71500.0,
+      "category": "fixed"
+     }
+    ]
+   },
+   {
+    "date": "2026-12-26",
+    "balance": 190707.15,
+    "change": 0.0,
+    "events": []
+   },
+   {
+    "date": "2026-12-27",
+    "balance": 190707.15,
+    "change": 0.0,
+    "events": []
+   },
+   {
+    "date": "2026-12-28",
+    "balance": 200002.56,
+    "change": 9295.41,
+    "events": [
+     {
+      "kind": "payout",
+      "id": "po-bl-261228",
+      "name": "Brightline Card Network",
+      "amount": 9295.41
+     }
+    ]
+   },
+   {
+    "date": "2026-12-29",
+    "balance": 226775.19,
+    "change": 26772.63,
+    "events": [
+     {
+      "kind": "payout",
+      "id": "po-ng-261225",
+      "name": "Northgate Payments",
+      "amount": 26772.63
+     }
+    ]
+   },
+   {
+    "date": "2026-12-30",
+    "balance": 226775.19,
+    "change": 0.0,
+    "events": []
+   },
+   {
+    "date": "2026-12-31",
+    "balance": 226775.19,
+    "change": 0.0,
+    "events": []
+   },
+   {
+    "date": "2027-01-01",
+    "balance": 217275.19,
+    "change": -9500.0,
+    "events": [
+     {
+      "kind": "bill",
+      "id": "rent",
+      "name": "Office lease",
+      "amount": -9500.0,
+      "category": "fixed"
+     }
+    ]
+   },
+   {
+    "date": "2027-01-02",
+    "balance": 217275.19,
+    "change": 0.0,
+    "events": []
+   },
+   {
+    "date": "2027-01-03",
+    "balance": 217275.19,
+    "change": 0.0,
+    "events": []
+   },
+   {
+    "date": "2027-01-04",
+    "balance": 217275.19,
+    "change": 0.0,
+    "events": []
+   }
+  ],
+  "warnings": []
+ },
+ "scenario": {
+  "starting_balance": 318400.0,
+  "ending_balance": 137435.38,
+  "lowest_balance": 137435.38,
+  "lowest_date": "2027-01-01",
+  "goes_below_zero": false,
+  "first_negative_date": null,
+  "daily": [
+   {
+    "date": "2026-12-06",
+    "balance": 318400.0,
+    "change": 0.0,
+    "events": []
+   },
+   {
+    "date": "2026-12-07",
+    "balance": 318400.0,
+    "change": 0.0,
+    "events": []
+   },
+   {
+    "date": "2026-12-08",
+    "balance": 306400.0,
+    "change": -12000.0,
+    "events": [
+     {
+      "kind": "bill",
+      "id": "bank-program",
+      "name": "Sponsor bank program fee",
+      "amount": -12000.0,
+      "category": "fixed"
+     }
+    ]
+   },
+   {
+    "date": "2026-12-09",
+    "balance": 306400.0,
+    "change": 0.0,
+    "events": []
+   },
+   {
+    "date": "2026-12-10",
+    "balance": 285400.0,
+    "change": -21000.0,
+    "events": [
+     {
+      "kind": "bill",
+      "id": "kyc-2026-12",
+      "name": "Veridian KYC checks",
+      "amount": -21000.0,
+      "category": "usage"
+     }
+    ]
+   },
+   {
+    "date": "2026-12-11",
+    "balance": 213900.0,
+    "change": -71500.0,
+    "events": [
+     {
+      "kind": "bill",
+      "id": "payroll",
+      "name": "Payroll",
+      "amount": -71500.0,
+      "category": "fixed"
+     }
+    ]
+   },
+   {
+    "date": "2026-12-12",
+    "balance": 213900.0,
+    "change": 0.0,
+    "events": []
+   },
+   {
+    "date": "2026-12-13",
+    "balance": 213900.0,
+    "change": 0.0,
+    "events": []
+   },
+   {
+    "date": "2026-12-14",
+    "balance": 223139.97,
+    "change": 9239.97,
+    "events": [
+     {
+      "kind": "payout",
+      "id": "po-bl-261214",
+      "name": "Brightline Card Network",
+      "amount": 9239.97
+     }
+    ]
+   },
+   {
+    "date": "2026-12-15",
+    "balance": 223139.97,
+    "change": 0.0,
+    "events": []
+   },
+   {
+    "date": "2026-12-16",
+    "balance": 223139.97,
+    "change": 0.0,
+    "events": []
+   },
+   {
+    "date": "2026-12-17",
+    "balance": 223139.97,
+    "change": 0.0,
+    "events": []
+   },
+   {
+    "date": "2026-12-18",
+    "balance": 209139.97,
+    "change": -14000.0,
+    "events": [
+     {
+      "kind": "bill",
+      "id": "cloud-2026-12",
+      "name": "Cloud hosting",
+      "amount": -14000.0,
+      "category": "usage"
+     }
+    ]
+   },
+   {
+    "date": "2026-12-19",
+    "balance": 209139.97,
+    "change": 0.0,
+    "events": []
+   },
+   {
+    "date": "2026-12-20",
+    "balance": 209139.97,
+    "change": 0.0,
+    "events": []
+   },
+   {
+    "date": "2026-12-21",
+    "balance": 209139.97,
+    "change": 0.0,
+    "events": []
+   },
+   {
+    "date": "2026-12-22",
+    "balance": 209139.97,
+    "change": 0.0,
+    "events": []
+   },
+   {
+    "date": "2026-12-23",
+    "balance": 209139.97,
+    "change": 0.0,
+    "events": []
+   },
+   {
+    "date": "2026-12-24",
+    "balance": 209139.97,
+    "change": 0.0,
+    "events": []
+   },
+   {
+    "date": "2026-12-25",
+    "balance": 137639.97,
+    "change": -71500.0,
+    "events": [
+     {
+      "kind": "bill",
+      "id": "payroll",
+      "name": "Payroll",
+      "amount": -71500.0,
+      "category": "fixed"
+     }
+    ]
+   },
+   {
+    "date": "2026-12-26",
+    "balance": 137639.97,
+    "change": 0.0,
+    "events": []
+   },
+   {
+    "date": "2026-12-27",
+    "balance": 137639.97,
+    "change": 0.0,
+    "events": []
+   },
+   {
+    "date": "2026-12-28",
+    "balance": 146935.38,
+    "change": 9295.41,
+    "events": [
+     {
+      "kind": "payout",
+      "id": "po-bl-261228",
+      "name": "Brightline Card Network",
+      "amount": 9295.41
+     }
+    ]
+   },
+   {
+    "date": "2026-12-29",
+    "balance": 146935.38,
+    "change": 0.0,
+    "events": []
+   },
+   {
+    "date": "2026-12-30",
+    "balance": 146935.38,
+    "change": 0.0,
+    "events": []
+   },
+   {
+    "date": "2026-12-31",
+    "balance": 146935.38,
+    "change": 0.0,
+    "events": []
+   },
+   {
+    "date": "2027-01-01",
+    "balance": 137435.38,
+    "change": -9500.0,
+    "events": [
+     {
+      "kind": "bill",
+      "id": "rent",
+      "name": "Office lease",
+      "amount": -9500.0,
+      "category": "fixed"
+     }
+    ]
+   },
+   {
+    "date": "2027-01-02",
+    "balance": 137435.38,
+    "change": 0.0,
+    "events": []
+   },
+   {
+    "date": "2027-01-03",
+    "balance": 137435.38,
+    "change": 0.0,
+    "events": []
+   },
+   {
+    "date": "2027-01-04",
+    "balance": 137435.38,
+    "change": 0.0,
+    "events": []
+   }
+  ],
+  "warnings": []
+ }
+}

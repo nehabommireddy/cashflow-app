@@ -1,0 +1,17 @@
+{
+ "datasets": [
+  {
+   "id": "normal",
+   "name": "Larkfield Pay",
+   "description": "Steady growth, payouts on schedule.",
+   "kind": "demo"
+  },
+  {
+   "id": "danger",
+   "name": "Larkfield Pay",
+   "description": "A held payout and rising vendor fees.",
+   "kind": "demo"
+  }
+ ],
+ "active": "danger"
+}
