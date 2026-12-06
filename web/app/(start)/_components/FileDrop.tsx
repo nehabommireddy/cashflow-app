@@ -1,8 +1,9 @@
 "use client";
 
 import { useId, useState } from "react";
-import { AlertIcon, FileIcon, UploadIcon } from "./icons";
+import { AlertIcon, CheckIcon, FileIcon } from "./icons";
 
+/** One compact file row. Click it to browse, or drop a .csv on it. */
 export function FileDrop({
   label,
   hint,
@@ -34,8 +35,7 @@ export function FileDrop({
 
   return (
     <div>
-      <label
-        htmlFor={id}
+      <div
         onDragOver={(e) => {
           e.preventDefault();
           if (!disabled) setOver(true);
@@ -46,75 +46,83 @@ export function FileDrop({
           setOver(false);
           if (!disabled) take(e.dataTransfer.files[0]);
         }}
-        className={`group flex min-h-[168px] cursor-pointer flex-col rounded-card border bg-page p-5 transition-colors duration-150 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-ink ${
-          over ? "border-ink bg-accent/15" : file ? "border-ink/40" : "border-dashed border-line hover:border-ink/50"
-        } ${disabled ? "cursor-not-allowed opacity-60" : ""}`}
+        className={`flex items-center rounded-card border transition-colors duration-150 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-ink ${
+          over
+            ? "border-ink bg-accent/15"
+            : file
+              ? "border-line bg-panel/60"
+              : "border-dashed border-line bg-white hover:border-ink/50"
+        } ${disabled ? "opacity-60" : ""}`}
       >
-        <span className="flex items-center justify-between gap-3">
-          <span className="font-display text-lg text-ink">{label}</span>
+        <label
+          htmlFor={id}
+          className={`flex min-w-0 flex-1 items-center gap-3 py-3 pl-3 ${
+            file ? "pr-1" : "pr-3"
+          } ${disabled ? "cursor-not-allowed" : "cursor-pointer"}`}
+        >
           <span
-            className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${
-              required ? "bg-primary text-white" : "border border-line text-muted"
+            className={`inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-btn transition-colors duration-150 ${
+              file ? "bg-primary text-white" : "bg-panel text-muted"
             }`}
           >
-            {required ? "Required" : "Optional"}
+            {file ? <CheckIcon /> : <FileIcon />}
           </span>
-        </span>
-        <span className="mt-1 text-sm text-muted">{hint}</span>
-
-        <span className="mt-auto flex items-center gap-2 pt-6 text-sm">
-          {file ? (
-            <>
-              <FileIcon className="shrink-0 text-ink" />
-              <span className="truncate font-medium text-ink" title={file.name}>
-                {file.name}
+          <span className="min-w-0 flex-1">
+            <span className="flex items-center gap-2">
+              <span className="truncate font-mono text-[13px] font-medium text-ink">{label}</span>
+              <span
+                className={`shrink-0 rounded-full px-2 py-px text-[11px] font-medium ${
+                  required ? "bg-primary text-white" : "border border-line text-muted"
+                }`}
+              >
+                {required ? "Required" : "Optional"}
               </span>
-            </>
-          ) : (
-            <>
-              <UploadIcon className="shrink-0 text-muted" />
-              <span className="text-muted">
-                Drop the file here or <span className="text-ink underline underline-offset-2">browse</span>
-              </span>
-            </>
-          )}
-        </span>
-
-        <input
-          id={id}
-          type="file"
-          accept=".csv,text/csv"
-          disabled={disabled}
-          className="sr-only"
-          onChange={(e) => {
-            take(e.target.files?.[0]);
-            e.target.value = ""; // choosing the same file again still fires a change
-          }}
-        />
-      </label>
-
-      <div className="mt-2 flex min-h-5 items-start justify-between gap-3 text-sm">
-        {problem ? (
-          <p role="alert" className="flex items-start gap-1.5 text-urgent-ink">
-            <AlertIcon className="mt-0.5 shrink-0" />
-            <span>
-              <span className="font-medium">Error: </span>
-              {problem}
             </span>
-          </p>
-        ) : (
-          <span />
-        )}
-        {file && !disabled && (
+            <span className="mt-0.5 block truncate text-sm text-muted" title={file ? file.name : undefined}>
+              {file ? (
+                <>
+                  <span className="sr-only">Added: </span>
+                  <span className="text-ink">{file.name}</span>
+                </>
+              ) : (
+                hint
+              )}
+            </span>
+          </span>
+          {!file && <span className="shrink-0 text-sm font-medium text-ink underline underline-offset-2">Browse</span>}
+          <input
+            id={id}
+            type="file"
+            accept=".csv,text/csv"
+            disabled={disabled}
+            className="sr-only"
+            onChange={(e) => {
+              take(e.target.files?.[0]);
+              e.target.value = ""; // choosing the same file again still fires a change
+            }}
+          />
+        </label>
+        {file && (
           <button
             type="button"
+            disabled={disabled}
             onClick={() => onChange(null)}
-            className="shrink-0 rounded-sm text-muted underline underline-offset-2 transition-colors duration-150 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+            className="mr-3 shrink-0 rounded-sm text-sm text-muted underline underline-offset-2 transition-colors duration-150 hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink disabled:cursor-not-allowed"
           >
             Remove<span className="sr-only"> {file.name}</span>
           </button>
         )}
       </div>
+
+      {problem && (
+        <p role="alert" className="mt-2 flex items-start gap-1.5 text-sm text-urgent-ink">
+          <AlertIcon className="mt-0.5 shrink-0" />
+          <span>
+            <span className="font-medium">Error: </span>
+            {problem}
+          </span>
+        </p>
+      )}
     </div>
   );
 }

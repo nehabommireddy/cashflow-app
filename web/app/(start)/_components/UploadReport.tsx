@@ -20,14 +20,14 @@ export function UploadErrors({ result }: { result: UploadResponse }) {
     <section
       role="alert"
       aria-labelledby="upload-errors-title"
-      className="rounded-card border border-urgent/50 bg-page p-6"
+      className="rounded-card border border-urgent/50 bg-page p-5"
     >
       <div className="flex items-center gap-3">
         <span className="inline-flex items-center gap-1.5 rounded-full bg-urgent/15 px-3 py-1 text-sm font-medium text-urgent-ink">
           <AlertIcon />
           Needs fixing
         </span>
-        <h4 id="upload-errors-title" className="font-display text-xl text-ink">
+        <h4 id="upload-errors-title" className="font-display text-base font-medium text-ink">
           These files can&apos;t be loaded yet
         </h4>
       </div>
@@ -36,7 +36,7 @@ export function UploadErrors({ result }: { result: UploadResponse }) {
         first row after the header.
       </p>
 
-      <div className="mt-6 grid gap-4">
+      <div className="mt-4 grid gap-3">
         {keys.map((key) => {
           const name = fileLabel(result.files, key);
           const missing = result.files.find((f) => f.file === key)?.missing_columns ?? [];
@@ -45,8 +45,8 @@ export function UploadErrors({ result }: { result: UploadResponse }) {
             (e) => e.file === key && !(e.row === null && e.column !== null && missing.includes(e.column)),
           );
           return (
-            <div key={key} className="rounded-card bg-panel p-5">
-              <h5 className="font-display text-base font-medium text-ink">{name}</h5>
+            <div key={key} className="rounded-card bg-panel p-4">
+              <h5 className="font-mono text-sm font-medium text-ink">{name}</h5>
 
               {missing.length > 0 && (
                 <div className="mt-3 flex flex-wrap items-center gap-2 rounded-card border border-urgent/50 bg-urgent/10 px-4 py-3 text-urgent-ink">
@@ -95,11 +95,15 @@ export function FilePreviews({ files }: { files: UploadFileReport[] }) {
   if (!current) return null;
 
   return (
-    <section aria-labelledby="preview-title" className="rounded-card border border-line bg-page p-6">
+    <section aria-labelledby="preview-title">
       <div className="flex items-center justify-between gap-6">
-        <h4 id="preview-title" className="font-display text-xl text-ink">
-          What we read
+        <h4 id="preview-title" className="sr-only">
+          What was read from each file
         </h4>
+        <p className="money text-sm text-muted">
+          {current.row_count.toLocaleString("en-US")} {current.row_count === 1 ? "row" : "rows"},{" "}
+          {current.columns.length} columns. Showing the first {current.preview.length}.
+        </p>
         <div role="tablist" aria-label="Uploaded files" className="flex gap-1 rounded-full bg-panel p-1">
           {files.map((f) => {
             const on = f.file === current.file;
@@ -112,7 +116,7 @@ export function FilePreviews({ files }: { files: UploadFileReport[] }) {
                 aria-selected={on}
                 aria-controls="preview-panel"
                 onClick={() => setSelected(f.file)}
-                className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${
+                className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-mono text-xs font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink ${
                   on ? "bg-primary text-white" : "text-muted hover:text-ink"
                 }`}
               >
@@ -129,11 +133,7 @@ export function FilePreviews({ files }: { files: UploadFileReport[] }) {
         </div>
       </div>
 
-      <div id="preview-panel" role="tabpanel" aria-labelledby={`tab-${current.file}`} className="mt-4">
-        <p className="money text-sm text-muted">
-          {current.row_count.toLocaleString("en-US")} {current.row_count === 1 ? "row" : "rows"},{" "}
-          {current.columns.length} columns. Showing the first {current.preview.length}.
-        </p>
+      <div id="preview-panel" role="tabpanel" aria-labelledby={`tab-${current.file}`}>
         <div
           tabIndex={0}
           role="group"
@@ -158,7 +158,7 @@ export function FilePreviews({ files }: { files: UploadFileReport[] }) {
               {current.preview.map((row, i) => (
                 <tr key={i} className="border-b border-line last:border-b-0">
                   {current.columns.map((col) => (
-                    <td key={col} className="px-4 py-2.5 whitespace-nowrap text-ink">
+                    <td key={col} className="px-4 py-2 whitespace-nowrap text-ink">
                       {row[col] ? row[col] : <span className="text-muted">(blank)</span>}
                     </td>
                   ))}
