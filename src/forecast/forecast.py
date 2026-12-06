@@ -397,23 +397,43 @@ def format_batch_summary(results: list) -> str:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="30-day cash flow forecast")
-    parser.add_argument("input", help="input JSON: one account, or a list of accounts for a batch")
+    from . import engine
+
+    parser = argparse.ArgumentParser(description="Operating cash forecast")
+    parser.add_argument("input", help="forecast input JSON file")
     parser.add_argument("--scenario", help="path to a JSON file holding one scenario change")
+    parser.add_argument("--runway", action="store_true",
+                        help="show months of runway and the cash-out date instead of the 30-day forecast")
     parser.add_argument("--json", action="store_true", help="print the full result as JSON")
     args = parser.parse_args()
 
-    data = load_input(args.input)
+    data = engine.load_input(args.input)
     if isinstance(data, list):
-        results = forecast_batch(data)
-        print(json.dumps(results, indent=2) if args.json else format_batch_summary(results))
+        results = engine.forecast_batch(data)
+        print(json.dumps(results, indent=2) if args.json else engine.format_batch_summary(results))
         return
+    change = None
     if args.scenario:
         with open(args.scenario, encoding="utf-8") as f:
-            result = forecast_with_scenario(data, json.load(f))
+            change = json.load(f)
+
+    if args.runway:
+        from .runway import (calculate_runway, format_runway, format_scenario_runway,
+                             scenario_runway)
+        if change:
+            report = scenario_runway(data, change)
+            print(json.dumps(report, indent=2) if args.json else format_scenario_runway(report))
+        else:
+            report = calculate_runway(data)
+            print(json.dumps(report, indent=2) if args.json else format_runway(report))
+        return
+
+    if change:
+        from .scenarios import forecast_with_scenario
+        result = forecast_with_scenario(data, change)
     else:
-        result = forecast(data)
-    print(json.dumps(result, indent=2) if args.json else format_summary(result))
+        result = engine.forecast(data)
+    print(json.dumps(result, indent=2) if args.json else engine.format_summary(result))
 
 
 if __name__ == "__main__":
