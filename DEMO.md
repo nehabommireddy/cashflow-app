@@ -1,0 +1,103 @@
+# Demo
+
+A cash flow forecaster for early-stage fintech teams. It answers two questions: will we
+have enough operating cash, and how long is our runway? Plain Python does the math. The
+"what if" box turns a question into a scenario change, reruns the same forecast, and
+explains the result. Customer funds are never counted as operating cash.
+
+## Run it
+
+Needs Python 3.9+, Node 20+, and `make`. From the repo root:
+
+```bash
+make demo
+```
+
+The first run installs everything (a `.venv` and `web/node_modules`) and builds the web
+app; that takes a minute or two and needs a network connection. Later runs start in a
+few seconds and work offline. It then starts:
+
+- the API on http://localhost:8000 with the **danger** dataset already loaded
+- the app on http://localhost:3000 (dashboard at http://localhost:3000/dashboard)
+
+Ctrl-C stops both. If a port is taken: `make demo API_PORT=8001 WEB_PORT=3001`.
+
+Other targets:
+
+```bash
+make test     # API endpoint tests, plus the team's tests folder
+make check    # reruns the demo data story checks against the real forecast
+make dev      # same as demo, with hot reload
+make demo DATASET=normal   # start on the healthy dataset instead
+```
+
+## Before you present
+
+1. Run `make demo` once at your desk so the install and build are done.
+2. Open http://localhost:3000 in a window about 1440px wide.
+3. Click through the script once, then press **Back to baseline**.
+
+## The 3-minute script
+
+The numbers below are what the danger dataset produces. `make check` asserts them.
+
+**0:00 Start screen.** Open http://localhost:3000.
+"This is for an early-stage fintech. Two questions: do we have enough operating cash,
+and how long is our runway. Money we hold for customers never counts."
+Point at the two demo datasets and the upload option (three CSVs, row preview, tag each
+account as operating or customer funds).
+
+**0:25 Load the danger dataset.** Click the card described as "A held payout and rising
+vendor fees."
+
+**0:35 The warning.** The dashboard opens on **4.3 months of runway**, status **Urgent**,
+cash runs out **Apr 16, 2027**.
+"Operating cash is about $349,000. The $4.2 million in the customer funds account is
+shown, and it is not counted."
+Point at the accounts strip.
+
+**1:00 Why.** Scroll to the chart and the two lists.
+"Our main processor usually pays about four days late, so the forecast already expects
+that. One large payout is being held until mid January. And the usage-based vendor fees
+are climbing every month." Toggle 30 / 60 / 90 days; the lowest point is marked.
+
+**1:30 Ask.** In the panel on the right, click **What if our processor pays 30 days
+late?**
+The runway counts down from 4.3 to **2.2 months**, cash-out moves to **Feb 10, 2027**,
+and a second line draws on the chart and drops below zero in the 90-day view.
+"Same forecast, one change. The explanation is written from the forecast's own numbers."
+
+**2:10 Follow-up.** Click **What if we close a $400k bridge round on Feb 1?**
+Runway goes to **7.1 months**, cash-out **Jul 10, 2027**, and the status chip flips from
+**Urgent** to **Watch**. The panel shows both changes applied.
+"Changes stack, so this is the late processor and the bridge together."
+
+**2:40 Reset.** Click **Back to baseline**. Runway returns to 4.3 months, Urgent.
+"Everything on screen comes from the deterministic forecast. The language layer only
+picks the change and explains it."
+
+**2:50 Close.** If there is time, go back to the start screen and load the healthy
+dataset: more than 24 months, **Safe**, and the same late-processor question leaves it
+safe (20.4 months).
+
+### Things to avoid on stage
+
+- Ask the bridge round right after the late-processor question. Asking all three
+  suggested questions in a row ends at 5.7 months, still Urgent, so the chip does not flip.
+- "What about 60 days?" replaces the 30-day change rather than adding to it. That is
+  intended, and it makes the picture worse (1.6 months).
+- A funding date after the cash-out date does not help: runway stops at the first day
+  the balance reaches zero.
+
+## What is real and what is standing in
+
+- **Real:** every dollar figure and date. They come from the team's forecast, runway,
+  scenario and late-payout code, called as is.
+- **Standing in:** the question-to-change step. With no model key on the machine, `/ask`
+  uses built-in rules (answers are tagged "rules"). With a key and `langchain` installed
+  it calls the team's translator and explainer for the two change types they support.
+- **Standing in:** the CSV loader. `src/api/adapter.py` maps uploaded CSVs to the
+  forecast's input until the team's loader exists.
+
+Details: `docs/integration-notes.md` (gaps and owners), `docs/decisions.md` (calls made),
+`docs/contract.md` (API shapes).
