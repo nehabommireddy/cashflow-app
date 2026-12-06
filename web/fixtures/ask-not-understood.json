@@ -1,7 +1,7 @@
 {
  "question": "What is the weather?",
  "understood": false,
- "answer": "I can model late payouts, volume changes, new costs, cancelled costs, and new funding. Try one of the suggested questions.",
+ "answer": "I can answer what-if questions about late payouts, a change in payment volume, new funding, a one-time cost, or cancelling or delaying a cost. Try something like \"What if our processor pays 30 days late?\"",
  "source": "fallback",
  "change": null,
  "scenario": null

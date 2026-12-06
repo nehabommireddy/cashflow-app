@@ -19,3 +19,12 @@ and who owns the real fix. Nothing under `src/data`, `src/forecast`, `src/agent`
 | 11 | Root `README.md` describes `src/forecast.py` and `data/sample_input.json`; the code is at `src/forecast/engine.py` and `data/sample/sample_input.json`. | `DEMO.md` has working commands. | Lara |
 | 12 | No danger dataset. | `data/demo/danger` | Ruijia, if a CSV version is wanted |
 | 13 | No `__init__.py` under `src/`; imports work as namespace packages only when run from the repo root. | The Makefile runs everything from the root. | anyone |
+| 14 | `ScenarioChange` cannot express most engine changes: no volume change, funding, cancel or delay a cost, or lose a client (widens row 4). | Rules in `agent_bridge.py` cover them; the model path is skipped for those questions. | Neha + Lara |
+| 15 | The translator prompt bakes in `date.today()` at import time; forecasts run from the dataset's `as_of`, and the engine ignores anything dated on or before it. | The bridge moves such dates to `as_of` + 1 day. | Neha |
+| 16 | `translate_question()` takes no history, so the model cannot resolve follow-ups. | Follow-ups are handled by rules only. | Neha |
+| 17 | `late_payment` has only client and invoice, no payout source or processor. | The bridge matches `client` against payout sources, then falls back to the primary processor. | Neha |
+| 18 | The explainer prompt is written for freelancers and knows nothing about runway. Model-written answers are not checked against engine numbers. | The bridge passes a compact 90-day summary plus runway before and after. | Neha |
+| 19 | `cancel_bill` takes one `bill_id` and there is no recurring `add_expense`. Usage costs are one dated bill per month, so "cancel cloud hosting" removes one month, and "$12k a month" can only be modelled once. The answer text says so. | None. | Lara |
+| 20 | The engine drops a one-time bill dated on or before `as_of` with no warning (overdue invoices and payouts do get one), so an overdue supplier bill in an upload vanishes. | None. | Lara |
+| 21 | `predict_late` falls back to the average across all payouts when a source has fewer than three past payments, so a new on-time processor inherits another's lateness. | None; the demo data gives both sources enough history. | Lara |
+| 22 | `late_payout` by source also shifts a held payout with a hand-set date, and `volume_change` also scales it. | None; the demo numbers account for it. | Lara, if unintended |

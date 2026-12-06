@@ -3,832 +3,919 @@
  "as_of": "2026-12-05",
  "currency": "USD",
  "baseline": {
-  "starting_balance": 318400.0,
-  "ending_balance": 115659.03,
-  "lowest_balance": 115659.03,
+  "starting_balance": 349206.18,
+  "ending_balance": 97795.83,
+  "lowest_balance": 97795.83,
   "lowest_date": "2027-03-05",
   "goes_below_zero": false,
   "first_negative_date": null,
   "daily": [
    {
     "date": "2026-12-06",
-    "balance": 318400.0,
+    "balance": 349206.18,
     "change": 0.0,
     "events": []
    },
    {
     "date": "2026-12-07",
-    "balance": 318400.0,
+    "balance": 349206.18,
     "change": 0.0,
     "events": []
    },
    {
     "date": "2026-12-08",
-    "balance": 306400.0,
-    "change": -12000.0,
+    "balance": 336706.18,
+    "change": -12500.0,
     "events": [
      {
       "kind": "bill",
       "id": "bank-program",
       "name": "Sponsor bank program fee",
-      "amount": -12000.0,
+      "amount": -12500.0,
       "category": "fixed"
      }
     ]
    },
    {
     "date": "2026-12-09",
-    "balance": 306400.0,
+    "balance": 336706.18,
     "change": 0.0,
     "events": []
    },
    {
     "date": "2026-12-10",
-    "balance": 285400.0,
-    "change": -21000.0,
+    "balance": 312677.91,
+    "change": -24028.27,
     "events": [
      {
       "kind": "bill",
       "id": "kyc-2026-12",
-      "name": "Veridian KYC checks",
-      "amount": -21000.0,
+      "name": "Idenza Verify identity checks",
+      "amount": -24028.27,
       "category": "usage"
      }
     ]
    },
    {
     "date": "2026-12-11",
-    "balance": 213900.0,
-    "change": -71500.0,
+    "balance": 247860.49,
+    "change": -64817.42,
     "events": [
      {
       "kind": "bill",
       "id": "payroll",
       "name": "Payroll",
-      "amount": -71500.0,
+      "amount": -64817.42,
       "category": "fixed"
      }
     ]
    },
    {
     "date": "2026-12-12",
-    "balance": 213900.0,
-    "change": 0.0,
-    "events": []
+    "balance": 273696.61,
+    "change": 25836.12,
+    "events": [
+     {
+      "kind": "payout",
+      "id": "po-ng-20261208",
+      "name": "Northgate Payments",
+      "amount": 25836.12
+     }
+    ]
    },
    {
     "date": "2026-12-13",
-    "balance": 213900.0,
+    "balance": 273696.61,
     "change": 0.0,
     "events": []
    },
    {
     "date": "2026-12-14",
-    "balance": 223139.97,
-    "change": 9239.97,
+    "balance": 282988.62,
+    "change": 9292.01,
     "events": [
      {
       "kind": "payout",
-      "id": "po-bl-261214",
-      "name": "Brightline Card Network",
-      "amount": 9239.97
+      "id": "po-qb-20261214",
+      "name": "Quillon Bank Transfers",
+      "amount": 9292.01
      }
     ]
    },
    {
     "date": "2026-12-15",
-    "balance": 249594.2,
-    "change": 26454.23,
+    "balance": 279802.12,
+    "change": -3186.5,
     "events": [
      {
-      "kind": "payout",
-      "id": "po-ng-261211",
-      "name": "Northgate Payments",
-      "amount": 26454.23
+      "kind": "bill",
+      "id": "insurance",
+      "name": "Cyber and E&O insurance",
+      "amount": -3186.5,
+      "category": "fixed"
      }
     ]
    },
    {
     "date": "2026-12-16",
-    "balance": 249594.2,
+    "balance": 279802.12,
     "change": 0.0,
     "events": []
    },
    {
     "date": "2026-12-17",
-    "balance": 249594.2,
+    "balance": 279802.12,
     "change": 0.0,
     "events": []
    },
    {
     "date": "2026-12-18",
-    "balance": 235594.2,
-    "change": -14000.0,
+    "balance": 270727.78,
+    "change": -9074.34,
     "events": [
      {
       "kind": "bill",
       "id": "cloud-2026-12",
-      "name": "Cloud hosting",
-      "amount": -14000.0,
+      "name": "Cumulon Cloud hosting",
+      "amount": -14474.34,
       "category": "usage"
+     },
+     {
+      "kind": "invoice",
+      "id": "inv-1056",
+      "name": "Pellham Dry Goods",
+      "amount": 5400.0
      }
     ]
    },
    {
     "date": "2026-12-19",
-    "balance": 235594.2,
-    "change": 0.0,
-    "events": []
+    "balance": 297707.96,
+    "change": 26980.18,
+    "events": [
+     {
+      "kind": "payout",
+      "id": "po-ng-20261215",
+      "name": "Northgate Payments",
+      "amount": 26980.18
+     }
+    ]
    },
    {
     "date": "2026-12-20",
-    "balance": 235594.2,
+    "balance": 297707.96,
     "change": 0.0,
     "events": []
    },
    {
     "date": "2026-12-21",
-    "balance": 235594.2,
+    "balance": 297707.96,
     "change": 0.0,
     "events": []
    },
    {
     "date": "2026-12-22",
-    "balance": 262207.15,
-    "change": 26612.95,
+    "balance": 289310.31,
+    "change": -8397.65,
     "events": [
      {
-      "kind": "payout",
-      "id": "po-ng-261218",
-      "name": "Northgate Payments",
-      "amount": 26612.95
+      "kind": "bill",
+      "id": "fraud-2026-12",
+      "name": "Wardline fraud screening",
+      "amount": -8397.65,
+      "category": "usage"
      }
     ]
    },
    {
     "date": "2026-12-23",
-    "balance": 262207.15,
+    "balance": 289310.31,
     "change": 0.0,
     "events": []
    },
    {
     "date": "2026-12-24",
-    "balance": 262207.15,
+    "balance": 289310.31,
     "change": 0.0,
     "events": []
    },
    {
     "date": "2026-12-25",
-    "balance": 190707.15,
-    "change": -71500.0,
+    "balance": 224492.89,
+    "change": -64817.42,
     "events": [
      {
       "kind": "bill",
       "id": "payroll",
       "name": "Payroll",
-      "amount": -71500.0,
+      "amount": -64817.42,
       "category": "fixed"
      }
     ]
    },
    {
     "date": "2026-12-26",
-    "balance": 190707.15,
-    "change": 0.0,
-    "events": []
+    "balance": 251596.29,
+    "change": 27103.4,
+    "events": [
+     {
+      "kind": "payout",
+      "id": "po-ng-20261222",
+      "name": "Northgate Payments",
+      "amount": 27103.4
+     }
+    ]
    },
    {
     "date": "2026-12-27",
-    "balance": 190707.15,
+    "balance": 251596.29,
     "change": 0.0,
     "events": []
    },
    {
     "date": "2026-12-28",
-    "balance": 200002.56,
-    "change": 9295.41,
+    "balance": 249965.58,
+    "change": -1630.71,
     "events": [
      {
+      "kind": "bill",
+      "id": "benefits",
+      "name": "Health benefits",
+      "amount": -11264.8,
+      "category": "fixed"
+     },
+     {
       "kind": "payout",
-      "id": "po-bl-261228",
-      "name": "Brightline Card Network",
-      "amount": 9295.41
+      "id": "po-qb-20261228",
+      "name": "Quillon Bank Transfers",
+      "amount": 9634.09
      }
     ]
    },
    {
     "date": "2026-12-29",
-    "balance": 226775.19,
-    "change": 26772.63,
-    "events": [
-     {
-      "kind": "payout",
-      "id": "po-ng-261225",
-      "name": "Northgate Payments",
-      "amount": 26772.63
-     }
-    ]
+    "balance": 249965.58,
+    "change": 0.0,
+    "events": []
    },
    {
     "date": "2026-12-30",
-    "balance": 226775.19,
+    "balance": 249965.58,
     "change": 0.0,
     "events": []
    },
    {
     "date": "2026-12-31",
-    "balance": 226775.19,
+    "balance": 249965.58,
     "change": 0.0,
     "events": []
    },
    {
     "date": "2027-01-01",
-    "balance": 217275.19,
-    "change": -9500.0,
+    "balance": 240515.58,
+    "change": -9450.0,
     "events": [
      {
       "kind": "bill",
-      "id": "rent",
+      "id": "office-lease",
       "name": "Office lease",
-      "amount": -9500.0,
+      "amount": -9450.0,
       "category": "fixed"
      }
     ]
    },
    {
     "date": "2027-01-02",
-    "balance": 217275.19,
-    "change": 0.0,
-    "events": []
+    "balance": 267381.05,
+    "change": 26865.47,
+    "events": [
+     {
+      "kind": "payout",
+      "id": "po-ng-20261229",
+      "name": "Northgate Payments",
+      "amount": 26865.47
+     }
+    ]
    },
    {
     "date": "2027-01-03",
-    "balance": 217275.19,
+    "balance": 267381.05,
     "change": 0.0,
     "events": []
    },
    {
     "date": "2027-01-04",
-    "balance": 217275.19,
+    "balance": 267381.05,
     "change": 0.0,
     "events": []
    },
    {
     "date": "2027-01-05",
-    "balance": 244208.45,
-    "change": 26933.26,
-    "events": [
-     {
-      "kind": "payout",
-      "id": "po-ng-270101",
-      "name": "Northgate Payments",
-      "amount": 26933.26
-     }
-    ]
+    "balance": 267381.05,
+    "change": 0.0,
+    "events": []
    },
    {
     "date": "2027-01-06",
-    "balance": 244208.45,
+    "balance": 267381.05,
     "change": 0.0,
     "events": []
    },
    {
     "date": "2027-01-07",
-    "balance": 244208.45,
+    "balance": 267381.05,
     "change": 0.0,
     "events": []
    },
    {
     "date": "2027-01-08",
-    "balance": 160708.45,
-    "change": -83500.0,
+    "balance": 190063.63,
+    "change": -77317.42,
     "events": [
      {
       "kind": "bill",
       "id": "payroll",
       "name": "Payroll",
-      "amount": -71500.0,
+      "amount": -64817.42,
       "category": "fixed"
      },
      {
       "kind": "bill",
       "id": "bank-program",
       "name": "Sponsor bank program fee",
-      "amount": -12000.0,
+      "amount": -12500.0,
       "category": "fixed"
      }
     ]
    },
    {
     "date": "2027-01-09",
-    "balance": 160708.45,
-    "change": 0.0,
-    "events": []
+    "balance": 216721.04,
+    "change": 26657.41,
+    "events": [
+     {
+      "kind": "payout",
+      "id": "po-ng-20270105",
+      "name": "Northgate Payments",
+      "amount": 26657.41
+     }
+    ]
    },
    {
     "date": "2027-01-10",
-    "balance": 138448.45,
-    "change": -22260.0,
+    "balance": 190908.19,
+    "change": -25812.85,
     "events": [
      {
       "kind": "bill",
       "id": "kyc-2027-01",
-      "name": "Veridian KYC checks",
-      "amount": -22260.0,
+      "name": "Idenza Verify identity checks",
+      "amount": -25812.85,
       "category": "usage"
      }
     ]
    },
    {
     "date": "2027-01-11",
-    "balance": 147799.63,
-    "change": 9351.18,
+    "balance": 200782.93,
+    "change": 9874.74,
     "events": [
      {
       "kind": "payout",
-      "id": "po-bl-270111",
-      "name": "Brightline Card Network",
-      "amount": 9351.18
+      "id": "po-qb-20270111",
+      "name": "Quillon Bank Transfers",
+      "amount": 9874.74
      }
     ]
    },
    {
     "date": "2027-01-12",
-    "balance": 174894.49,
-    "change": 27094.86,
-    "events": [
-     {
-      "kind": "payout",
-      "id": "po-ng-270108",
-      "name": "Northgate Payments",
-      "amount": 27094.86
-     }
-    ]
+    "balance": 200782.93,
+    "change": 0.0,
+    "events": []
    },
    {
     "date": "2027-01-13",
-    "balance": 174894.49,
+    "balance": 200782.93,
     "change": 0.0,
     "events": []
    },
    {
     "date": "2027-01-14",
-    "balance": 174894.49,
+    "balance": 200782.93,
     "change": 0.0,
     "events": []
    },
    {
     "date": "2027-01-15",
-    "balance": 263294.49,
-    "change": 88400.0,
+    "balance": 293758.89,
+    "change": 92975.96,
     "events": [
      {
+      "kind": "bill",
+      "id": "insurance",
+      "name": "Cyber and E&O insurance",
+      "amount": -3186.5,
+      "category": "fixed"
+     },
+     {
+      "kind": "invoice",
+      "id": "inv-1058",
+      "name": "Orrin & Vale Logistics",
+      "amount": 8250.0
+     },
+     {
       "kind": "payout",
-      "id": "po-ng-held",
+      "id": "po-ng-reserve-2026q3",
       "name": "Northgate Payments",
-      "amount": 88400.0
+      "amount": 87912.46
      }
     ]
    },
    {
     "date": "2027-01-16",
-    "balance": 263294.49,
-    "change": 0.0,
-    "events": []
+    "balance": 320529.76,
+    "change": 26770.87,
+    "events": [
+     {
+      "kind": "payout",
+      "id": "po-ng-20270112",
+      "name": "Northgate Payments",
+      "amount": 26770.87
+     }
+    ]
    },
    {
     "date": "2027-01-17",
-    "balance": 263294.49,
+    "balance": 320529.76,
     "change": 0.0,
     "events": []
    },
    {
     "date": "2027-01-18",
-    "balance": 248734.49,
-    "change": -14560.0,
+    "balance": 305350.18,
+    "change": -15179.58,
     "events": [
      {
       "kind": "bill",
       "id": "cloud-2027-01",
-      "name": "Cloud hosting",
-      "amount": -14560.0,
+      "name": "Cumulon Cloud hosting",
+      "amount": -15179.58,
       "category": "usage"
      }
     ]
    },
    {
     "date": "2027-01-19",
-    "balance": 275991.92,
-    "change": 27257.43,
-    "events": [
-     {
-      "kind": "payout",
-      "id": "po-ng-270115",
-      "name": "Northgate Payments",
-      "amount": 27257.43
-     }
-    ]
+    "balance": 305350.18,
+    "change": 0.0,
+    "events": []
    },
    {
     "date": "2027-01-20",
-    "balance": 275991.92,
+    "balance": 305350.18,
     "change": 0.0,
     "events": []
    },
    {
     "date": "2027-01-21",
-    "balance": 275991.92,
+    "balance": 305350.18,
     "change": 0.0,
     "events": []
    },
    {
     "date": "2027-01-22",
-    "balance": 204491.92,
-    "change": -71500.0,
+    "balance": 231721.21,
+    "change": -73628.97,
     "events": [
      {
       "kind": "bill",
       "id": "payroll",
       "name": "Payroll",
-      "amount": -71500.0,
+      "amount": -64817.42,
       "category": "fixed"
+     },
+     {
+      "kind": "bill",
+      "id": "fraud-2027-01",
+      "name": "Wardline fraud screening",
+      "amount": -8811.55,
+      "category": "usage"
      }
     ]
    },
    {
     "date": "2027-01-23",
-    "balance": 204491.92,
-    "change": 0.0,
-    "events": []
+    "balance": 258366.15,
+    "change": 26644.94,
+    "events": [
+     {
+      "kind": "payout",
+      "id": "po-ng-20270119",
+      "name": "Northgate Payments",
+      "amount": 26644.94
+     }
+    ]
    },
    {
     "date": "2027-01-24",
-    "balance": 204491.92,
+    "balance": 258366.15,
     "change": 0.0,
     "events": []
    },
    {
     "date": "2027-01-25",
-    "balance": 213899.2,
-    "change": 9407.28,
+    "balance": 267787.12,
+    "change": 9420.97,
     "events": [
      {
       "kind": "payout",
-      "id": "po-bl-270125",
-      "name": "Brightline Card Network",
-      "amount": 9407.28
+      "id": "po-qb-20270125",
+      "name": "Quillon Bank Transfers",
+      "amount": 9420.97
      }
     ]
    },
    {
     "date": "2027-01-26",
-    "balance": 241320.18,
-    "change": 27420.98,
-    "events": [
-     {
-      "kind": "payout",
-      "id": "po-ng-270122",
-      "name": "Northgate Payments",
-      "amount": 27420.98
-     }
-    ]
+    "balance": 267787.12,
+    "change": 0.0,
+    "events": []
    },
    {
     "date": "2027-01-27",
-    "balance": 241320.18,
+    "balance": 267787.12,
     "change": 0.0,
     "events": []
    },
    {
     "date": "2027-01-28",
-    "balance": 241320.18,
-    "change": 0.0,
-    "events": []
+    "balance": 256522.32,
+    "change": -11264.8,
+    "events": [
+     {
+      "kind": "bill",
+      "id": "benefits",
+      "name": "Health benefits",
+      "amount": -11264.8,
+      "category": "fixed"
+     }
+    ]
    },
    {
     "date": "2027-01-29",
-    "balance": 241320.18,
+    "balance": 256522.32,
     "change": 0.0,
     "events": []
    },
    {
     "date": "2027-01-30",
-    "balance": 241320.18,
-    "change": 0.0,
-    "events": []
+    "balance": 283798.53,
+    "change": 27276.21,
+    "events": [
+     {
+      "kind": "payout",
+      "id": "po-ng-20270126",
+      "name": "Northgate Payments",
+      "amount": 27276.21
+     }
+    ]
    },
    {
     "date": "2027-01-31",
-    "balance": 241320.18,
+    "balance": 283798.53,
     "change": 0.0,
     "events": []
    },
    {
     "date": "2027-02-01",
-    "balance": 231820.18,
-    "change": -9500.0,
+    "balance": 274348.53,
+    "change": -9450.0,
     "events": [
      {
       "kind": "bill",
-      "id": "rent",
+      "id": "office-lease",
       "name": "Office lease",
-      "amount": -9500.0,
+      "amount": -9450.0,
       "category": "fixed"
      }
     ]
    },
    {
     "date": "2027-02-02",
-    "balance": 259405.68,
-    "change": 27585.5,
-    "events": [
-     {
-      "kind": "payout",
-      "id": "po-ng-270129",
-      "name": "Northgate Payments",
-      "amount": 27585.5
-     }
-    ]
+    "balance": 274348.53,
+    "change": 0.0,
+    "events": []
    },
    {
     "date": "2027-02-03",
-    "balance": 259405.68,
+    "balance": 274348.53,
     "change": 0.0,
     "events": []
    },
    {
     "date": "2027-02-04",
-    "balance": 259405.68,
+    "balance": 274348.53,
     "change": 0.0,
     "events": []
    },
    {
     "date": "2027-02-05",
-    "balance": 187905.68,
-    "change": -71500.0,
+    "balance": 209531.11,
+    "change": -64817.42,
     "events": [
      {
       "kind": "bill",
       "id": "payroll",
       "name": "Payroll",
-      "amount": -71500.0,
+      "amount": -64817.42,
       "category": "fixed"
      }
     ]
    },
    {
     "date": "2027-02-06",
-    "balance": 187905.68,
-    "change": 0.0,
-    "events": []
+    "balance": 237430.86,
+    "change": 27899.75,
+    "events": [
+     {
+      "kind": "payout",
+      "id": "po-ng-20270202",
+      "name": "Northgate Payments",
+      "amount": 27899.75
+     }
+    ]
    },
    {
     "date": "2027-02-07",
-    "balance": 187905.68,
+    "balance": 237430.86,
     "change": 0.0,
     "events": []
    },
    {
     "date": "2027-02-08",
-    "balance": 185369.41,
-    "change": -2536.27,
+    "balance": 234555.33,
+    "change": -2875.53,
     "events": [
      {
       "kind": "bill",
       "id": "bank-program",
       "name": "Sponsor bank program fee",
-      "amount": -12000.0,
+      "amount": -12500.0,
       "category": "fixed"
      },
      {
       "kind": "payout",
-      "id": "po-bl-270208",
-      "name": "Brightline Card Network",
-      "amount": 9463.73
+      "id": "po-qb-20270208",
+      "name": "Quillon Bank Transfers",
+      "amount": 9624.47
      }
     ]
    },
    {
     "date": "2027-02-09",
-    "balance": 213120.43,
-    "change": 27751.02,
-    "events": [
-     {
-      "kind": "payout",
-      "id": "po-ng-270205",
-      "name": "Northgate Payments",
-      "amount": 27751.02
-     }
-    ]
+    "balance": 234555.33,
+    "change": 0.0,
+    "events": []
    },
    {
     "date": "2027-02-10",
-    "balance": 189524.83,
-    "change": -23595.6,
+    "balance": 182032.58,
+    "change": -52522.75,
     "events": [
      {
       "kind": "bill",
+      "id": "audit-2027",
+      "name": "Annual PCI and SOC 2 audit",
+      "amount": -24750.0,
+      "category": "fixed"
+     },
+     {
+      "kind": "bill",
       "id": "kyc-2027-02",
-      "name": "Veridian KYC checks",
-      "amount": -23595.6,
+      "name": "Idenza Verify identity checks",
+      "amount": -27772.75,
       "category": "usage"
      }
     ]
    },
    {
     "date": "2027-02-11",
-    "balance": 189524.83,
+    "balance": 182032.58,
     "change": 0.0,
     "events": []
    },
    {
     "date": "2027-02-12",
-    "balance": 189524.83,
+    "balance": 182032.58,
     "change": 0.0,
     "events": []
    },
    {
     "date": "2027-02-13",
-    "balance": 189524.83,
-    "change": 0.0,
-    "events": []
+    "balance": 210199.28,
+    "change": 28166.7,
+    "events": [
+     {
+      "kind": "payout",
+      "id": "po-ng-20270209",
+      "name": "Northgate Payments",
+      "amount": 28166.7
+     }
+    ]
    },
    {
     "date": "2027-02-14",
-    "balance": 189524.83,
+    "balance": 210199.28,
     "change": 0.0,
     "events": []
    },
    {
     "date": "2027-02-15",
-    "balance": 189524.83,
-    "change": 0.0,
-    "events": []
-   },
-   {
-    "date": "2027-02-16",
-    "balance": 217442.35,
-    "change": 27917.52,
+    "balance": 207012.78,
+    "change": -3186.5,
     "events": [
      {
-      "kind": "payout",
-      "id": "po-ng-270212",
-      "name": "Northgate Payments",
-      "amount": 27917.52
+      "kind": "bill",
+      "id": "insurance",
+      "name": "Cyber and E&O insurance",
+      "amount": -3186.5,
+      "category": "fixed"
      }
     ]
    },
    {
+    "date": "2027-02-16",
+    "balance": 207012.78,
+    "change": 0.0,
+    "events": []
+   },
+   {
     "date": "2027-02-17",
-    "balance": 217442.35,
+    "balance": 207012.78,
     "change": 0.0,
     "events": []
    },
    {
     "date": "2027-02-18",
-    "balance": 202299.95,
-    "change": -15142.4,
+    "balance": 191067.9,
+    "change": -15944.88,
     "events": [
      {
       "kind": "bill",
       "id": "cloud-2027-02",
-      "name": "Cloud hosting",
-      "amount": -15142.4,
+      "name": "Cumulon Cloud hosting",
+      "amount": -15944.88,
       "category": "usage"
      }
     ]
    },
    {
     "date": "2027-02-19",
-    "balance": 130799.95,
-    "change": -71500.0,
+    "balance": 126250.48,
+    "change": -64817.42,
     "events": [
      {
       "kind": "bill",
       "id": "payroll",
       "name": "Payroll",
-      "amount": -71500.0,
+      "amount": -64817.42,
       "category": "fixed"
      }
     ]
    },
    {
     "date": "2027-02-20",
-    "balance": 130799.95,
-    "change": 0.0,
-    "events": []
+    "balance": 154688.51,
+    "change": 28438.03,
+    "events": [
+     {
+      "kind": "payout",
+      "id": "po-ng-20270216",
+      "name": "Northgate Payments",
+      "amount": 28438.03
+     }
+    ]
    },
    {
     "date": "2027-02-21",
-    "balance": 130799.95,
+    "balance": 154688.51,
     "change": 0.0,
     "events": []
    },
    {
     "date": "2027-02-22",
-    "balance": 140320.46,
-    "change": 9520.51,
+    "balance": 155091.7,
+    "change": 403.19,
     "events": [
      {
+      "kind": "bill",
+      "id": "fraud-2027-02",
+      "name": "Wardline fraud screening",
+      "amount": -9187.72,
+      "category": "usage"
+     },
+     {
       "kind": "payout",
-      "id": "po-bl-270222",
-      "name": "Brightline Card Network",
-      "amount": 9520.51
+      "id": "po-qb-20270222",
+      "name": "Quillon Bank Transfers",
+      "amount": 9590.91
      }
     ]
    },
    {
     "date": "2027-02-23",
-    "balance": 168405.49,
-    "change": 28085.03,
-    "events": [
-     {
-      "kind": "payout",
-      "id": "po-ng-270219",
-      "name": "Northgate Payments",
-      "amount": 28085.03
-     }
-    ]
+    "balance": 155091.7,
+    "change": 0.0,
+    "events": []
    },
    {
     "date": "2027-02-24",
-    "balance": 168405.49,
+    "balance": 155091.7,
     "change": 0.0,
     "events": []
    },
    {
     "date": "2027-02-25",
-    "balance": 168405.49,
+    "balance": 155091.7,
     "change": 0.0,
     "events": []
    },
    {
     "date": "2027-02-26",
-    "balance": 168405.49,
+    "balance": 155091.7,
     "change": 0.0,
     "events": []
    },
    {
     "date": "2027-02-27",
-    "balance": 168405.49,
-    "change": 0.0,
-    "events": []
+    "balance": 183328.05,
+    "change": 28236.35,
+    "events": [
+     {
+      "kind": "payout",
+      "id": "po-ng-20270223",
+      "name": "Northgate Payments",
+      "amount": 28236.35
+     }
+    ]
    },
    {
     "date": "2027-02-28",
-    "balance": 168405.49,
-    "change": 0.0,
-    "events": []
-   },
-   {
-    "date": "2027-03-01",
-    "balance": 158905.49,
-    "change": -9500.0,
+    "balance": 172063.25,
+    "change": -11264.8,
     "events": [
      {
       "kind": "bill",
-      "id": "rent",
+      "id": "benefits",
+      "name": "Health benefits",
+      "amount": -11264.8,
+      "category": "fixed"
+     }
+    ]
+   },
+   {
+    "date": "2027-03-01",
+    "balance": 162613.25,
+    "change": -9450.0,
+    "events": [
+     {
+      "kind": "bill",
+      "id": "office-lease",
       "name": "Office lease",
-      "amount": -9500.0,
+      "amount": -9450.0,
       "category": "fixed"
      }
     ]
    },
    {
     "date": "2027-03-02",
-    "balance": 187159.03,
-    "change": 28253.54,
-    "events": [
-     {
-      "kind": "payout",
-      "id": "po-ng-270226",
-      "name": "Northgate Payments",
-      "amount": 28253.54
-     }
-    ]
+    "balance": 162613.25,
+    "change": 0.0,
+    "events": []
    },
    {
     "date": "2027-03-03",
-    "balance": 187159.03,
+    "balance": 162613.25,
     "change": 0.0,
     "events": []
    },
    {
     "date": "2027-03-04",
-    "balance": 187159.03,
+    "balance": 162613.25,
     "change": 0.0,
     "events": []
    },
    {
     "date": "2027-03-05",
-    "balance": 115659.03,
-    "change": -71500.0,
+    "balance": 97795.83,
+    "change": -64817.42,
     "events": [
      {
       "kind": "bill",
       "id": "payroll",
       "name": "Payroll",
-      "amount": -71500.0,
+      "amount": -64817.42,
       "category": "fixed"
      }
     ]
@@ -837,803 +924,884 @@
   "warnings": []
  },
  "scenario": {
-  "starting_balance": 318400.0,
-  "ending_balance": 3651.92,
-  "lowest_balance": -35984.96,
-  "lowest_date": "2027-02-10",
+  "starting_balance": 349206.18,
+  "ending_balance": -14945.0,
+  "lowest_balance": -14945.0,
+  "lowest_date": "2027-03-05",
   "goes_below_zero": true,
-  "first_negative_date": "2027-02-05",
+  "first_negative_date": "2027-02-10",
   "daily": [
    {
     "date": "2026-12-06",
-    "balance": 318400.0,
+    "balance": 349206.18,
     "change": 0.0,
     "events": []
    },
    {
     "date": "2026-12-07",
-    "balance": 318400.0,
+    "balance": 349206.18,
     "change": 0.0,
     "events": []
    },
    {
     "date": "2026-12-08",
-    "balance": 306400.0,
-    "change": -12000.0,
+    "balance": 336706.18,
+    "change": -12500.0,
     "events": [
      {
       "kind": "bill",
       "id": "bank-program",
       "name": "Sponsor bank program fee",
-      "amount": -12000.0,
+      "amount": -12500.0,
       "category": "fixed"
      }
     ]
    },
    {
     "date": "2026-12-09",
-    "balance": 306400.0,
+    "balance": 336706.18,
     "change": 0.0,
     "events": []
    },
    {
     "date": "2026-12-10",
-    "balance": 285400.0,
-    "change": -21000.0,
+    "balance": 312677.91,
+    "change": -24028.27,
     "events": [
      {
       "kind": "bill",
       "id": "kyc-2026-12",
-      "name": "Veridian KYC checks",
-      "amount": -21000.0,
+      "name": "Idenza Verify identity checks",
+      "amount": -24028.27,
       "category": "usage"
      }
     ]
    },
    {
     "date": "2026-12-11",
-    "balance": 213900.0,
-    "change": -71500.0,
+    "balance": 247860.49,
+    "change": -64817.42,
     "events": [
      {
       "kind": "bill",
       "id": "payroll",
       "name": "Payroll",
-      "amount": -71500.0,
+      "amount": -64817.42,
       "category": "fixed"
      }
     ]
    },
    {
     "date": "2026-12-12",
-    "balance": 213900.0,
+    "balance": 247860.49,
     "change": 0.0,
     "events": []
    },
    {
     "date": "2026-12-13",
-    "balance": 213900.0,
+    "balance": 247860.49,
     "change": 0.0,
     "events": []
    },
    {
     "date": "2026-12-14",
-    "balance": 223139.97,
-    "change": 9239.97,
+    "balance": 257152.5,
+    "change": 9292.01,
     "events": [
      {
       "kind": "payout",
-      "id": "po-bl-261214",
-      "name": "Brightline Card Network",
-      "amount": 9239.97
+      "id": "po-qb-20261214",
+      "name": "Quillon Bank Transfers",
+      "amount": 9292.01
      }
     ]
    },
    {
     "date": "2026-12-15",
-    "balance": 223139.97,
-    "change": 0.0,
-    "events": []
+    "balance": 253966.0,
+    "change": -3186.5,
+    "events": [
+     {
+      "kind": "bill",
+      "id": "insurance",
+      "name": "Cyber and E&O insurance",
+      "amount": -3186.5,
+      "category": "fixed"
+     }
+    ]
    },
    {
     "date": "2026-12-16",
-    "balance": 223139.97,
+    "balance": 253966.0,
     "change": 0.0,
     "events": []
    },
    {
     "date": "2026-12-17",
-    "balance": 223139.97,
+    "balance": 253966.0,
     "change": 0.0,
     "events": []
    },
    {
     "date": "2026-12-18",
-    "balance": 209139.97,
-    "change": -14000.0,
+    "balance": 244891.66,
+    "change": -9074.34,
     "events": [
      {
       "kind": "bill",
       "id": "cloud-2026-12",
-      "name": "Cloud hosting",
-      "amount": -14000.0,
+      "name": "Cumulon Cloud hosting",
+      "amount": -14474.34,
       "category": "usage"
+     },
+     {
+      "kind": "invoice",
+      "id": "inv-1056",
+      "name": "Pellham Dry Goods",
+      "amount": 5400.0
      }
     ]
    },
    {
     "date": "2026-12-19",
-    "balance": 209139.97,
+    "balance": 244891.66,
     "change": 0.0,
     "events": []
    },
    {
     "date": "2026-12-20",
-    "balance": 209139.97,
+    "balance": 244891.66,
     "change": 0.0,
     "events": []
    },
    {
     "date": "2026-12-21",
-    "balance": 209139.97,
+    "balance": 244891.66,
     "change": 0.0,
     "events": []
    },
    {
     "date": "2026-12-22",
-    "balance": 209139.97,
-    "change": 0.0,
-    "events": []
+    "balance": 236494.01,
+    "change": -8397.65,
+    "events": [
+     {
+      "kind": "bill",
+      "id": "fraud-2026-12",
+      "name": "Wardline fraud screening",
+      "amount": -8397.65,
+      "category": "usage"
+     }
+    ]
    },
    {
     "date": "2026-12-23",
-    "balance": 209139.97,
+    "balance": 236494.01,
     "change": 0.0,
     "events": []
    },
    {
     "date": "2026-12-24",
-    "balance": 209139.97,
+    "balance": 236494.01,
     "change": 0.0,
     "events": []
    },
    {
     "date": "2026-12-25",
-    "balance": 137639.97,
-    "change": -71500.0,
+    "balance": 171676.59,
+    "change": -64817.42,
     "events": [
      {
       "kind": "bill",
       "id": "payroll",
       "name": "Payroll",
-      "amount": -71500.0,
+      "amount": -64817.42,
       "category": "fixed"
      }
     ]
    },
    {
     "date": "2026-12-26",
-    "balance": 137639.97,
+    "balance": 171676.59,
     "change": 0.0,
     "events": []
    },
    {
     "date": "2026-12-27",
-    "balance": 137639.97,
+    "balance": 171676.59,
     "change": 0.0,
     "events": []
    },
    {
     "date": "2026-12-28",
-    "balance": 146935.38,
-    "change": 9295.41,
+    "balance": 170045.88,
+    "change": -1630.71,
     "events": [
      {
+      "kind": "bill",
+      "id": "benefits",
+      "name": "Health benefits",
+      "amount": -11264.8,
+      "category": "fixed"
+     },
+     {
       "kind": "payout",
-      "id": "po-bl-261228",
-      "name": "Brightline Card Network",
-      "amount": 9295.41
+      "id": "po-qb-20261228",
+      "name": "Quillon Bank Transfers",
+      "amount": 9634.09
      }
     ]
    },
    {
     "date": "2026-12-29",
-    "balance": 146935.38,
+    "balance": 170045.88,
     "change": 0.0,
     "events": []
    },
    {
     "date": "2026-12-30",
-    "balance": 146935.38,
+    "balance": 170045.88,
     "change": 0.0,
     "events": []
    },
    {
     "date": "2026-12-31",
-    "balance": 146935.38,
+    "balance": 170045.88,
     "change": 0.0,
     "events": []
    },
    {
     "date": "2027-01-01",
-    "balance": 137435.38,
-    "change": -9500.0,
+    "balance": 160595.88,
+    "change": -9450.0,
     "events": [
      {
       "kind": "bill",
-      "id": "rent",
+      "id": "office-lease",
       "name": "Office lease",
-      "amount": -9500.0,
+      "amount": -9450.0,
       "category": "fixed"
      }
     ]
    },
    {
     "date": "2027-01-02",
-    "balance": 137435.38,
+    "balance": 160595.88,
     "change": 0.0,
     "events": []
    },
    {
     "date": "2027-01-03",
-    "balance": 137435.38,
+    "balance": 160595.88,
     "change": 0.0,
     "events": []
    },
    {
     "date": "2027-01-04",
-    "balance": 137435.38,
+    "balance": 160595.88,
     "change": 0.0,
     "events": []
    },
    {
     "date": "2027-01-05",
-    "balance": 137435.38,
+    "balance": 160595.88,
     "change": 0.0,
     "events": []
    },
    {
     "date": "2027-01-06",
-    "balance": 137435.38,
+    "balance": 160595.88,
     "change": 0.0,
     "events": []
    },
    {
     "date": "2027-01-07",
-    "balance": 137435.38,
+    "balance": 160595.88,
     "change": 0.0,
     "events": []
    },
    {
     "date": "2027-01-08",
-    "balance": 53935.38,
-    "change": -83500.0,
+    "balance": 83278.46,
+    "change": -77317.42,
     "events": [
      {
       "kind": "bill",
       "id": "payroll",
       "name": "Payroll",
-      "amount": -71500.0,
+      "amount": -64817.42,
       "category": "fixed"
      },
      {
       "kind": "bill",
       "id": "bank-program",
       "name": "Sponsor bank program fee",
-      "amount": -12000.0,
+      "amount": -12500.0,
       "category": "fixed"
      }
     ]
    },
    {
     "date": "2027-01-09",
-    "balance": 53935.38,
+    "balance": 83278.46,
     "change": 0.0,
     "events": []
    },
    {
     "date": "2027-01-10",
-    "balance": 31675.38,
-    "change": -22260.0,
+    "balance": 57465.61,
+    "change": -25812.85,
     "events": [
      {
       "kind": "bill",
       "id": "kyc-2027-01",
-      "name": "Veridian KYC checks",
-      "amount": -22260.0,
+      "name": "Idenza Verify identity checks",
+      "amount": -25812.85,
       "category": "usage"
      }
     ]
    },
    {
     "date": "2027-01-11",
-    "balance": 41026.56,
-    "change": 9351.18,
+    "balance": 93176.47,
+    "change": 35710.86,
     "events": [
      {
       "kind": "payout",
-      "id": "po-bl-270111",
-      "name": "Brightline Card Network",
-      "amount": 9351.18
+      "id": "po-ng-20261208",
+      "name": "Northgate Payments",
+      "amount": 25836.12
+     },
+     {
+      "kind": "payout",
+      "id": "po-qb-20270111",
+      "name": "Quillon Bank Transfers",
+      "amount": 9874.74
      }
     ]
    },
    {
     "date": "2027-01-12",
-    "balance": 41026.56,
+    "balance": 93176.47,
     "change": 0.0,
     "events": []
    },
    {
     "date": "2027-01-13",
-    "balance": 41026.56,
+    "balance": 93176.47,
     "change": 0.0,
     "events": []
    },
    {
     "date": "2027-01-14",
-    "balance": 67480.79,
-    "change": 26454.23,
-    "events": [
-     {
-      "kind": "payout",
-      "id": "po-ng-261211",
-      "name": "Northgate Payments",
-      "amount": 26454.23
-     }
-    ]
-   },
-   {
-    "date": "2027-01-15",
-    "balance": 67480.79,
+    "balance": 93176.47,
     "change": 0.0,
     "events": []
    },
    {
+    "date": "2027-01-15",
+    "balance": 98239.97,
+    "change": 5063.5,
+    "events": [
+     {
+      "kind": "bill",
+      "id": "insurance",
+      "name": "Cyber and E&O insurance",
+      "amount": -3186.5,
+      "category": "fixed"
+     },
+     {
+      "kind": "invoice",
+      "id": "inv-1058",
+      "name": "Orrin & Vale Logistics",
+      "amount": 8250.0
+     }
+    ]
+   },
+   {
     "date": "2027-01-16",
-    "balance": 67480.79,
+    "balance": 98239.97,
     "change": 0.0,
     "events": []
    },
    {
     "date": "2027-01-17",
-    "balance": 67480.79,
+    "balance": 98239.97,
     "change": 0.0,
     "events": []
    },
    {
     "date": "2027-01-18",
-    "balance": 52920.79,
-    "change": -14560.0,
+    "balance": 110040.57,
+    "change": 11800.6,
     "events": [
      {
       "kind": "bill",
       "id": "cloud-2027-01",
-      "name": "Cloud hosting",
-      "amount": -14560.0,
+      "name": "Cumulon Cloud hosting",
+      "amount": -15179.58,
       "category": "usage"
+     },
+     {
+      "kind": "payout",
+      "id": "po-ng-20261215",
+      "name": "Northgate Payments",
+      "amount": 26980.18
      }
     ]
    },
    {
     "date": "2027-01-19",
-    "balance": 52920.79,
+    "balance": 110040.57,
     "change": 0.0,
     "events": []
    },
    {
     "date": "2027-01-20",
-    "balance": 52920.79,
+    "balance": 110040.57,
     "change": 0.0,
     "events": []
    },
    {
     "date": "2027-01-21",
-    "balance": 79533.74,
-    "change": 26612.95,
-    "events": [
-     {
-      "kind": "payout",
-      "id": "po-ng-261218",
-      "name": "Northgate Payments",
-      "amount": 26612.95
-     }
-    ]
+    "balance": 110040.57,
+    "change": 0.0,
+    "events": []
    },
    {
     "date": "2027-01-22",
-    "balance": 8033.74,
-    "change": -71500.0,
+    "balance": 36411.6,
+    "change": -73628.97,
     "events": [
      {
       "kind": "bill",
       "id": "payroll",
       "name": "Payroll",
-      "amount": -71500.0,
+      "amount": -64817.42,
       "category": "fixed"
+     },
+     {
+      "kind": "bill",
+      "id": "fraud-2027-01",
+      "name": "Wardline fraud screening",
+      "amount": -8811.55,
+      "category": "usage"
      }
     ]
    },
    {
     "date": "2027-01-23",
-    "balance": 8033.74,
+    "balance": 36411.6,
     "change": 0.0,
     "events": []
    },
    {
     "date": "2027-01-24",
-    "balance": 8033.74,
+    "balance": 36411.6,
     "change": 0.0,
     "events": []
    },
    {
     "date": "2027-01-25",
-    "balance": 17441.02,
-    "change": 9407.28,
+    "balance": 72935.97,
+    "change": 36524.37,
     "events": [
      {
       "kind": "payout",
-      "id": "po-bl-270125",
-      "name": "Brightline Card Network",
-      "amount": 9407.28
+      "id": "po-ng-20261222",
+      "name": "Northgate Payments",
+      "amount": 27103.4
+     },
+     {
+      "kind": "payout",
+      "id": "po-qb-20270125",
+      "name": "Quillon Bank Transfers",
+      "amount": 9420.97
      }
     ]
    },
    {
     "date": "2027-01-26",
-    "balance": 17441.02,
+    "balance": 72935.97,
     "change": 0.0,
     "events": []
    },
    {
     "date": "2027-01-27",
-    "balance": 17441.02,
+    "balance": 72935.97,
     "change": 0.0,
     "events": []
    },
    {
     "date": "2027-01-28",
-    "balance": 44213.65,
-    "change": 26772.63,
-    "events": [
-     {
-      "kind": "payout",
-      "id": "po-ng-261225",
-      "name": "Northgate Payments",
-      "amount": 26772.63
-     }
-    ]
-   },
-   {
-    "date": "2027-01-29",
-    "balance": 44213.65,
-    "change": 0.0,
-    "events": []
-   },
-   {
-    "date": "2027-01-30",
-    "balance": 44213.65,
-    "change": 0.0,
-    "events": []
-   },
-   {
-    "date": "2027-01-31",
-    "balance": 44213.65,
-    "change": 0.0,
-    "events": []
-   },
-   {
-    "date": "2027-02-01",
-    "balance": 34713.65,
-    "change": -9500.0,
+    "balance": 61671.17,
+    "change": -11264.8,
     "events": [
      {
       "kind": "bill",
-      "id": "rent",
-      "name": "Office lease",
-      "amount": -9500.0,
+      "id": "benefits",
+      "name": "Health benefits",
+      "amount": -11264.8,
       "category": "fixed"
      }
     ]
    },
    {
+    "date": "2027-01-29",
+    "balance": 61671.17,
+    "change": 0.0,
+    "events": []
+   },
+   {
+    "date": "2027-01-30",
+    "balance": 61671.17,
+    "change": 0.0,
+    "events": []
+   },
+   {
+    "date": "2027-01-31",
+    "balance": 61671.17,
+    "change": 0.0,
+    "events": []
+   },
+   {
+    "date": "2027-02-01",
+    "balance": 79086.64,
+    "change": 17415.47,
+    "events": [
+     {
+      "kind": "bill",
+      "id": "office-lease",
+      "name": "Office lease",
+      "amount": -9450.0,
+      "category": "fixed"
+     },
+     {
+      "kind": "payout",
+      "id": "po-ng-20261229",
+      "name": "Northgate Payments",
+      "amount": 26865.47
+     }
+    ]
+   },
+   {
     "date": "2027-02-02",
-    "balance": 34713.65,
+    "balance": 79086.64,
     "change": 0.0,
     "events": []
    },
    {
     "date": "2027-02-03",
-    "balance": 34713.65,
+    "balance": 79086.64,
     "change": 0.0,
     "events": []
    },
    {
     "date": "2027-02-04",
-    "balance": 61646.91,
-    "change": 26933.26,
-    "events": [
-     {
-      "kind": "payout",
-      "id": "po-ng-270101",
-      "name": "Northgate Payments",
-      "amount": 26933.26
-     }
-    ]
+    "balance": 79086.64,
+    "change": 0.0,
+    "events": []
    },
    {
     "date": "2027-02-05",
-    "balance": -9853.09,
-    "change": -71500.0,
+    "balance": 14269.22,
+    "change": -64817.42,
     "events": [
      {
       "kind": "bill",
       "id": "payroll",
       "name": "Payroll",
-      "amount": -71500.0,
+      "amount": -64817.42,
       "category": "fixed"
      }
     ]
    },
    {
     "date": "2027-02-06",
-    "balance": -9853.09,
+    "balance": 14269.22,
     "change": 0.0,
     "events": []
    },
    {
     "date": "2027-02-07",
-    "balance": -9853.09,
+    "balance": 14269.22,
     "change": 0.0,
     "events": []
    },
    {
     "date": "2027-02-08",
-    "balance": -12389.36,
-    "change": -2536.27,
+    "balance": 38051.1,
+    "change": 23781.88,
     "events": [
      {
       "kind": "bill",
       "id": "bank-program",
       "name": "Sponsor bank program fee",
-      "amount": -12000.0,
+      "amount": -12500.0,
       "category": "fixed"
      },
      {
       "kind": "payout",
-      "id": "po-bl-270208",
-      "name": "Brightline Card Network",
-      "amount": 9463.73
+      "id": "po-ng-20270105",
+      "name": "Northgate Payments",
+      "amount": 26657.41
+     },
+     {
+      "kind": "payout",
+      "id": "po-qb-20270208",
+      "name": "Quillon Bank Transfers",
+      "amount": 9624.47
      }
     ]
    },
    {
     "date": "2027-02-09",
-    "balance": -12389.36,
+    "balance": 38051.1,
     "change": 0.0,
     "events": []
    },
    {
     "date": "2027-02-10",
-    "balance": -35984.96,
-    "change": -23595.6,
+    "balance": -14471.65,
+    "change": -52522.75,
     "events": [
      {
       "kind": "bill",
+      "id": "audit-2027",
+      "name": "Annual PCI and SOC 2 audit",
+      "amount": -24750.0,
+      "category": "fixed"
+     },
+     {
+      "kind": "bill",
       "id": "kyc-2027-02",
-      "name": "Veridian KYC checks",
-      "amount": -23595.6,
+      "name": "Idenza Verify identity checks",
+      "amount": -27772.75,
       "category": "usage"
      }
     ]
    },
    {
     "date": "2027-02-11",
-    "balance": -8890.1,
-    "change": 27094.86,
-    "events": [
-     {
-      "kind": "payout",
-      "id": "po-ng-270108",
-      "name": "Northgate Payments",
-      "amount": 27094.86
-     }
-    ]
+    "balance": -14471.65,
+    "change": 0.0,
+    "events": []
    },
    {
     "date": "2027-02-12",
-    "balance": -8890.1,
+    "balance": -14471.65,
     "change": 0.0,
     "events": []
    },
    {
     "date": "2027-02-13",
-    "balance": -8890.1,
+    "balance": -14471.65,
     "change": 0.0,
     "events": []
    },
    {
     "date": "2027-02-14",
-    "balance": 79509.9,
-    "change": 88400.0,
+    "balance": 73440.81,
+    "change": 87912.46,
     "events": [
      {
       "kind": "payout",
-      "id": "po-ng-held",
+      "id": "po-ng-reserve-2026q3",
       "name": "Northgate Payments",
-      "amount": 88400.0
+      "amount": 87912.46
      }
     ]
    },
    {
     "date": "2027-02-15",
-    "balance": 79509.9,
-    "change": 0.0,
-    "events": []
+    "balance": 97025.18,
+    "change": 23584.37,
+    "events": [
+     {
+      "kind": "bill",
+      "id": "insurance",
+      "name": "Cyber and E&O insurance",
+      "amount": -3186.5,
+      "category": "fixed"
+     },
+     {
+      "kind": "payout",
+      "id": "po-ng-20270112",
+      "name": "Northgate Payments",
+      "amount": 26770.87
+     }
+    ]
    },
    {
     "date": "2027-02-16",
-    "balance": 79509.9,
+    "balance": 97025.18,
     "change": 0.0,
     "events": []
    },
    {
     "date": "2027-02-17",
-    "balance": 79509.9,
+    "balance": 97025.18,
     "change": 0.0,
     "events": []
    },
    {
     "date": "2027-02-18",
-    "balance": 91624.93,
-    "change": 12115.03,
+    "balance": 81080.3,
+    "change": -15944.88,
     "events": [
      {
       "kind": "bill",
       "id": "cloud-2027-02",
-      "name": "Cloud hosting",
-      "amount": -15142.4,
+      "name": "Cumulon Cloud hosting",
+      "amount": -15944.88,
       "category": "usage"
-     },
-     {
-      "kind": "payout",
-      "id": "po-ng-270115",
-      "name": "Northgate Payments",
-      "amount": 27257.43
      }
     ]
    },
    {
     "date": "2027-02-19",
-    "balance": 20124.93,
-    "change": -71500.0,
+    "balance": 16262.88,
+    "change": -64817.42,
     "events": [
      {
       "kind": "bill",
       "id": "payroll",
       "name": "Payroll",
-      "amount": -71500.0,
+      "amount": -64817.42,
       "category": "fixed"
      }
     ]
    },
    {
     "date": "2027-02-20",
-    "balance": 20124.93,
+    "balance": 16262.88,
     "change": 0.0,
     "events": []
    },
    {
     "date": "2027-02-21",
-    "balance": 20124.93,
+    "balance": 16262.88,
     "change": 0.0,
     "events": []
    },
    {
     "date": "2027-02-22",
-    "balance": 29645.44,
-    "change": 9520.51,
+    "balance": 43311.01,
+    "change": 27048.13,
     "events": [
      {
+      "kind": "bill",
+      "id": "fraud-2027-02",
+      "name": "Wardline fraud screening",
+      "amount": -9187.72,
+      "category": "usage"
+     },
+     {
       "kind": "payout",
-      "id": "po-bl-270222",
-      "name": "Brightline Card Network",
-      "amount": 9520.51
+      "id": "po-ng-20270119",
+      "name": "Northgate Payments",
+      "amount": 26644.94
+     },
+     {
+      "kind": "payout",
+      "id": "po-qb-20270222",
+      "name": "Quillon Bank Transfers",
+      "amount": 9590.91
      }
     ]
    },
    {
     "date": "2027-02-23",
-    "balance": 29645.44,
+    "balance": 43311.01,
     "change": 0.0,
     "events": []
    },
    {
     "date": "2027-02-24",
-    "balance": 29645.44,
+    "balance": 43311.01,
     "change": 0.0,
     "events": []
    },
    {
     "date": "2027-02-25",
-    "balance": 57066.42,
-    "change": 27420.98,
-    "events": [
-     {
-      "kind": "payout",
-      "id": "po-ng-270122",
-      "name": "Northgate Payments",
-      "amount": 27420.98
-     }
-    ]
+    "balance": 43311.01,
+    "change": 0.0,
+    "events": []
    },
    {
     "date": "2027-02-26",
-    "balance": 57066.42,
+    "balance": 43311.01,
     "change": 0.0,
     "events": []
    },
    {
     "date": "2027-02-27",
-    "balance": 57066.42,
+    "balance": 43311.01,
     "change": 0.0,
     "events": []
    },
    {
     "date": "2027-02-28",
-    "balance": 57066.42,
-    "change": 0.0,
-    "events": []
-   },
-   {
-    "date": "2027-03-01",
-    "balance": 47566.42,
-    "change": -9500.0,
+    "balance": 32046.21,
+    "change": -11264.8,
     "events": [
      {
       "kind": "bill",
-      "id": "rent",
-      "name": "Office lease",
-      "amount": -9500.0,
+      "id": "benefits",
+      "name": "Health benefits",
+      "amount": -11264.8,
       "category": "fixed"
      }
     ]
    },
    {
+    "date": "2027-03-01",
+    "balance": 49872.42,
+    "change": 17826.21,
+    "events": [
+     {
+      "kind": "bill",
+      "id": "office-lease",
+      "name": "Office lease",
+      "amount": -9450.0,
+      "category": "fixed"
+     },
+     {
+      "kind": "payout",
+      "id": "po-ng-20270126",
+      "name": "Northgate Payments",
+      "amount": 27276.21
+     }
+    ]
+   },
+   {
     "date": "2027-03-02",
-    "balance": 47566.42,
+    "balance": 49872.42,
     "change": 0.0,
     "events": []
    },
    {
     "date": "2027-03-03",
-    "balance": 47566.42,
+    "balance": 49872.42,
     "change": 0.0,
     "events": []
    },
    {
     "date": "2027-03-04",
-    "balance": 75151.92,
-    "change": 27585.5,
-    "events": [
-     {
-      "kind": "payout",
-      "id": "po-ng-270129",
-      "name": "Northgate Payments",
-      "amount": 27585.5
-     }
-    ]
+    "balance": 49872.42,
+    "change": 0.0,
+    "events": []
    },
    {
     "date": "2027-03-05",
-    "balance": 3651.92,
-    "change": -71500.0,
+    "balance": -14945.0,
+    "change": -64817.42,
     "events": [
      {
       "kind": "bill",
       "id": "payroll",
       "name": "Payroll",
-      "amount": -71500.0,
+      "amount": -64817.42,
       "category": "fixed"
      }
     ]

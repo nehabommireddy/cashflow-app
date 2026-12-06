@@ -1,32 +1,32 @@
 {
  "question": "What if our processor pays 30 days late?",
  "understood": true,
- "answer": "If Northgate Payments pays 30 days late, operating cash runs out on Feb 5, 2027 instead of Apr 18, 2027. Runway goes from 4.4 to 2.0 months.",
+ "answer": "If Northgate Payments pays 30 days late, operating cash runs out on Feb 10, 2027 instead of Apr 16, 2027. Runway goes from 4.3 to 2.2 months. The balance first goes negative on Feb 10, 2027, and the lowest point in the next 90 days is -$14,945.00 on Mar 5, 2027.",
  "source": "fallback",
  "change": {
   "type": "late_payout",
-  "source": "Northgate Payments",
   "days": 30,
+  "source": "Northgate Payments",
   "label": "Northgate Payments pays 30 days late"
  },
  "scenario": {
   "changes": [
    {
     "type": "late_payout",
-    "source": "Northgate Payments",
     "days": 30,
+    "source": "Northgate Payments",
     "label": "Northgate Payments pays 30 days late"
    }
   ],
   "runway_before": {
-   "months": 4.4,
-   "cash_out_date": "2027-04-18",
+   "months": 4.3,
+   "cash_out_date": "2027-04-16",
    "beyond_horizon": false,
    "max_months": 24
   },
   "runway_after": {
-   "months": 2.0,
-   "cash_out_date": "2027-02-05",
+   "months": 2.2,
+   "cash_out_date": "2027-02-10",
    "beyond_horizon": false,
    "max_months": 24
   },
@@ -38,7 +38,7 @@
    "level": "urgent",
    "label": "Urgent"
   },
-  "months_change": -2.4,
-  "engine_summary": "Runway changes from 4.4 to 2.0 months (-2.4); cash-out moves from 2027-04-18 to 2027-02-05."
+  "months_change": -2.1,
+  "engine_summary": "Runway changes from 4.3 to 2.2 months (-2.1); cash-out moves from 2027-04-16 to 2027-02-10."
  }
 }

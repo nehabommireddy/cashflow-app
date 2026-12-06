@@ -201,7 +201,7 @@ def ask(body: dict = Body(default=None)) -> dict:
         if history is None:
             history = [dict(h) for h in session.history]
 
-        understood, answer, source, change = False, CANNOT_ASK, "fallback", None
+        understood, answer, source, change, replaces = False, CANNOT_ASK, "fallback", None, None
         try:
             result = _bridge().ask(
                 question, history, data=adapter.baseline_copy(dataset),
@@ -212,6 +212,7 @@ def ask(body: dict = Body(default=None)) -> dict:
             answer = str(result.get("answer") or WHAT_CAN_BE_ASKED)
             source = "llm" if result.get("source") == "llm" else "fallback"
             change = result.get("change") if isinstance(result.get("change"), dict) else None
+            replaces = result.get("replaces")
         except Exception:  # the bridge promises not to raise; never let a question take the API down
             log.exception("question bridge failed")
 
@@ -220,7 +221,10 @@ def ask(body: dict = Body(default=None)) -> dict:
         if understood:
             change = dict(change)
             change.setdefault("label", str(change.get("type", "Change")).replace("_", " ").capitalize())
-            stacked = session.changes + [change]
+            # A repeat of the same kind of change on the same target takes the old one's place.
+            kept = [c for i, c in enumerate(session.changes)
+                    if not (isinstance(replaces, int) and i == replaces)]
+            stacked = kept + [change]
             try:
                 scenario = adapter.scenario_state(baseline, stacked)
                 adapter.forecast_payload(dataset, stacked, ALLOWED_DAYS[0])

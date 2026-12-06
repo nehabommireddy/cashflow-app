@@ -78,3 +78,41 @@ phase 2.
 
 **Template leftovers dropped.** `web/AGENTS.md` (rewritten by `next dev` on every run) is
 git-ignored, and the template favicon and logo SVGs were removed.
+
+## Phase 1 and 2 (Dec 5)
+
+**Sync.** `git fetch --all` before phase 1 and before phase 2: origin/main still at
+`93704ef`, no other remote branches. Nothing to merge or switch over.
+
+**Demo story numbers (danger).** Baseline 4.3 months, cash-out Apr 16, 2027, urgent.
+Processor 30 days late: 2.2 months, Feb 10, 2027, urgent. Bridge round on top: 7.1
+months, Jul 10, 2027, watch. `make check` reasserts these against the real forecast.
+
+**Follow-up order matters.** Asking all three suggested questions in order ends urgent
+(4.3, 2.2, 2.0, 5.7), and a bridge dated after the cash-out date does nothing because
+runway stops at the first day at or below zero. The script in `DEMO.md` asks the late
+payout question, then the bridge round.
+
+**A repeat on the same target replaces.** "30 days late" followed by "what about 60
+days?" means 60, not 90. A new change of the same type aimed at the same source, client,
+bill or name takes the earlier one's place; anything else stacks.
+
+**Rules first for questions the team's model types cannot express.** The shared
+`ScenarioChange` only has `late_payment` and `one_time_expense`. For volume changes,
+funding, cancelling or delaying a cost, and follow-ups, the bridge uses its own rules
+even when a model key is present, so a bridge round is never forced into an expense.
+
+**Hand-set expected dates show a day count.** For a payout with its own
+`expected_date`, `days_late` is the day difference between that date and the scheduled
+date. It is the one figure the API derives itself; it is a count of days, not money.
+
+**Baseline summary stays baseline.** With a scenario applied, `/summary` sentences still
+describe the baseline and the dashboard labels that panel as such. The scenario's
+numbers are in the hero, the chart, and the chat answer.
+
+**Uploads have no payouts.** `SCHEMA.md` has no payout concept, so an uploaded business
+shows an empty upcoming-payouts list and its runway only counts issued invoices and
+scheduled receipts.
+
+**Fixtures regenerated.** `web/fixtures/*.json` now come from the live API on the danger
+dataset (`upload-invalid.json` is still hand-made).

@@ -535,3 +535,13 @@ def test_bad_timeout_setting_is_ignored(monkeypatch):
     assert bridge._timeout_seconds() == bridge.DEFAULT_TIMEOUT_SECONDS
     monkeypatch.setenv("ASK_TIMEOUT_SECONDS", "-1")
     assert bridge._timeout_seconds() == bridge.DEFAULT_TIMEOUT_SECONDS
+
+
+def test_same_target_follow_up_replaces_instead_of_stacking(data):
+    context = {"primary_processor": "Northgate Payments"}
+    first = bridge.ask("What if our processor pays 30 days late?", data=data, context=context)
+    second = bridge.ask("What about 60 days?", data=data, applied=[first["change"]], context=context)
+    assert first["replaces"] is None
+    assert second["understood"] and second["change"]["days"] == 60
+    assert second["replaces"] == 0
+    assert "still applied" not in second["answer"]

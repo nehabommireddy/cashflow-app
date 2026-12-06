@@ -841,6 +841,23 @@ def _friendly_engine_error(message: str) -> str:
     return f"I couldn't apply that change: {text}." if text else "I couldn't apply that change."
 
 
+_TARGET_KEYS = ("source", "payout_id", "raise_id", "invoice_id", "client", "bill_id", "applies_to", "name")
+
+
+def replaced_index(applied: list[dict], change: dict) -> int | None:
+    """Index of an earlier change that this one supersedes: same type aimed at the same thing.
+
+    Asking "30 days late" and then "what about 60 days?" means 60 days, not 90, so the
+    newer change takes the older one's place instead of stacking on it.
+    """
+    for i in range(len(applied) - 1, -1, -1):
+        earlier = applied[i]
+        if earlier.get("type") == change.get("type") and all(
+                earlier.get(key) == change.get(key) for key in _TARGET_KEYS):
+            return i
+    return None
+
+
 def _run(data: dict, applied: list[dict], change: dict) -> dict:
     """Engine output for the answer. Raises ValueError if the engine rejects the change."""
     current, counted = data, 0
@@ -960,7 +977,9 @@ def _ask(question, history, data, applied, context) -> dict:
     problem = HELP
     for change, source, notes, model_change in candidates:
         try:
-            run = _run(data, applied, change)
+            replaces = replaced_index(applied, change)
+            kept = [c for i, c in enumerate(applied) if i != replaces]
+            run = _run(data, kept, change)
             answer = _template(change, data, run, notes)
             label = _label(change, data)
         except ValueError as err:
@@ -973,7 +992,8 @@ def _ask(question, history, data, applied, context) -> dict:
             ok, text = _call_with_timeout(explain, question, model_change, _explainer_input(run))
             if ok and isinstance(text, str) and text.strip():
                 answer = " ".join(re.sub(r"\s*—\s*", ", ", text).replace("–", "-").split())
-        return {"understood": True, "answer": answer, "source": source, "change": {**change, "label": label}}
+        return {"understood": True, "answer": answer, "source": source, "change": {**change, "label": label},
+                "replaces": replaces}
     return _not_understood(problem)
 
 
@@ -984,7 +1004,9 @@ def ask(question: str, history: list[dict] | None = None, *, data: dict,
     context = {"primary_processor": str | None, "as_of": "YYYY-MM-DD", "company": str}
     Returns {"understood": bool, "answer": str, "source": "llm" | "fallback", "change": dict | None}.
     `change` is ONE engine-format scenario change (valid for src.forecast.scenarios.apply_scenario)
-    plus a human "label" such as "Northgate Payments pays 30 days late". Never raises."""
+    plus a human "label" such as "Northgate Payments pays 30 days late". When the change
+    supersedes an earlier one, "replaces" is that one's index in `applied` (else None).
+    Never raises."""
     try:
         return _ask(question, history, data, applied, context)
     except Exception:
