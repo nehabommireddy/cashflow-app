@@ -14,8 +14,11 @@ function runwayText(runway: Runway): string {
   return months(runway.months);
 }
 
-const frame = "flex min-h-[420px] flex-col rounded-hero p-7";
+const frame = "rounded-card border border-line bg-white";
+const term = "flex items-center gap-2 text-xs text-muted";
+const figure = "money mt-1 font-display text-lg tracking-[-0.01em]";
 
+/** One row saying what the forecast is running on right now. */
 export function CurrentDataset({
   loading,
   summary,
@@ -32,140 +35,83 @@ export function CurrentDataset({
   const router = useRouter();
 
   if (loading) {
-    return <div aria-busy="true" aria-label="Loading the current dataset" className={`${frame} animate-pulse bg-panel`} />;
+    return <div aria-busy="true" aria-label="Loading the current dataset" className={`${frame} h-[84px] animate-pulse bg-panel`} />;
   }
 
   if (!summary) {
     return (
-      <section aria-labelledby="current-title" className={`${frame} border border-dashed border-line bg-panel/60`}>
-        <h2 id="current-title" className="text-sm font-medium text-muted">
-          Current dataset
-        </h2>
-        <div className="my-auto max-w-[360px]">
+      <section aria-labelledby="current-title" className={`${frame} flex items-center gap-6 border-dashed bg-panel/60 px-6 py-5`}>
+        <div className="min-w-0 flex-1">
+          <h2 id="current-title" className="text-xs font-medium text-muted">
+            In the forecast now
+          </h2>
           {error ? (
-            <>
-              <ErrorNote>{error}</ErrorNote>
-              <Button variant="ghost" className="mt-4" onClick={onRetry}>
-                Try again
-              </Button>
-            </>
+            <ErrorNote className="mt-2">{error}</ErrorNote>
           ) : (
-            <>
-              <p className="font-display text-2xl tracking-[-0.02em] text-ink">Nothing is loaded yet</p>
-              <p className="mt-2 text-sm leading-relaxed text-muted">
-                Load a sample dataset from the list, or upload your own files below. The forecast
-                opens as soon as a dataset is loaded.
-              </p>
-            </>
+            <p className="mt-1 text-sm text-ink">
+              Nothing is loaded yet. Import your files below, or load a sample dataset.
+            </p>
           )}
         </div>
+        {error && (
+          <Button variant="ghost" onClick={onRetry}>
+            Try again
+          </Button>
+        )}
       </section>
     );
   }
 
   return (
-    <section aria-labelledby="current-title" className={`${frame} hero-gradient text-white`}>
-      <div className="flex items-center justify-between gap-4">
-        <h2 id="current-title" className="flex items-center gap-2 text-sm font-medium text-white/70">
-          <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-mint" />
-          Current dataset
+    <section aria-labelledby="current-title" className={`${frame} flex flex-wrap items-center gap-x-10 gap-y-4 px-6 py-4`}>
+      <div className="min-w-0">
+        <h2 id="current-title" className={`${term} font-medium`}>
+          <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-safe" />
+          In the forecast now
         </h2>
-        <span className="rounded-full border border-white/25 px-2.5 py-0.5 text-xs font-medium text-white/85">
-          {summary.dataset.kind === "upload" ? "Uploaded" : "Sample"}
-        </span>
+        <p className="mt-1 flex items-center gap-2">
+          <span className="truncate font-display text-lg tracking-[-0.01em] text-ink">{summary.company}</span>
+          <span className="shrink-0 rounded-full border border-line px-2 py-px text-[11px] font-medium text-ink">
+            {summary.dataset.kind === "upload" ? "Uploaded" : "Sample"}
+          </span>
+        </p>
+        <p className="money mt-0.5 truncate text-xs text-muted">
+          As of {longDate(summary.as_of)}
+          {description ? ` · ${description}` : ""}
+        </p>
       </div>
 
-      <div className="mt-4 flex items-end justify-between gap-6">
-        <div className="min-w-0">
-          <p className="truncate font-display text-2xl tracking-[-0.02em]">{summary.company}</p>
-          <p className="money mt-1 truncate text-sm text-white/60">
-            As of {longDate(summary.as_of)}
-            {description ? ` · ${description}` : ""}
-          </p>
-        </div>
-      </div>
-
-      <div className="mt-6 flex items-end justify-between gap-6 border-t border-white/15 pt-6">
-        <div className="flex items-end gap-4">
-          <p className="headline money text-mint-gradient text-[72px] leading-[0.9]">
-            {runwayText(summary.runway)}
-          </p>
-          <div className="flex flex-col items-start gap-2 pb-0.5">
-            <span className="inline-flex rounded-full bg-white">
-              <StatusChip status={summary.status} />
-            </span>
-            <span className="font-display text-base text-white/75">months of runway</span>
+      <dl className="flex flex-wrap items-start gap-x-10 gap-y-3 border-l border-line pl-10">
+        {summary.accounts.map((account) => (
+          <div key={account.account_id}>
+            <dt className={term}>
+              {account.account_name}
+              {account.counts_toward_runway ? (
+                <span className="rounded-full border border-transparent bg-safe/20 px-2 py-px text-[11px] font-medium text-safe-ink">Counted</span>
+              ) : (
+                <span className="rounded-full border border-dashed border-line px-2 py-px text-[11px] font-medium text-muted">
+                  Not counted
+                </span>
+              )}
+            </dt>
+            <dd className={`${figure} ${account.counts_toward_runway ? "text-ink" : "text-muted"}`}>
+              {money(account.balance)}
+            </dd>
           </div>
-        </div>
-        <dl className="shrink-0 text-right">
-          <dt className="text-xs text-white/60">{summary.runway.cash_out_date ? "Cash runs out" : "Cash-out date"}</dt>
-          <dd className="money mt-0.5 font-display text-lg">
-            {summary.runway.cash_out_date
-              ? longDate(summary.runway.cash_out_date)
-              : `None within ${summary.runway.max_months} months`}
+        ))}
+        <div>
+          <dt className={term}>Runway</dt>
+          <dd className={`${figure} flex items-center gap-2 text-ink`}>
+            {runwayText(summary.runway)} months
+            <StatusChip status={summary.status} />
           </dd>
-        </dl>
-      </div>
+        </div>
+      </dl>
 
-      <table className="mt-6 w-full border-collapse text-left text-sm">
-        <caption className="sr-only">Accounts in this dataset</caption>
-        <thead>
-          <tr className="text-xs text-white/55">
-            <th scope="col" className="pb-2 font-normal">
-              Account
-            </th>
-            <th scope="col" className="pb-2 font-normal">
-              Runway
-            </th>
-            <th scope="col" className="pb-2 text-right font-normal">
-              Balance
-            </th>
-          </tr>
-        </thead>
-        <tbody>
-          {summary.accounts.map((account) => (
-            <tr key={account.account_id} className="border-t border-white/15">
-              <td className="py-2.5 pr-4 text-white">{account.account_name}</td>
-              <td className="py-2.5 pr-4">
-                {account.counts_toward_runway ? (
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-mint px-2.5 py-0.5 text-xs font-medium whitespace-nowrap text-navy-900">
-                    <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-navy-900" />
-                    Counted
-                  </span>
-                ) : (
-                  <span className="inline-flex rounded-full border border-dashed border-white/35 px-2.5 py-0.5 text-xs font-medium whitespace-nowrap text-white/75">
-                    Not counted
-                  </span>
-                )}
-              </td>
-              <td
-                className={`money py-2.5 text-right font-display text-base ${
-                  account.counts_toward_runway ? "text-white" : "text-white/55"
-                }`}
-              >
-                {money(account.balance)}
-              </td>
-            </tr>
-          ))}
-        </tbody>
-        <tfoot>
-          <tr className="border-t border-white/30">
-            <th scope="row" colSpan={2} className="pt-3 text-sm font-normal text-white/70">
-              Operating cash
-            </th>
-            <td className="money pt-3 text-right font-display text-base text-white">
-              {money(summary.operating_cash)}
-            </td>
-          </tr>
-        </tfoot>
-      </table>
-
-      <div className="mt-auto flex items-center gap-4 pt-6">
-        <Button variant="accent" onClick={() => router.push("/dashboard")} className="focus-visible:outline-white">
-          Open forecast
-          <ArrowIcon />
-        </Button>
-      </div>
+      <Button variant="primary" onClick={() => router.push("/dashboard")} className="ml-auto">
+        Open forecast
+        <ArrowIcon />
+      </Button>
     </section>
   );
 }

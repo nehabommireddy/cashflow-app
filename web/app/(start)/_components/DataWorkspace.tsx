@@ -64,14 +64,13 @@ export function DataWorkspace() {
 
       <main className="mx-auto w-full max-w-[1440px] px-8 pt-8 pb-16">
         <header>
-          <h1 className="headline text-[32px] text-ink">Data</h1>
-          <p className="mt-2 text-sm text-muted">
-            The accounts, transactions and invoices behind the forecast. Load a sample dataset or upload
-            your own CSV files.
+          <h1 className="headline text-[28px] text-ink">Data</h1>
+          <p className="mt-1 text-sm text-muted">
+            Import your accounts, transactions and invoices, and choose which accounts count as operating cash.
           </p>
         </header>
 
-        <div className="mt-6 grid grid-cols-[minmax(0,5fr)_minmax(0,7fr)] items-stretch gap-6">
+        <div className="mt-6">
           <CurrentDataset
             loading={data === null && loadError === null}
             summary={summary}
@@ -79,10 +78,11 @@ export function DataWorkspace() {
             error={loadError ?? data?.summaryError ?? null}
             onRetry={retry}
           />
-          <DatasetList data={data?.datasets ?? null} error={loadError} onRetry={retry} />
         </div>
 
         <UploadFlow />
+
+        <DatasetList data={data?.datasets ?? null} error={loadError} onRetry={retry} />
       </main>
     </div>
   );

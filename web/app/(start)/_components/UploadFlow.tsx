@@ -84,6 +84,7 @@ export function UploadFlow() {
   const [tags, setTags] = useState<Record<string, AccountType>>({});
   const [busy, setBusy] = useState<"check" | "load" | null>(null);
   const [requestError, setRequestError] = useState<string | null>(null);
+  const [fetching, setFetching] = useState(false);
   const resultRef = useRef<HTMLLIElement>(null);
 
   // A file dropped beside a drop zone would otherwise make the browser open it and leave the page.
@@ -112,6 +113,28 @@ export function UploadFlow() {
     // The report describes the old files, so it goes when a file changes.
     setResult(null);
     setRequestError(null);
+  }
+
+  /** Fills the three rows with the sample CSV files served with the app. */
+  async function addSamples() {
+    if (fetching || busy) return;
+    setFetching(true);
+    setRequestError(null);
+    try {
+      const entries = await Promise.all(
+        slots.map(async (slot) => {
+          const res = await fetch(`/sample-files/${slot.label}`);
+          if (!res.ok) throw new Error(slot.label);
+          return [slot.key, new File([await res.blob()], slot.label, { type: "text/csv" })] as const;
+        }),
+      );
+      setFiles(Object.fromEntries(entries) as Record<FileKey, File>);
+      setResult(null);
+    } catch {
+      setRequestError("The sample files could not be fetched. Add your own files instead.");
+    } finally {
+      setFetching(false);
+    }
   }
 
   async function send(step: "check" | "load") {
@@ -150,10 +173,11 @@ export function UploadFlow() {
     >
       <div className="flex items-baseline justify-between gap-6 border-b border-line bg-panel px-6 py-4">
         <h2 id="upload-title" className="font-display text-lg font-medium tracking-[-0.02em] text-ink">
-          Upload your own
+          Import files
         </h2>
         <p className="text-sm text-muted">
-          Three CSV files. Nothing is loaded until you confirm which accounts are operating cash.
+          CSV exports from your bank and billing tools. Nothing is loaded until you confirm which accounts are
+          operating cash.
         </p>
       </div>
 
@@ -172,7 +196,7 @@ export function UploadFlow() {
                 hint={slot.hint}
                 required={slot.required}
                 file={files[slot.key]}
-                disabled={busy !== null}
+                disabled={busy !== null || fetching}
                 onChange={(file) => setFile(slot.key, file)}
               />
             ))}
@@ -201,6 +225,18 @@ export function UploadFlow() {
                 ? "Checking reads the files and shows what was found. It does not load them."
                 : "Add accounts.csv and transactions.csv to continue."}
             </p>
+            {!ready && (
+              <Button variant="ghost" className="ml-auto shrink-0" onClick={addSamples} disabled={fetching} aria-busy={fetching}>
+                {fetching ? (
+                  <>
+                    <Spinner />
+                    Fetching
+                  </>
+                ) : (
+                  "Use sample files"
+                )}
+              </Button>
+            )}
           </div>
 
           {requestError && <ErrorNote className="mt-4 max-w-[720px]">{requestError}</ErrorNote>}
