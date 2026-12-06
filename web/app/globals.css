@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+/* Design tokens. Use the Tailwind names (bg-panel, text-ink, border-line, ...) rather
+   than raw hex values in components. */
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+
+  --color-page: #ffffff;
+  --color-panel: #f4f2f0;
+  --color-ink: #0c0a08;
+  --color-muted: #6b6661;
+  --color-line: #d2cecb;
+  --color-primary: #1a1919;
+  --color-accent: #e4f222;
+
+  /* two-tone headings */
+  --color-lead: #111111;
+  --color-rest: #5c7695;
+
+  /* start screen */
+  --color-navy-900: #00172e;
+  --color-navy-700: #02294b;
+  --color-teal-lift: #0b5c66;
+  --color-mint: #b9f5e3;
+  --color-cyan-pale: #ccf8ff;
+  --color-lavender: #eaddfd;
+
+  /* status: always paired with a text label */
+  --color-safe: #10d1b7;
+  --color-safe-ink: #05594e;
+  --color-watch: #f5a524;
+  --color-watch-ink: #6b4300;
+  --color-urgent: #e5484d;
+  --color-urgent-ink: #8a1c20;
+
+  /* chart */
+  --color-chart-baseline: #1a1919;
+  --color-chart-scenario: #0e9aa7;
+  --color-chart-grid: #e7e4e1;
+  --color-chart-negative: #e5484d;
+
+  --radius-btn: 6px;
+  --radius-card: 12px;
+  --radius-hero: 24px;
+}
+
+body {
+  background: var(--color-page);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+/* Large headlines: weight 400-500, tight tracking, never bold. */
+.headline {
+  font-family: var(--font-display);
+  font-weight: 450;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+/* All money and dates that line up in columns. */
+.money {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+.hero-gradient {
+  background:
+    radial-gradient(60% 80% at 85% 0%, rgb(11 92 102 / 0.55) 0%, transparent 60%),
+    linear-gradient(160deg, var(--color-navy-900) 0%, var(--color-navy-700) 100%);
+}
+
+.text-mint-gradient {
+  background: linear-gradient(90deg, var(--color-mint) 0%, #ffffff 70%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.card-pastel {
+  background: linear-gradient(135deg, var(--color-cyan-pale) 0%, var(--color-lavender) 100%);
+  border-radius: var(--radius-hero);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
