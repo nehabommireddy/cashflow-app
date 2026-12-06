@@ -1,5 +1,6 @@
 """agent_bridge.ask: the built-in rules, the engine-backed answers, and the agent path
 (simulated with fakes, since the team's agent cannot be imported without its library)."""
+import re
 import time
 from datetime import date, timedelta
 
@@ -90,6 +91,7 @@ def invoice_data(data):
 def no_agent(monkeypatch):
     """The rules path, whatever keys the machine running the tests has."""
     monkeypatch.setattr(bridge, "_load_agent", lambda: (None, None))
+    monkeypatch.setattr(bridge.llm_ask, "available", lambda: False)
 
 
 def ask(question, data, **kwargs):
@@ -417,10 +419,19 @@ def test_agent_late_payment_maps_to_late_payout(data, monkeypatch):
 
     use_agent(monkeypatch, translate, explain)
     assert bridge.llm_available() is True
+
+    # By default the model picks the change and the answer is built from engine numbers.
     r = ask("What if Northgate is three weeks late?", data)
     assert r["understood"] is True and r["source"] == "llm"
     assert r["change"] == {"type": "late_payout", "days": 21, "source": NG, "label": f"{NG} pays 21 days late"}
+    assert r["answer"].startswith(f"If {NG} pays 21 days late")
+    assert not seen
+
+    # With ASK_MODEL_EXPLAIN the team's explainer writes it, and is told the resolved target.
+    monkeypatch.setenv("ASK_MODEL_EXPLAIN", "1")
+    r = ask("What if Northgate is three weeks late?", data)
     assert r["answer"] == "You run short on Feb 5, plan for it."
+    assert seen["change"].client == NG
     assert isinstance(seen["change"], ScenarioChange)
     after = calculate_runway(apply_scenario(data, engine_change(r)))
     assert seen["forecast"]["runway_after"]["cash_out_date"] == after["cash_out_date"]
@@ -545,3 +556,140 @@ def test_same_target_follow_up_replaces_instead_of_stacking(data):
     assert second["understood"] and second["change"]["days"] == 60
     assert second["replaces"] == 0
     assert "still applied" not in second["answer"]
+
+
+# ---------------------------------------------------------------- the model reader (faked)
+
+from src.api import llm_ask  # noqa: E402
+
+
+def _reader(monkeypatch, fields=None, note=None, calls=None):
+    """Stand in for the two model calls. `fields` is what read() returns; `note` is the raw
+    text the model would write, which still goes through the real figure check."""
+    blank = {"intent": "scenario", "type": None, "target": None, "days": None, "percent": None,
+             "amount": None, "date": None, "name": None, "left_out": None, "reply": None}
+
+    def fake_read(question, sheet, turns, *, timeout):
+        if calls is not None:
+            calls.append({"question": question, "sheet": sheet, "turns": turns})
+        return None if fields is None else {**blank, **fields}
+
+    def fake_note(question, facts, *, timeout):
+        if calls is not None:
+            calls.append({"facts": facts})
+        text = llm_ask.tidy(note or "")
+        return text if text and llm_ask.figures_ok(text, facts) else None
+
+    monkeypatch.setattr(llm_ask, "available", lambda: True)
+    monkeypatch.setattr(llm_ask, "read", fake_read)
+    monkeypatch.setattr(llm_ask, "note", fake_note)
+
+
+def test_reader_change_runs_through_the_engine_and_answer_is_engine_built(monkeypatch):
+    data = build()
+    _reader(monkeypatch, {"type": "late_payout", "days": 21})
+    out = bridge.ask("Suppose the processor is three weeks behind", data=data, context=CONTEXT)
+    assert out["understood"] and out["source"] == "llm"
+    assert out["change"] == {"type": "late_payout", "days": 21, "source": NG, "label": f"{NG} pays 21 days late"}
+    after = calculate_runway(apply_scenario(data, {"type": "late_payout", "days": 21, "source": NG}))
+    if after["cash_out_date"]:
+        d = date.fromisoformat(after["cash_out_date"])
+        assert f"{d:%b} {d.day}, {d.year}" in out["answer"]
+
+
+def test_reader_note_with_a_figure_the_engine_did_not_produce_is_dropped(monkeypatch):
+    data = build()
+    _reader(monkeypatch, {"type": "late_payout", "days": 30})
+    plain = bridge.ask("What if our processor pays 30 days late?", data=data, context=CONTEXT)["answer"]
+    _reader(monkeypatch, {"type": "late_payout", "days": 30},
+            note="You will be short by about $12,000.00 on Feb 3, 2027.")
+    assert bridge.ask("What if our processor pays 30 days late?", data=data, context=CONTEXT)["answer"] == plain
+
+
+def test_reader_note_made_of_engine_figures_is_added_after_the_answer(monkeypatch):
+    data = build()
+    calls = []
+    _reader(monkeypatch, {"type": "late_payout", "days": 30}, calls=calls)
+    plain = bridge.ask("What if our processor pays 30 days late?", data=data, context=CONTEXT)["answer"]
+    facts = next(c["facts"] for c in calls if "facts" in c)
+    amount = re.search(r"\$[\d,]+\.\d\d", facts).group(0)
+    _reader(monkeypatch, {"type": "late_payout", "days": 30}, note=f"The figure to watch is {amount}.")
+    out = bridge.ask("What if our processor pays 30 days late?", data=data, context=CONTEXT)
+    assert out["answer"] == f"{plain} The figure to watch is {amount}."
+
+
+def test_reader_target_must_exist_in_the_dataset(monkeypatch):
+    data = build()
+    _reader(monkeypatch, {"type": "cancel_bill", "target": "bill-that-is-not-there"})
+    out = bridge.ask("what if we stop paying for the thing", data=data, context=CONTEXT)
+    assert not out["understood"] and out["change"] is None
+    assert "couldn't find a cost" in out["answer"]
+
+
+def test_reader_covers_changes_the_rules_cannot_phrase(monkeypatch):
+    data = build()
+    _reader(monkeypatch, {"type": "cancel_bill", "target": "rent"})
+    out = bridge.ask("what if we went fully remote", data=data, context=CONTEXT)
+    assert out["understood"] and out["change"]["type"] == "cancel_bill" and out["change"]["bill_id"] == "rent"
+    _reader(monkeypatch, {"type": "volume_change", "percent": -25})
+    out = bridge.ask("a quarter of our merchants churn", data=data, context=CONTEXT)
+    assert out["change"]["type"] == "volume_change" and out["change"]["factor"] == 0.75
+
+
+def test_reader_past_date_is_refused_and_bad_numbers_fall_back_to_rules(monkeypatch):
+    data = build()
+    _reader(monkeypatch, {"type": "add_expense", "amount": 5000, "date": "2026-11-01", "name": "audit"})
+    out = bridge.ask("what if a thing cost us money back then", data=data, context=CONTEXT)
+    assert not out["understood"] and "already passed" in out["answer"]
+    _reader(monkeypatch, {"type": "late_payout", "days": -4})
+    out = bridge.ask("What if our processor pays 30 days late?", data=data, context=CONTEXT)
+    assert out["understood"] and out["source"] == "fallback" and out["change"]["days"] == 30
+
+
+def test_reader_names_what_it_left_out(monkeypatch):
+    data = build()
+    _reader(monkeypatch, {"type": "late_payout", "days": 30, "left_out": "the 20% drop in volume"})
+    out = bridge.ask("What if volume drops 20% and our processor pays 30 days late?", data=data, context=CONTEXT)
+    assert "Not included here: the 20% drop in volume." in out["answer"]
+
+
+def test_reader_reply_is_kept_only_when_its_figures_are_in_the_sheet(monkeypatch):
+    data = build()
+    _reader(monkeypatch, {"intent": "question", "reply": "Payroll is $71,500.00 every two weeks."})
+    out = bridge.ask("how much is payroll?", data=data, context=CONTEXT)
+    assert not out["understood"] and out["source"] == "llm" and out["answer"] == "Payroll is $71,500.00 every two weeks."
+    _reader(monkeypatch, {"intent": "question", "reply": "Payroll is about $72,000.00 every two weeks."})
+    out = bridge.ask("how much is payroll?", data=data, context=CONTEXT)
+    assert not out["understood"] and out["answer"] == bridge.HELP
+
+
+def test_reader_failure_or_switch_off_leaves_the_rules_in_charge(monkeypatch):
+    data = build()
+    _reader(monkeypatch, None)
+    out = bridge.ask("What if our processor pays 30 days late?", data=data, context=CONTEXT)
+    assert out["understood"] and out["source"] == "fallback"
+
+
+def test_reader_can_be_switched_off(monkeypatch):
+    monkeypatch.undo()  # the real available(), not the fixture's
+    monkeypatch.setenv("ANTHROPIC_API_KEY", "set")
+    monkeypatch.setenv("ASK_MODEL", "off")
+    assert llm_ask.enabled() is False and llm_ask.available() is False
+    monkeypatch.delenv("ASK_MODEL")
+    assert llm_ask.enabled() is True
+    monkeypatch.delenv("ANTHROPIC_API_KEY")
+    assert llm_ask.enabled() is False
+
+
+def test_figure_check():
+    facts = "Lowest balance -$14,945.00 on Mar 5, 2027; Payroll $64,817.42 out; runway 2.2 months; next 90 days"
+    ok = llm_ask.figures_ok
+    assert ok("Payroll of $64,817.42 lands on Mar 5, 2027, in the next 90 days.", facts)
+    assert ok("The low point is on Mar 5.", facts)
+    assert not ok("Payroll of $64,817 lands then.", facts)        # rounded
+    assert not ok("Payroll of $65k lands then.", facts)           # restated
+    assert not ok("It lands on Mar 6, 2027.", facts)              # wrong day
+    assert not ok("It lands on Mar 5, 2028.", facts)              # wrong year
+    assert not ok("Runway falls by 2.1 months.", facts)           # computed
+    assert not ok("That is 30% lower.", facts)                    # computed
+    assert ok("No figures at all.", facts)

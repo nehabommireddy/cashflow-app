@@ -3,15 +3,20 @@
     ask("What if our processor pays 30 days late?", data=engine_input, context={...})
     -> {"understood": True, "answer": "...", "source": "fallback", "change": {...}}
 
-Two ways to read the question:
+Three ways to read the question, best first:
 
-1. The team's agent (`src.agent.translator.translate_question`), when a model key is set
-   and the module imports. Its `ScenarioChange` is mapped onto the engine's change format.
-2. Built-in rules (regexes), used whenever the agent is unavailable, slow, or wrong for
+1. The model reader (`src.api.llm_ask.read`), when ANTHROPIC_API_KEY is set. It sees a sheet
+   describing the loaded data and the conversation, and can express every kind of change
+   the engine supports. Each field it returns is validated against the dataset here.
+2. The team's agent (`src.agent.translator.translate_question`), when the model reader is
+   not available but the agent imports. Its `ScenarioChange` covers two kinds of change.
+3. Built-in rules (regexes), used whenever the others are unavailable, slow, or wrong for
    the question. Deterministic: the same question always gives the same change.
 
-Either way the change is run through the real forecast (`apply_scenario`,
-`calculate_runway`, `forecast`) and every number in the answer comes from that output.
+Whichever way, the change is run through the real forecast (`apply_scenario`,
+`calculate_runway`, `forecast`) and the answer is built from that output. With the model
+reader, a short note from the model may follow the answer; it is kept only if every figure
+in it appears in the forecast facts it was given (`llm_ask.figures_ok`).
 `ask` never raises.
 """
 from __future__ import annotations
@@ -20,6 +25,7 @@ import calendar
 import os
 import re
 import threading
+import time
 from datetime import date, timedelta
 from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
 
@@ -27,7 +33,11 @@ from src.forecast.engine import add_months, forecast
 from src.forecast.runway import calculate_runway
 from src.forecast.scenarios import apply_scenario
 
+from . import llm_ask
+
 DEFAULT_TIMEOUT_SECONDS = 8.0
+TOTAL_BUDGET_SECONDS = 13.0  # reading the question plus the note; the note is dropped if it would run over
+NOTE_TIMEOUT_SECONDS = 6.0
 FORECAST_DAYS = 90
 MODEL_KEY_VARS = ("ANTHROPIC_API_KEY", "OPENAI_API_KEY", "GOOGLE_API_KEY")
 
@@ -49,7 +59,56 @@ _agent_lock = threading.Lock()
 
 
 def _has_model_key() -> bool:
+    if os.environ.get("ASK_MODEL", "").strip().lower() in ("off", "0", "false", "rules"):
+        return False  # switch for presenting on the rules alone, whatever keys are set
     return any(os.environ.get(name, "").strip() for name in MODEL_KEY_VARS)
+
+
+def _model_explains() -> bool:
+    """Whether the team's explain() writes the answer. Off by default: its text is not
+    checked against the forecast, so the answer built from engine numbers is used unless
+    ASK_MODEL_EXPLAIN is set."""
+    return os.environ.get("ASK_MODEL_EXPLAIN", "").strip().lower() in ("1", "on", "true", "yes")
+
+
+def _resolved(model_change, change: dict, label: str):
+    """The model's change with the target the bridge actually resolved it to, so the
+    explainer describes what was run (for example the processor's name, not "processor")."""
+    update = {"description": label}
+    target = change.get("source") or change.get("client")
+    if target and hasattr(model_change, "client"):
+        update["client"] = target
+    try:
+        return model_change.model_copy(update=update)
+    except Exception:
+        return model_change
+
+
+# The dataset the current question is about, as rows the team's lookup tool can read.
+_lookup_rows: list[dict] = []
+
+
+def _set_lookup_rows(data: dict) -> None:
+    """Rows for the translator's lookup_invoices tool, built from the loaded dataset.
+
+    The tool reads the sample CSV and indexes a "client" column that file does not have,
+    so it raises on every call. Here it is pointed at the loaded dataset instead: open
+    invoices by client, and open payouts by source (so a processor can be looked up too).
+    """
+    rows = []
+    for inv in data.get("invoices", []):
+        if inv.get("status") not in ("paid", "received"):
+            rows.append({"invoice_id": inv.get("id"), "client": str(inv.get("client", "")),
+                         "amount": inv.get("amount"), "due_date": inv.get("due_date")})
+    seen = set()
+    for payout in data.get("payouts", []):
+        source = str(payout.get("source", ""))
+        if payout.get("status") in ("paid", "received") or source in seen:
+            continue
+        seen.add(source)  # one row per processor is enough to identify it
+        rows.append({"invoice_id": None, "client": source, "amount": payout.get("amount"),
+                     "due_date": payout.get("scheduled_date"), "kind": "payout source"})
+    _lookup_rows[:] = rows
 
 
 def _load_agent() -> tuple:
@@ -65,7 +124,11 @@ def _load_agent() -> tuple:
                 translate = explain = None
                 if _has_model_key():
                     try:
-                        from src.agent.translator import translate_question as translate
+                        from src.agent import translator as team_translator
+                        # lookup_invoices calls load_invoices() by name at call time, so
+                        # swapping this attribute is enough; their file is not edited.
+                        team_translator.load_invoices = lambda path=None: list(_lookup_rows)
+                        translate = team_translator.translate_question
                     except (Exception, SystemExit):
                         translate = None
                     if translate is not None:
@@ -78,9 +141,10 @@ def _load_agent() -> tuple:
 
 
 def llm_available() -> bool:
-    """True only if a model key is set AND src.agent.translator imports cleanly. Cached. Never raises."""
+    """True when a model can read questions: the model reader, or failing that the team's
+    agent (a key is set and src.agent.translator imports cleanly). Never raises."""
     try:
-        return _load_agent()[0] is not None
+        return llm_ask.available() or _load_agent()[0] is not None
     except BaseException:
         return False
 
@@ -93,20 +157,20 @@ def _timeout_seconds() -> float:
     return value if value > 0 else DEFAULT_TIMEOUT_SECONDS
 
 
-def _call_with_timeout(fn, *args):
+def _call_with_timeout(fn, *args, seconds: float | None = None, **kwargs):
     """(True, result) or (False, None) if fn raised or took too long. Runs in a daemon
     thread so a stuck call can neither block the answer nor keep the process alive."""
     box: dict = {}
 
     def run():
         try:
-            box["value"] = fn(*args)
+            box["value"] = fn(*args, **kwargs)
         except BaseException as err:  # includes SystemExit from a library
             box["error"] = err
 
     worker = threading.Thread(target=run, daemon=True, name="ask-agent-call")
     worker.start()
-    worker.join(_timeout_seconds())
+    worker.join(seconds if seconds is not None else _timeout_seconds())
     if worker.is_alive() or "value" not in box:
         return False, None
     return True, box["value"]
@@ -194,6 +258,7 @@ def _label(change: dict, data: dict) -> str:
     if kind in ("add_income", "add_expense"):
         fallback = "One-time income" if kind == "add_income" else "One-time expense"
         name = _short_name(change.get("name")) or fallback
+        name = name[0].upper() + name[1:]
         return f"{name} of {_usd(change['amount'])} on {_nice_date(change['date'])}"
     if kind in ("cancel_bill", "delay_bill"):
         bill = _bill(data, change.get("bill_id"))
@@ -209,6 +274,8 @@ def _label(change: dict, data: dict) -> str:
         return f"Lose {change['client']}"
     if kind == "delay_invoice":
         return f"Invoice {change['invoice_id']} paid {_days_text(change['days'])} late"
+    if kind == "cancel_invoice":
+        return f"Invoice {change['invoice_id']} is not paid"
     if kind == "delayed_raise":
         return f"Funding arrives {_days_text(change['days'])} late"
     return "Scenario change"
@@ -246,6 +313,8 @@ def _lead(change: dict, data: dict) -> str:
         return f"If you lose {change['client']}"
     if kind == "delay_invoice":
         return f"If invoice {change['invoice_id']} is paid {_days_text(change['days'])} late"
+    if kind == "cancel_invoice":
+        return f"If invoice {change['invoice_id']} is never paid"
     if kind == "delayed_raise":
         return f"If the funding arrives {_days_text(change['days'])} late"
     return "With that change"
@@ -818,6 +887,305 @@ def _from_agent(model_change, data: dict, context: dict, as_of: date) -> dict | 
     return None
 
 
+# ---------------------------------------------------------------- the model reader
+
+_FREQUENCY_TEXT = {"weekly": "weekly", "biweekly": "every two weeks", "monthly": "monthly",
+                   "quarterly": "quarterly", "annual": "yearly", "yearly": "yearly"}
+
+
+def _runway_text(report: dict) -> str:
+    if report.get("cash_out_date"):
+        return (f"{_months_text(report['months_of_runway'])} months; operating cash runs out on "
+                f"{_nice_date(report['cash_out_date'])}")
+    return f"operating cash lasts more than {report['max_months']} months"
+
+
+def _open_items(items: list[dict]) -> list[dict]:
+    return [i for i in items if i.get("status") not in ("paid", "received", "closed")]
+
+
+def _sheet(data: dict, applied: list[dict], context: dict, as_of: date) -> str:
+    """The loaded data as text for the model reader. Figures are written the way answers
+    write them, so a reply that quotes one can be checked against this sheet."""
+    lines = [f"As of: {_nice_date(as_of)} ({as_of.isoformat()}). The forecast covers the days after this date."]
+    if context.get("company"):
+        lines.append(f"Company: {context['company']}")
+    lines.append(f"Operating cash: {_usd(data.get('starting_balance', 0))} (customer funds are held "
+                 "separately and are never part of this)")
+    try:
+        lines.append(f"Runway with no changes: {_runway_text(calculate_runway(data))}")
+    except Exception:
+        pass
+
+    primary = _primary_source(data, context)
+    sources = []
+    for name in _sources(data):
+        upcoming = sorted(str(p.get("scheduled_date")) for p in _open_items(data.get("payouts", []))
+                          if p.get("source") == name and p.get("scheduled_date"))
+        tag = " (primary processor)" if name == primary else ""
+        nxt = f", next scheduled {_nice_date(upcoming[0])}" if upcoming else ", none scheduled"
+        sources.append(f'"{name}"{tag}{nxt}')
+    lines.append("Payout sources: " + ("; ".join(sources) if sources else "none"))
+
+    invoices = _open_items(data.get("invoices", []))
+    if invoices:
+        lines.append("Open invoices:")
+        lines.extend(f'- id={i.get("id")} client "{i.get("client")}" {_usd(i.get("amount", 0))} '
+                     f'due {_nice_date(i["due_date"])}' for i in invoices[:20] if i.get("due_date"))
+    else:
+        lines.append("Open invoices: none")
+    retainers = data.get("recurring_income", [])
+    if retainers:
+        lines.append("Recurring income: " + "; ".join(
+            f'"{r.get("client")}" {_usd(r.get("amount", 0))} {r.get("frequency", "")}'.strip() for r in retainers[:10]))
+
+    lines.append("Costs:")
+    series: dict[str, list[dict]] = {}
+    for bill in data.get("recurring_bills", []):
+        if bill.get("frequency") == "one_time" and _in_series(data, bill):
+            series.setdefault(bill["name"], []).append(bill)
+            continue
+        how = _FREQUENCY_TEXT.get(bill.get("frequency"), "once")
+        kind = f", {bill['category']}" if bill.get("category") else ""
+        lines.append(f'- id={bill.get("id")} "{bill.get("name")}" {_usd(bill.get("amount", 0))} {how}{kind}, '
+                     f'next due {_nice_date(bill["next_due"])}')
+    for name, bills in series.items():
+        ahead = sorted((b for b in bills if str(b.get("next_due")) > as_of.isoformat()), key=lambda b: b["next_due"])
+        shown = "; ".join(f'id={b["id"]} {_usd(b["amount"])} due {_nice_date(b["next_due"])}' for b in ahead[:4])
+        lines.append(f'- series "{name}", billed as a separate bill each time, amounts vary. Next: {shown}')
+
+    raises = _open_items(data.get("raises", []))
+    lines.append("Funding rounds in the data: " + ("; ".join(
+        f'{r.get("name") or r.get("id")} {_usd(r.get("amount", 0))} expected '
+        f'{_nice_date(r.get("expected_date") or r.get("date"))}' for r in raises
+        if r.get("expected_date") or r.get("date")) or "none"))
+
+    if applied:
+        lines.append("Changes already applied to the forecast, oldest first:")
+        for n, change in enumerate(applied, 1):
+            fields = ", ".join(f"{k}={v}" for k, v in change.items())
+            lines.append(f"{n}. {_label(change, data)} ({fields})")
+        try:
+            current = data
+            for change in applied:
+                current = apply_scenario(current, change)
+            lines.append(f"Runway with those changes: {_runway_text(calculate_runway(current))}")
+        except Exception:
+            pass
+    else:
+        lines.append("Changes already applied to the forecast: none")
+    return "\n".join(lines)
+
+
+def _whole_days(value) -> int | None:
+    try:
+        days = int(value)
+    except (TypeError, ValueError):
+        return None
+    return days if 0 < days <= 3650 else None
+
+
+def _named(wanted, names: list[str]) -> str | None:
+    """A dataset name the model's target refers to: exact (any case) first, then a loose match."""
+    wanted = " ".join(str(wanted or "").split())
+    if not wanted:
+        return None
+    for name in names:
+        if name.lower() == wanted.lower():
+            return name
+    return _loose_match(wanted, names)
+
+
+def _find_bill(target, data: dict, as_of: date) -> dict | None:
+    """The bill the model pointed at: by id, else the next one due with that name."""
+    target = " ".join(str(target or "").split())
+    if not target:
+        return None
+    bills = data.get("recurring_bills", [])
+    for bill in bills:
+        if str(bill.get("id", "")).lower() == target.lower():
+            return bill
+    name = _named(target, list(dict.fromkeys(str(b.get("name")) for b in bills if b.get("name"))))
+    if not name:
+        return None
+    same = sorted((b for b in bills if b.get("name") == name), key=lambda b: str(b.get("next_due")))
+    ahead = [b for b in same if str(b.get("next_due")) > as_of.isoformat()]
+    return (ahead or same)[0]
+
+
+def _from_model(raw: dict, question: str, data: dict, context: dict, as_of: date) -> dict | None:
+    """The model reader's fields as a rule-style result: {"change", "notes"} or {"error"}.
+    None when a field the change needs is missing or not usable. Nothing is taken on trust:
+    names and ids must exist in the dataset, and numbers must be in range."""
+    kind = raw.get("type")
+    days = _whole_days(raw.get("days"))
+    notes: list[str] = []
+    change: dict | None = None
+
+    if kind == "late_payout":
+        if not days:
+            return None
+        target = str(raw.get("target") or "").strip()
+        if target.upper() == "ALL":
+            change = _late_payout(days, None)
+        else:
+            change = _late_payout(days, _named(target, _sources(data)) or _primary_source(data, context))
+
+    elif kind == "volume_change":
+        try:
+            pct = Decimal(str(raw.get("percent")))
+        except (InvalidOperation, TypeError, ValueError):
+            return None
+        if not pct.is_finite() or pct == 0:
+            return None
+        change = _volume(abs(pct), "up" if pct > 0 else "down", data)
+
+    elif kind == "delayed_raise":
+        if not days:
+            return None
+        change = {"type": "delayed_raise", "days": days}
+
+    elif kind in ("delay_client", "lose_client"):
+        client = _named(raw.get("target"), _clients(data))
+        if not client:
+            # "Our biggest customer" on processor-style data usually means the processor.
+            source = _named(raw.get("target"), _sources(data))
+            if kind == "delay_client" and days and source:
+                change = _late_payout(days, source)
+            else:
+                known = ", ".join(_clients(data)[:6])
+                return {"error": "I couldn't find that client in this data."
+                                 + (f" Clients I can see: {known}." if known else "")}
+        elif kind == "delay_client":
+            if not days:
+                return None
+            change = {"type": "delay_client", "client": client, "days": days}
+        else:
+            change = {"type": "lose_client", "client": client}
+
+    elif kind in ("delay_invoice", "cancel_invoice"):
+        wanted = str(raw.get("target") or "").strip().lower()
+        invoice = next((i for i in _open_items(data.get("invoices", []))
+                        if str(i.get("id", "")).lower() == wanted), None)
+        if not invoice:
+            return {"error": "I couldn't find an open invoice with that id in this data."}
+        if kind == "delay_invoice":
+            if not days:
+                return None
+            change = {"type": "delay_invoice", "invoice_id": invoice["id"], "days": days}
+        else:
+            change = {"type": "cancel_invoice", "invoice_id": invoice["id"]}
+
+    elif kind in ("delay_bill", "cancel_bill"):
+        bill = _find_bill(raw.get("target"), data, as_of)
+        if not bill:
+            names = list(dict.fromkeys(str(b.get("name")) for b in data.get("recurring_bills", []) if b.get("name")))
+            return {"error": "I couldn't find a cost with that name."
+                             + (f" Costs I can see: {', '.join(names[:6])}." if names else "")}
+        if kind == "delay_bill":
+            if not days:
+                return None
+            change = {"type": "delay_bill", "bill_id": bill["id"], "days": days}
+        else:
+            change = {"type": "cancel_bill", "bill_id": bill["id"]}
+            if _in_series(data, bill):
+                notes.append(f"{bill['name']} is listed one bill at a time, so this removes only that one.")
+
+    elif kind in ("add_expense", "add_income"):
+        try:
+            amount = Decimal(str(raw.get("amount"))).quantize(Decimal("0.01"), ROUND_HALF_UP)
+        except (InvalidOperation, TypeError, ValueError):
+            return None
+        if not amount.is_finite() or amount <= 0:
+            return None
+        when = None
+        if raw.get("date"):
+            try:
+                when = date.fromisoformat(str(raw["date"]))
+            except ValueError:
+                when = None
+        if when is not None and when <= as_of:
+            return {"error": f"{_nice_date(when)} has already passed in this forecast, which starts "
+                             f"after {_nice_date(as_of)}. Try a later date."}
+        when = when or as_of + timedelta(days=1)
+        fallback = "One-time income" if kind == "add_income" else "One-time expense"
+        name = _short_name(" ".join(str(raw.get("name") or "").split())[:60]) or fallback
+        change = {"type": kind, "amount": float(amount), "date": when.isoformat(), "name": name}
+
+    if not change:
+        return None
+    left_out = llm_ask.tidy(str(raw.get("left_out") or "")).rstrip(".")
+    if left_out and len(left_out) <= 120 and llm_ask.figures_ok(left_out, question):
+        notes.append(f"Not included here: {left_out}.")
+    return {"change": change, "notes": notes}
+
+
+def _model_reply(raw: dict, question: str, sheet: str) -> str | None:
+    """The model's own reply to a question that is not a scenario, if its figures all come
+    from the sheet (or the question itself)."""
+    reply = llm_ask.tidy(str(raw.get("reply") or ""))
+    if not reply or len(reply) > 420 or not llm_ask.figures_ok(reply, sheet, question, HELP):
+        return None
+    return reply
+
+
+def _flow(name, amount) -> str:
+    """'Payroll $64,817.42 out': the engine's signed amount, shown with a direction word."""
+    return f"{name} {_usd(abs(Decimal(str(amount))))} {'out' if amount < 0 else 'in'}"
+
+
+def _day_events(run_forecast: dict, day) -> str:
+    for point in run_forecast.get("daily", []):
+        if point.get("date") == day:
+            return "; ".join(_flow(e.get("name"), e.get("amount", 0)) for e in point.get("events", [])[:6])
+    return ""
+
+
+def _note_facts(change: dict, data: dict, run: dict, answer: str) -> str:
+    """What the model may draw on for its note: engine output only, formatted as answers are."""
+    after, before = run["forecast"], run["forecast_before"]
+    days = after["horizon_days"]
+    lines = [
+        f"Change run: {_label(change, data)}",
+        f"Headline the person has already read: {answer}",
+        f"Runway with no changes at all: {_runway_text(run['baseline'])}",
+        f"Runway with this change: {_runway_text(run['after'])}",
+        f"Next {days} days with this change: lowest balance {_usd(after['lowest_balance'])} on "
+        f"{_nice_date(after['lowest_date'])}; balance at the end {_usd(after['ending_balance'])}",
+        f"Next {days} days before this change: lowest balance {_usd(before['lowest_balance'])} on "
+        f"{_nice_date(before['lowest_date'])}; balance at the end {_usd(before['ending_balance'])}",
+    ]
+    if after.get("goes_below_zero") and after.get("first_negative_date"):
+        first = after["first_negative_date"]
+        lines.append(f"With this change the balance first goes below zero on {_nice_date(first)}")
+        events = _day_events(after, first)
+        if events:
+            lines.append(f"Money moving on {_nice_date(first)}: {events}")
+    else:
+        lines.append(f"With this change the balance stays above zero for the next {days} days")
+    events = _day_events(after, after["lowest_date"])
+    if events and after["lowest_date"] != after.get("first_negative_date"):
+        lines.append(f"Money moving on {_nice_date(after['lowest_date'])}: {events}")
+    outflows = [(e.get("amount", 0), e.get("name"), p["date"]) for p in after.get("daily", [])
+                for e in p.get("events", []) if e.get("amount", 0) < 0]
+    outflows.sort(key=lambda item: item[0])
+    seen, largest = set(), []
+    for amount, name, day in outflows:
+        if name not in seen:
+            seen.add(name)
+            largest.append(f"{_flow(name, amount)} on {_nice_date(day)}")
+        if len(largest) == 5:
+            break
+    if largest:
+        lines.append(f"Largest payments out in the next {days} days: " + "; ".join(largest))
+    lines.append("Customer funds are held separately and are not part of any of these figures.")
+    return "\n".join(lines)
+
+
+def _note_on() -> bool:
+    return os.environ.get("ASK_MODEL_NOTE", "").strip().lower() not in llm_ask.OFF_VALUES
+
+
 # ---------------------------------------------------------------- running the forecast
 
 def _friendly_engine_error(message: str) -> str:
@@ -835,6 +1203,8 @@ def _friendly_engine_error(message: str) -> str:
         return f"I couldn't find a client called {m.group(1)}.{known}"
     if message.startswith("no bill with id"):
         return "I couldn't find that cost in this data."
+    if message.startswith("no raise with id"):
+        return "I couldn't find that funding round in this data."
     if message.startswith("no invoice with id"):
         return "I couldn't find that invoice in this data."
     text = message.strip().rstrip(".")
@@ -873,6 +1243,7 @@ def _run(data: dict, applied: list[dict], change: dict) -> dict:
         "current": calculate_runway(current) if counted else None,
         "after": calculate_runway(after),
         "forecast": forecast(after, FORECAST_DAYS),
+        "forecast_before": forecast(current, FORECAST_DAYS),
         "earlier": counted,
     }
 
@@ -949,30 +1320,56 @@ def _ask(question, history, data, applied, context) -> dict:
     applied = [{k: v for k, v in c.items() if k != "label"} for c in applied or [] if isinstance(c, dict)]
     history = history if isinstance(history, list) else []
     as_of = date.fromisoformat(str(data.get("as_of") or context.get("as_of")))
+    deadline = time.monotonic() + TOTAL_BUDGET_SECONDS
 
     rule = _rules(question, history, applied, data, context, as_of)
     rule_change = rule.get("change") if rule else None
 
-    # (change, source, notes, agent's own model or None), best candidate first.
+    # (change, source, notes, the team agent's own model or None), best candidate first.
     candidates = []
     explain = None
-    use_agent = (rule is None or (rule_change is not None and rule_change["type"] in _AGENT_CAN_EXPRESS
-                                  and not rule.get("follow_up")))
-    if use_agent and llm_available():
-        translate, explain = _load_agent()
-        ok, model_change = _call_with_timeout(translate, question)
-        mapped = None
-        if ok and model_change is not None:
-            try:
-                mapped = _from_agent(model_change, data, context, as_of)
-            except Exception:
-                mapped = None
-        if mapped:
-            candidates.append((mapped, "llm", [], model_change))
-    if rule_change:
+    model_error = model_reply = None
+    reader = llm_ask.available()
+    if reader:
+        sheet = _sheet(data, applied, context, as_of)
+        turns = [t for t in history if isinstance(t, dict)]
+        if turns and turns[-1].get("role") == "user" and str(turns[-1].get("content", "")).strip() == question:
+            turns = turns[:-1]  # the current question, if the caller already logged it
+        seconds = _timeout_seconds()
+        ok, raw = _call_with_timeout(llm_ask.read, question, sheet, turns, timeout=seconds, seconds=seconds + 0.5)
+        if ok and isinstance(raw, dict):
+            if raw.get("intent") == "scenario":
+                try:
+                    read = _from_model(raw, question, data, context, as_of)
+                except Exception:
+                    read = None
+                if read and read.get("change"):
+                    candidates.append((read["change"], "llm", read["notes"], None))
+                elif read:
+                    model_error = read.get("error")
+            else:
+                model_reply = _model_reply(raw, question, sheet)
+    else:
+        use_agent = (rule is None or (rule_change is not None and rule_change["type"] in _AGENT_CAN_EXPRESS
+                                      and not rule.get("follow_up")))
+        if use_agent and llm_available():
+            translate, explain = _load_agent()
+            _set_lookup_rows(data)
+            ok, model_change = _call_with_timeout(translate, question)
+            mapped = None
+            if ok and model_change is not None:
+                try:
+                    mapped = _from_agent(model_change, data, context, as_of)
+                except Exception:
+                    mapped = None
+            if mapped:
+                candidates.append((mapped, "llm", [], model_change))
+    if rule_change and not any(c[0] == rule_change for c in candidates):
         candidates.append((rule_change, "fallback", rule.get("notes", []), None))
     if not candidates:
-        return _not_understood(rule["error"] if rule and rule.get("error") else HELP)
+        if model_reply:
+            return {"understood": False, "answer": model_reply, "source": "llm", "change": None}
+        return _not_understood(model_error or (rule["error"] if rule and rule.get("error") else HELP))
 
     problem = HELP
     for change, source, notes, model_change in candidates:
@@ -988,10 +1385,25 @@ def _ask(question, history, data, applied, context) -> dict:
         except Exception:
             problem = "I couldn't run that through the forecast. " + HELP
             continue
-        if source == "llm" and explain is not None:
-            ok, text = _call_with_timeout(explain, question, model_change, _explainer_input(run))
+        if source == "llm" and reader and _note_on():
+            # A short "why" from the model, after the answer and never instead of it. Kept
+            # only if there is time left and every figure in it is one of the facts given.
+            seconds = min(NOTE_TIMEOUT_SECONDS, deadline - time.monotonic())
+            if seconds >= 2:
+                try:
+                    facts = _note_facts(change, data, run, answer)
+                except Exception:
+                    facts = None
+                if facts:
+                    ok, text = _call_with_timeout(llm_ask.note, question, facts, timeout=seconds, seconds=seconds + 0.5)
+                    if ok and isinstance(text, str) and text:
+                        answer = f"{answer} {text}"
+        elif source == "llm" and explain is not None and _model_explains():
+            ok, text = _call_with_timeout(explain, question, _resolved(model_change, change, label),
+                                          _explainer_input(run))
             if ok and isinstance(text, str) and text.strip():
-                answer = " ".join(re.sub(r"\s*—\s*", ", ", text).replace("–", "-").split())
+                text = re.sub(r"\s*—\s*", ", ", text).replace("–", "-").replace("**", "")
+                answer = " ".join(text.split())
         return {"understood": True, "answer": answer, "source": source, "change": {**change, "label": label},
                 "replaces": replaces}
     return _not_understood(problem)

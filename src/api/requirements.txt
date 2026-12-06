@@ -5,6 +5,9 @@ python-multipart>=0.0.9
 pydantic>=2.5
 httpx>=0.26
 pytest>=8.0
-# Optional, only needed for the live model path of /ask (the built-in rules work without them):
+# The model reader for /ask. Used only when ANTHROPIC_API_KEY is set; without a key the
+# built-in rules answer and this package is never imported.
+anthropic>=1.0
+# Optional, only for the team's agent in src/agent (used when the model reader is not available):
 # langchain
 # langchain-anthropic
