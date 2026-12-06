@@ -1,4 +1,10 @@
-// Placeholder. The dashboard agent replaces this file.
+import { ForecastProvider } from "@/lib/store";
+import { Dashboard } from "./_components/Dashboard";
+
 export default function DashboardPage() {
-  return <main className="p-12">Dashboard goes here.</main>;
+  return (
+    <ForecastProvider>
+      <Dashboard />
+    </ForecastProvider>
+  );
 }
