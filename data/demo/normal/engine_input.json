@@ -1,0 +1,2414 @@
+{
+  "account_id": "acct_operating",
+  "currency": "USD",
+  "as_of": "2026-12-05",
+  "starting_balance": 1238614.93,
+  "recurring_bills": [
+    {
+      "id": "payroll",
+      "name": "Payroll",
+      "amount": 64817.42,
+      "frequency": "biweekly",
+      "next_due": "2026-12-11",
+      "category": "fixed"
+    },
+    {
+      "id": "benefits",
+      "name": "Health benefits",
+      "amount": 11264.8,
+      "frequency": "monthly",
+      "next_due": "2026-12-28",
+      "category": "fixed"
+    },
+    {
+      "id": "office-lease",
+      "name": "Office lease",
+      "amount": 9450.0,
+      "frequency": "monthly",
+      "next_due": "2027-01-01",
+      "category": "fixed"
+    },
+    {
+      "id": "bank-program",
+      "name": "Sponsor bank program fee",
+      "amount": 12500.0,
+      "frequency": "monthly",
+      "next_due": "2026-12-08",
+      "category": "fixed"
+    },
+    {
+      "id": "insurance",
+      "name": "Cyber and E&O insurance",
+      "amount": 3186.5,
+      "frequency": "monthly",
+      "next_due": "2026-12-15",
+      "category": "fixed"
+    },
+    {
+      "id": "audit-2027",
+      "name": "Annual PCI and SOC 2 audit",
+      "amount": 24750.0,
+      "frequency": "one_time",
+      "next_due": "2027-02-10",
+      "category": "fixed"
+    },
+    {
+      "id": "audit-2028",
+      "name": "Annual PCI and SOC 2 audit",
+      "amount": 25500.0,
+      "frequency": "one_time",
+      "next_due": "2028-02-10",
+      "category": "fixed"
+    },
+    {
+      "id": "kyc-2026-12",
+      "name": "Idenza Verify identity checks",
+      "amount": 16344.87,
+      "frequency": "one_time",
+      "next_due": "2026-12-10",
+      "category": "usage"
+    },
+    {
+      "id": "cloud-2026-12",
+      "name": "Cumulon Cloud hosting",
+      "amount": 11736.72,
+      "frequency": "one_time",
+      "next_due": "2026-12-18",
+      "category": "usage"
+    },
+    {
+      "id": "fraud-2026-12",
+      "name": "Wardline fraud screening",
+      "amount": 6484.49,
+      "frequency": "one_time",
+      "next_due": "2026-12-22",
+      "category": "usage"
+    },
+    {
+      "id": "kyc-2027-01",
+      "name": "Idenza Verify identity checks",
+      "amount": 16578.78,
+      "frequency": "one_time",
+      "next_due": "2027-01-10",
+      "category": "usage"
+    },
+    {
+      "id": "cloud-2027-01",
+      "name": "Cumulon Cloud hosting",
+      "amount": 11919.88,
+      "frequency": "one_time",
+      "next_due": "2027-01-18",
+      "category": "usage"
+    },
+    {
+      "id": "fraud-2027-01",
+      "name": "Wardline fraud screening",
+      "amount": 6513.88,
+      "frequency": "one_time",
+      "next_due": "2027-01-22",
+      "category": "usage"
+    },
+    {
+      "id": "kyc-2027-02",
+      "name": "Idenza Verify identity checks",
+      "amount": 16841.98,
+      "frequency": "one_time",
+      "next_due": "2027-02-10",
+      "category": "usage"
+    },
+    {
+      "id": "cloud-2027-02",
+      "name": "Cumulon Cloud hosting",
+      "amount": 12125.44,
+      "frequency": "one_time",
+      "next_due": "2027-02-18",
+      "category": "usage"
+    },
+    {
+      "id": "fraud-2027-02",
+      "name": "Wardline fraud screening",
+      "amount": 6502.25,
+      "frequency": "one_time",
+      "next_due": "2027-02-22",
+      "category": "usage"
+    },
+    {
+      "id": "kyc-2027-03",
+      "name": "Idenza Verify identity checks",
+      "amount": 17038.24,
+      "frequency": "one_time",
+      "next_due": "2027-03-10",
+      "category": "usage"
+    },
+    {
+      "id": "cloud-2027-03",
+      "name": "Cumulon Cloud hosting",
+      "amount": 12335.2,
+      "frequency": "one_time",
+      "next_due": "2027-03-18",
+      "category": "usage"
+    },
+    {
+      "id": "fraud-2027-03",
+      "name": "Wardline fraud screening",
+      "amount": 6599.82,
+      "frequency": "one_time",
+      "next_due": "2027-03-22",
+      "category": "usage"
+    },
+    {
+      "id": "kyc-2027-04",
+      "name": "Idenza Verify identity checks",
+      "amount": 17048.23,
+      "frequency": "one_time",
+      "next_due": "2027-04-10",
+      "category": "usage"
+    },
+    {
+      "id": "cloud-2027-04",
+      "name": "Cumulon Cloud hosting",
+      "amount": 12314.92,
+      "frequency": "one_time",
+      "next_due": "2027-04-18",
+      "category": "usage"
+    },
+    {
+      "id": "fraud-2027-04",
+      "name": "Wardline fraud screening",
+      "amount": 6746.18,
+      "frequency": "one_time",
+      "next_due": "2027-04-22",
+      "category": "usage"
+    },
+    {
+      "id": "kyc-2027-05",
+      "name": "Idenza Verify identity checks",
+      "amount": 17673.19,
+      "frequency": "one_time",
+      "next_due": "2027-05-10",
+      "category": "usage"
+    },
+    {
+      "id": "cloud-2027-05",
+      "name": "Cumulon Cloud hosting",
+      "amount": 12720.87,
+      "frequency": "one_time",
+      "next_due": "2027-05-18",
+      "category": "usage"
+    },
+    {
+      "id": "fraud-2027-05",
+      "name": "Wardline fraud screening",
+      "amount": 6795.74,
+      "frequency": "one_time",
+      "next_due": "2027-05-22",
+      "category": "usage"
+    },
+    {
+      "id": "kyc-2027-06",
+      "name": "Idenza Verify identity checks",
+      "amount": 17814.45,
+      "frequency": "one_time",
+      "next_due": "2027-06-10",
+      "category": "usage"
+    },
+    {
+      "id": "cloud-2027-06",
+      "name": "Cumulon Cloud hosting",
+      "amount": 12705.53,
+      "frequency": "one_time",
+      "next_due": "2027-06-18",
+      "category": "usage"
+    },
+    {
+      "id": "fraud-2027-06",
+      "name": "Wardline fraud screening",
+      "amount": 6827.34,
+      "frequency": "one_time",
+      "next_due": "2027-06-22",
+      "category": "usage"
+    },
+    {
+      "id": "kyc-2027-07",
+      "name": "Idenza Verify identity checks",
+      "amount": 17937.16,
+      "frequency": "one_time",
+      "next_due": "2027-07-10",
+      "category": "usage"
+    },
+    {
+      "id": "cloud-2027-07",
+      "name": "Cumulon Cloud hosting",
+      "amount": 12759.26,
+      "frequency": "one_time",
+      "next_due": "2027-07-18",
+      "category": "usage"
+    },
+    {
+      "id": "fraud-2027-07",
+      "name": "Wardline fraud screening",
+      "amount": 6863.02,
+      "frequency": "one_time",
+      "next_due": "2027-07-22",
+      "category": "usage"
+    },
+    {
+      "id": "kyc-2027-08",
+      "name": "Idenza Verify identity checks",
+      "amount": 18472.11,
+      "frequency": "one_time",
+      "next_due": "2027-08-10",
+      "category": "usage"
+    },
+    {
+      "id": "cloud-2027-08",
+      "name": "Cumulon Cloud hosting",
+      "amount": 12953.71,
+      "frequency": "one_time",
+      "next_due": "2027-08-18",
+      "category": "usage"
+    },
+    {
+      "id": "fraud-2027-08",
+      "name": "Wardline fraud screening",
+      "amount": 6993.44,
+      "frequency": "one_time",
+      "next_due": "2027-08-22",
+      "category": "usage"
+    },
+    {
+      "id": "kyc-2027-09",
+      "name": "Idenza Verify identity checks",
+      "amount": 18607.82,
+      "frequency": "one_time",
+      "next_due": "2027-09-10",
+      "category": "usage"
+    },
+    {
+      "id": "cloud-2027-09",
+      "name": "Cumulon Cloud hosting",
+      "amount": 13332.76,
+      "frequency": "one_time",
+      "next_due": "2027-09-18",
+      "category": "usage"
+    },
+    {
+      "id": "fraud-2027-09",
+      "name": "Wardline fraud screening",
+      "amount": 7013.81,
+      "frequency": "one_time",
+      "next_due": "2027-09-22",
+      "category": "usage"
+    },
+    {
+      "id": "kyc-2027-10",
+      "name": "Idenza Verify identity checks",
+      "amount": 18739.4,
+      "frequency": "one_time",
+      "next_due": "2027-10-10",
+      "category": "usage"
+    },
+    {
+      "id": "cloud-2027-10",
+      "name": "Cumulon Cloud hosting",
+      "amount": 13476.21,
+      "frequency": "one_time",
+      "next_due": "2027-10-18",
+      "category": "usage"
+    },
+    {
+      "id": "fraud-2027-10",
+      "name": "Wardline fraud screening",
+      "amount": 7075.76,
+      "frequency": "one_time",
+      "next_due": "2027-10-22",
+      "category": "usage"
+    },
+    {
+      "id": "kyc-2027-11",
+      "name": "Idenza Verify identity checks",
+      "amount": 18908.98,
+      "frequency": "one_time",
+      "next_due": "2027-11-10",
+      "category": "usage"
+    },
+    {
+      "id": "cloud-2027-11",
+      "name": "Cumulon Cloud hosting",
+      "amount": 13570.09,
+      "frequency": "one_time",
+      "next_due": "2027-11-18",
+      "category": "usage"
+    },
+    {
+      "id": "fraud-2027-11",
+      "name": "Wardline fraud screening",
+      "amount": 7103.44,
+      "frequency": "one_time",
+      "next_due": "2027-11-22",
+      "category": "usage"
+    },
+    {
+      "id": "kyc-2027-12",
+      "name": "Idenza Verify identity checks",
+      "amount": 19195.97,
+      "frequency": "one_time",
+      "next_due": "2027-12-10",
+      "category": "usage"
+    },
+    {
+      "id": "cloud-2027-12",
+      "name": "Cumulon Cloud hosting",
+      "amount": 13748.07,
+      "frequency": "one_time",
+      "next_due": "2027-12-18",
+      "category": "usage"
+    },
+    {
+      "id": "fraud-2027-12",
+      "name": "Wardline fraud screening",
+      "amount": 7240.66,
+      "frequency": "one_time",
+      "next_due": "2027-12-22",
+      "category": "usage"
+    },
+    {
+      "id": "kyc-2028-01",
+      "name": "Idenza Verify identity checks",
+      "amount": 19649.94,
+      "frequency": "one_time",
+      "next_due": "2028-01-10",
+      "category": "usage"
+    },
+    {
+      "id": "cloud-2028-01",
+      "name": "Cumulon Cloud hosting",
+      "amount": 13988.65,
+      "frequency": "one_time",
+      "next_due": "2028-01-18",
+      "category": "usage"
+    },
+    {
+      "id": "fraud-2028-01",
+      "name": "Wardline fraud screening",
+      "amount": 7220.42,
+      "frequency": "one_time",
+      "next_due": "2028-01-22",
+      "category": "usage"
+    },
+    {
+      "id": "kyc-2028-02",
+      "name": "Idenza Verify identity checks",
+      "amount": 19814.6,
+      "frequency": "one_time",
+      "next_due": "2028-02-10",
+      "category": "usage"
+    },
+    {
+      "id": "cloud-2028-02",
+      "name": "Cumulon Cloud hosting",
+      "amount": 14050.91,
+      "frequency": "one_time",
+      "next_due": "2028-02-18",
+      "category": "usage"
+    },
+    {
+      "id": "fraud-2028-02",
+      "name": "Wardline fraud screening",
+      "amount": 7291.1,
+      "frequency": "one_time",
+      "next_due": "2028-02-22",
+      "category": "usage"
+    },
+    {
+      "id": "kyc-2028-03",
+      "name": "Idenza Verify identity checks",
+      "amount": 20062.54,
+      "frequency": "one_time",
+      "next_due": "2028-03-10",
+      "category": "usage"
+    },
+    {
+      "id": "cloud-2028-03",
+      "name": "Cumulon Cloud hosting",
+      "amount": 14115.88,
+      "frequency": "one_time",
+      "next_due": "2028-03-18",
+      "category": "usage"
+    },
+    {
+      "id": "fraud-2028-03",
+      "name": "Wardline fraud screening",
+      "amount": 7455.19,
+      "frequency": "one_time",
+      "next_due": "2028-03-22",
+      "category": "usage"
+    },
+    {
+      "id": "kyc-2028-04",
+      "name": "Idenza Verify identity checks",
+      "amount": 20668.33,
+      "frequency": "one_time",
+      "next_due": "2028-04-10",
+      "category": "usage"
+    },
+    {
+      "id": "cloud-2028-04",
+      "name": "Cumulon Cloud hosting",
+      "amount": 14318.84,
+      "frequency": "one_time",
+      "next_due": "2028-04-18",
+      "category": "usage"
+    },
+    {
+      "id": "fraud-2028-04",
+      "name": "Wardline fraud screening",
+      "amount": 7558.63,
+      "frequency": "one_time",
+      "next_due": "2028-04-22",
+      "category": "usage"
+    },
+    {
+      "id": "kyc-2028-05",
+      "name": "Idenza Verify identity checks",
+      "amount": 20934.34,
+      "frequency": "one_time",
+      "next_due": "2028-05-10",
+      "category": "usage"
+    },
+    {
+      "id": "cloud-2028-05",
+      "name": "Cumulon Cloud hosting",
+      "amount": 14613.42,
+      "frequency": "one_time",
+      "next_due": "2028-05-18",
+      "category": "usage"
+    },
+    {
+      "id": "fraud-2028-05",
+      "name": "Wardline fraud screening",
+      "amount": 7667.3,
+      "frequency": "one_time",
+      "next_due": "2028-05-22",
+      "category": "usage"
+    },
+    {
+      "id": "kyc-2028-06",
+      "name": "Idenza Verify identity checks",
+      "amount": 21466.98,
+      "frequency": "one_time",
+      "next_due": "2028-06-10",
+      "category": "usage"
+    },
+    {
+      "id": "cloud-2028-06",
+      "name": "Cumulon Cloud hosting",
+      "amount": 14735.76,
+      "frequency": "one_time",
+      "next_due": "2028-06-18",
+      "category": "usage"
+    },
+    {
+      "id": "fraud-2028-06",
+      "name": "Wardline fraud screening",
+      "amount": 7711.04,
+      "frequency": "one_time",
+      "next_due": "2028-06-22",
+      "category": "usage"
+    },
+    {
+      "id": "kyc-2028-07",
+      "name": "Idenza Verify identity checks",
+      "amount": 21395.97,
+      "frequency": "one_time",
+      "next_due": "2028-07-10",
+      "category": "usage"
+    },
+    {
+      "id": "cloud-2028-07",
+      "name": "Cumulon Cloud hosting",
+      "amount": 14910.69,
+      "frequency": "one_time",
+      "next_due": "2028-07-18",
+      "category": "usage"
+    },
+    {
+      "id": "fraud-2028-07",
+      "name": "Wardline fraud screening",
+      "amount": 7765.87,
+      "frequency": "one_time",
+      "next_due": "2028-07-22",
+      "category": "usage"
+    },
+    {
+      "id": "kyc-2028-08",
+      "name": "Idenza Verify identity checks",
+      "amount": 21611.65,
+      "frequency": "one_time",
+      "next_due": "2028-08-10",
+      "category": "usage"
+    },
+    {
+      "id": "cloud-2028-08",
+      "name": "Cumulon Cloud hosting",
+      "amount": 15066.09,
+      "frequency": "one_time",
+      "next_due": "2028-08-18",
+      "category": "usage"
+    },
+    {
+      "id": "fraud-2028-08",
+      "name": "Wardline fraud screening",
+      "amount": 7840.83,
+      "frequency": "one_time",
+      "next_due": "2028-08-22",
+      "category": "usage"
+    },
+    {
+      "id": "kyc-2028-09",
+      "name": "Idenza Verify identity checks",
+      "amount": 22316.88,
+      "frequency": "one_time",
+      "next_due": "2028-09-10",
+      "category": "usage"
+    },
+    {
+      "id": "cloud-2028-09",
+      "name": "Cumulon Cloud hosting",
+      "amount": 15198.11,
+      "frequency": "one_time",
+      "next_due": "2028-09-18",
+      "category": "usage"
+    },
+    {
+      "id": "fraud-2028-09",
+      "name": "Wardline fraud screening",
+      "amount": 7939.32,
+      "frequency": "one_time",
+      "next_due": "2028-09-22",
+      "category": "usage"
+    },
+    {
+      "id": "kyc-2028-10",
+      "name": "Idenza Verify identity checks",
+      "amount": 22670.52,
+      "frequency": "one_time",
+      "next_due": "2028-10-10",
+      "category": "usage"
+    },
+    {
+      "id": "cloud-2028-10",
+      "name": "Cumulon Cloud hosting",
+      "amount": 15465.36,
+      "frequency": "one_time",
+      "next_due": "2028-10-18",
+      "category": "usage"
+    },
+    {
+      "id": "fraud-2028-10",
+      "name": "Wardline fraud screening",
+      "amount": 8017.8,
+      "frequency": "one_time",
+      "next_due": "2028-10-22",
+      "category": "usage"
+    },
+    {
+      "id": "kyc-2028-11",
+      "name": "Idenza Verify identity checks",
+      "amount": 22816.65,
+      "frequency": "one_time",
+      "next_due": "2028-11-10",
+      "category": "usage"
+    },
+    {
+      "id": "cloud-2028-11",
+      "name": "Cumulon Cloud hosting",
+      "amount": 15579.81,
+      "frequency": "one_time",
+      "next_due": "2028-11-18",
+      "category": "usage"
+    },
+    {
+      "id": "fraud-2028-11",
+      "name": "Wardline fraud screening",
+      "amount": 8139.88,
+      "frequency": "one_time",
+      "next_due": "2028-11-22",
+      "category": "usage"
+    }
+  ],
+  "invoices": [
+    {
+      "id": "inv-1041",
+      "client": "Orrin & Vale Logistics",
+      "amount": 7500.0,
+      "due_date": "2026-09-30",
+      "status": "paid",
+      "paid_date": "2026-09-30"
+    },
+    {
+      "id": "inv-1047",
+      "client": "Pellham Dry Goods",
+      "amount": 4850.0,
+      "due_date": "2026-10-30",
+      "status": "paid",
+      "paid_date": "2026-11-02"
+    },
+    {
+      "id": "inv-1052",
+      "client": "Orrin & Vale Logistics",
+      "amount": 6200.0,
+      "due_date": "2026-11-20",
+      "status": "paid",
+      "paid_date": "2026-11-20"
+    },
+    {
+      "id": "inv-1056",
+      "client": "Pellham Dry Goods",
+      "amount": 5400.0,
+      "due_date": "2026-12-18",
+      "status": "unpaid"
+    },
+    {
+      "id": "inv-1058",
+      "client": "Orrin & Vale Logistics",
+      "amount": 8250.0,
+      "due_date": "2027-01-15",
+      "status": "unpaid"
+    }
+  ],
+  "payouts": [
+    {
+      "id": "po-ng-20251209",
+      "source": "Northgate Payments",
+      "amount": 15076.02,
+      "scheduled_date": "2025-12-09",
+      "status": "received",
+      "paid_date": "2025-12-13"
+    },
+    {
+      "id": "po-qb-20251215",
+      "source": "Quillon Bank Transfers",
+      "amount": 6062.58,
+      "scheduled_date": "2025-12-15",
+      "status": "received",
+      "paid_date": "2025-12-16"
+    },
+    {
+      "id": "po-ng-20251216",
+      "source": "Northgate Payments",
+      "amount": 14437.41,
+      "scheduled_date": "2025-12-16",
+      "status": "received",
+      "paid_date": "2025-12-19"
+    },
+    {
+      "id": "po-ng-20251223",
+      "source": "Northgate Payments",
+      "amount": 15412.12,
+      "scheduled_date": "2025-12-23",
+      "status": "received",
+      "paid_date": "2025-12-28"
+    },
+    {
+      "id": "po-qb-20251229",
+      "source": "Quillon Bank Transfers",
+      "amount": 6319.98,
+      "scheduled_date": "2025-12-29",
+      "status": "received",
+      "paid_date": "2025-12-29"
+    },
+    {
+      "id": "po-ng-20251230",
+      "source": "Northgate Payments",
+      "amount": 15143.05,
+      "scheduled_date": "2025-12-30",
+      "status": "received",
+      "paid_date": "2026-01-03"
+    },
+    {
+      "id": "po-ng-20260106",
+      "source": "Northgate Payments",
+      "amount": 15855.67,
+      "scheduled_date": "2026-01-06",
+      "status": "received",
+      "paid_date": "2026-01-08"
+    },
+    {
+      "id": "po-qb-20260112",
+      "source": "Quillon Bank Transfers",
+      "amount": 6429.24,
+      "scheduled_date": "2026-01-12",
+      "status": "received",
+      "paid_date": "2026-01-12"
+    },
+    {
+      "id": "po-ng-20260113",
+      "source": "Northgate Payments",
+      "amount": 15097.26,
+      "scheduled_date": "2026-01-13",
+      "status": "received",
+      "paid_date": "2026-01-17"
+    },
+    {
+      "id": "po-ng-20260120",
+      "source": "Northgate Payments",
+      "amount": 15922.78,
+      "scheduled_date": "2026-01-20",
+      "status": "received",
+      "paid_date": "2026-01-25"
+    },
+    {
+      "id": "po-qb-20260126",
+      "source": "Quillon Bank Transfers",
+      "amount": 6514.77,
+      "scheduled_date": "2026-01-26",
+      "status": "received",
+      "paid_date": "2026-01-26"
+    },
+    {
+      "id": "po-ng-20260127",
+      "source": "Northgate Payments",
+      "amount": 16661.78,
+      "scheduled_date": "2026-01-27",
+      "status": "received",
+      "paid_date": "2026-01-30"
+    },
+    {
+      "id": "po-ng-20260203",
+      "source": "Northgate Payments",
+      "amount": 16563.91,
+      "scheduled_date": "2026-02-03",
+      "status": "received",
+      "paid_date": "2026-02-07"
+    },
+    {
+      "id": "po-qb-20260209",
+      "source": "Quillon Bank Transfers",
+      "amount": 6242.33,
+      "scheduled_date": "2026-02-09",
+      "status": "received",
+      "paid_date": "2026-02-09"
+    },
+    {
+      "id": "po-ng-20260210",
+      "source": "Northgate Payments",
+      "amount": 16942.68,
+      "scheduled_date": "2026-02-10",
+      "status": "received",
+      "paid_date": "2026-02-14"
+    },
+    {
+      "id": "po-ng-20260217",
+      "source": "Northgate Payments",
+      "amount": 16005.73,
+      "scheduled_date": "2026-02-17",
+      "status": "received",
+      "paid_date": "2026-02-22"
+    },
+    {
+      "id": "po-qb-20260223",
+      "source": "Quillon Bank Transfers",
+      "amount": 6460.09,
+      "scheduled_date": "2026-02-23",
+      "status": "received",
+      "paid_date": "2026-02-24"
+    },
+    {
+      "id": "po-ng-20260224",
+      "source": "Northgate Payments",
+      "amount": 17233.64,
+      "scheduled_date": "2026-02-24",
+      "status": "received",
+      "paid_date": "2026-02-27"
+    },
+    {
+      "id": "po-ng-20260303",
+      "source": "Northgate Payments",
+      "amount": 17701.26,
+      "scheduled_date": "2026-03-03",
+      "status": "received",
+      "paid_date": "2026-03-07"
+    },
+    {
+      "id": "po-qb-20260309",
+      "source": "Quillon Bank Transfers",
+      "amount": 6692.81,
+      "scheduled_date": "2026-03-09",
+      "status": "received",
+      "paid_date": "2026-03-09"
+    },
+    {
+      "id": "po-ng-20260310",
+      "source": "Northgate Payments",
+      "amount": 17549.08,
+      "scheduled_date": "2026-03-10",
+      "status": "received",
+      "paid_date": "2026-03-14"
+    },
+    {
+      "id": "po-ng-20260317",
+      "source": "Northgate Payments",
+      "amount": 17471.05,
+      "scheduled_date": "2026-03-17",
+      "status": "received",
+      "paid_date": "2026-03-20"
+    },
+    {
+      "id": "po-qb-20260323",
+      "source": "Quillon Bank Transfers",
+      "amount": 6801.21,
+      "scheduled_date": "2026-03-23",
+      "status": "received",
+      "paid_date": "2026-03-23"
+    },
+    {
+      "id": "po-ng-20260324",
+      "source": "Northgate Payments",
+      "amount": 16795.52,
+      "scheduled_date": "2026-03-24",
+      "status": "received",
+      "paid_date": "2026-03-29"
+    },
+    {
+      "id": "po-ng-20260331",
+      "source": "Northgate Payments",
+      "amount": 17684.9,
+      "scheduled_date": "2026-03-31",
+      "status": "received",
+      "paid_date": "2026-04-04"
+    },
+    {
+      "id": "po-qb-20260406",
+      "source": "Quillon Bank Transfers",
+      "amount": 6629.18,
+      "scheduled_date": "2026-04-06",
+      "status": "received",
+      "paid_date": "2026-04-06"
+    },
+    {
+      "id": "po-ng-20260407",
+      "source": "Northgate Payments",
+      "amount": 17669.58,
+      "scheduled_date": "2026-04-07",
+      "status": "received",
+      "paid_date": "2026-04-09"
+    },
+    {
+      "id": "po-ng-20260414",
+      "source": "Northgate Payments",
+      "amount": 18828.36,
+      "scheduled_date": "2026-04-14",
+      "status": "received",
+      "paid_date": "2026-04-18"
+    },
+    {
+      "id": "po-qb-20260420",
+      "source": "Quillon Bank Transfers",
+      "amount": 6921.47,
+      "scheduled_date": "2026-04-20",
+      "status": "received",
+      "paid_date": "2026-04-20"
+    },
+    {
+      "id": "po-ng-20260421",
+      "source": "Northgate Payments",
+      "amount": 18270.47,
+      "scheduled_date": "2026-04-21",
+      "status": "received",
+      "paid_date": "2026-04-26"
+    },
+    {
+      "id": "po-ng-20260428",
+      "source": "Northgate Payments",
+      "amount": 18034.67,
+      "scheduled_date": "2026-04-28",
+      "status": "received",
+      "paid_date": "2026-05-01"
+    },
+    {
+      "id": "po-qb-20260504",
+      "source": "Quillon Bank Transfers",
+      "amount": 7177.06,
+      "scheduled_date": "2026-05-04",
+      "status": "received",
+      "paid_date": "2026-05-04"
+    },
+    {
+      "id": "po-ng-20260505",
+      "source": "Northgate Payments",
+      "amount": 18364.54,
+      "scheduled_date": "2026-05-05",
+      "status": "received",
+      "paid_date": "2026-05-09"
+    },
+    {
+      "id": "po-ng-20260512",
+      "source": "Northgate Payments",
+      "amount": 19677.26,
+      "scheduled_date": "2026-05-12",
+      "status": "received",
+      "paid_date": "2026-05-16"
+    },
+    {
+      "id": "po-qb-20260518",
+      "source": "Quillon Bank Transfers",
+      "amount": 6996.17,
+      "scheduled_date": "2026-05-18",
+      "status": "received",
+      "paid_date": "2026-05-19"
+    },
+    {
+      "id": "po-ng-20260519",
+      "source": "Northgate Payments",
+      "amount": 19078.62,
+      "scheduled_date": "2026-05-19",
+      "status": "received",
+      "paid_date": "2026-05-24"
+    },
+    {
+      "id": "po-ng-20260526",
+      "source": "Northgate Payments",
+      "amount": 19313.74,
+      "scheduled_date": "2026-05-26",
+      "status": "received",
+      "paid_date": "2026-05-29"
+    },
+    {
+      "id": "po-qb-20260601",
+      "source": "Quillon Bank Transfers",
+      "amount": 7587.79,
+      "scheduled_date": "2026-06-01",
+      "status": "received",
+      "paid_date": "2026-06-01"
+    },
+    {
+      "id": "po-ng-20260602",
+      "source": "Northgate Payments",
+      "amount": 19784.14,
+      "scheduled_date": "2026-06-02",
+      "status": "received",
+      "paid_date": "2026-06-06"
+    },
+    {
+      "id": "po-ng-20260609",
+      "source": "Northgate Payments",
+      "amount": 20621.15,
+      "scheduled_date": "2026-06-09",
+      "status": "received",
+      "paid_date": "2026-06-13"
+    },
+    {
+      "id": "po-qb-20260615",
+      "source": "Quillon Bank Transfers",
+      "amount": 7611.78,
+      "scheduled_date": "2026-06-15",
+      "status": "received",
+      "paid_date": "2026-06-15"
+    },
+    {
+      "id": "po-ng-20260616",
+      "source": "Northgate Payments",
+      "amount": 20585.17,
+      "scheduled_date": "2026-06-16",
+      "status": "received",
+      "paid_date": "2026-06-19"
+    },
+    {
+      "id": "po-ng-20260623",
+      "source": "Northgate Payments",
+      "amount": 21063.2,
+      "scheduled_date": "2026-06-23",
+      "status": "received",
+      "paid_date": "2026-06-28"
+    },
+    {
+      "id": "po-qb-20260629",
+      "source": "Quillon Bank Transfers",
+      "amount": 7525.91,
+      "scheduled_date": "2026-06-29",
+      "status": "received",
+      "paid_date": "2026-06-29"
+    },
+    {
+      "id": "po-ng-20260630",
+      "source": "Northgate Payments",
+      "amount": 19855.04,
+      "scheduled_date": "2026-06-30",
+      "status": "received",
+      "paid_date": "2026-07-04"
+    },
+    {
+      "id": "po-ng-20260707",
+      "source": "Northgate Payments",
+      "amount": 20773.51,
+      "scheduled_date": "2026-07-07",
+      "status": "received",
+      "paid_date": "2026-07-09"
+    },
+    {
+      "id": "po-qb-20260713",
+      "source": "Quillon Bank Transfers",
+      "amount": 7529.91,
+      "scheduled_date": "2026-07-13",
+      "status": "received",
+      "paid_date": "2026-07-13"
+    },
+    {
+      "id": "po-ng-20260714",
+      "source": "Northgate Payments",
+      "amount": 21442.27,
+      "scheduled_date": "2026-07-14",
+      "status": "received",
+      "paid_date": "2026-07-18"
+    },
+    {
+      "id": "po-ng-20260721",
+      "source": "Northgate Payments",
+      "amount": 21621.36,
+      "scheduled_date": "2026-07-21",
+      "status": "received",
+      "paid_date": "2026-07-26"
+    },
+    {
+      "id": "po-qb-20260727",
+      "source": "Quillon Bank Transfers",
+      "amount": 7836.3,
+      "scheduled_date": "2026-07-27",
+      "status": "received",
+      "paid_date": "2026-07-28"
+    },
+    {
+      "id": "po-ng-20260728",
+      "source": "Northgate Payments",
+      "amount": 20678.99,
+      "scheduled_date": "2026-07-28",
+      "status": "received",
+      "paid_date": "2026-07-31"
+    },
+    {
+      "id": "po-ng-20260804",
+      "source": "Northgate Payments",
+      "amount": 22090.22,
+      "scheduled_date": "2026-08-04",
+      "status": "received",
+      "paid_date": "2026-08-08"
+    },
+    {
+      "id": "po-qb-20260810",
+      "source": "Quillon Bank Transfers",
+      "amount": 7829.85,
+      "scheduled_date": "2026-08-10",
+      "status": "received",
+      "paid_date": "2026-08-10"
+    },
+    {
+      "id": "po-ng-20260811",
+      "source": "Northgate Payments",
+      "amount": 22029.96,
+      "scheduled_date": "2026-08-11",
+      "status": "received",
+      "paid_date": "2026-08-15"
+    },
+    {
+      "id": "po-ng-20260818",
+      "source": "Northgate Payments",
+      "amount": 22541.97,
+      "scheduled_date": "2026-08-18",
+      "status": "received",
+      "paid_date": "2026-08-23"
+    },
+    {
+      "id": "po-qb-20260824",
+      "source": "Quillon Bank Transfers",
+      "amount": 8121.3,
+      "scheduled_date": "2026-08-24",
+      "status": "received",
+      "paid_date": "2026-08-24"
+    },
+    {
+      "id": "po-ng-20260825",
+      "source": "Northgate Payments",
+      "amount": 21852.94,
+      "scheduled_date": "2026-08-25",
+      "status": "received",
+      "paid_date": "2026-08-28"
+    },
+    {
+      "id": "po-ng-20260901",
+      "source": "Northgate Payments",
+      "amount": 22010.38,
+      "scheduled_date": "2026-09-01",
+      "status": "received",
+      "paid_date": "2026-09-05"
+    },
+    {
+      "id": "po-qb-20260907",
+      "source": "Quillon Bank Transfers",
+      "amount": 8465.35,
+      "scheduled_date": "2026-09-07",
+      "status": "received",
+      "paid_date": "2026-09-07"
+    },
+    {
+      "id": "po-ng-20260908",
+      "source": "Northgate Payments",
+      "amount": 22898.4,
+      "scheduled_date": "2026-09-08",
+      "status": "received",
+      "paid_date": "2026-09-12"
+    },
+    {
+      "id": "po-ng-20260915",
+      "source": "Northgate Payments",
+      "amount": 22657.82,
+      "scheduled_date": "2026-09-15",
+      "status": "received",
+      "paid_date": "2026-09-18"
+    },
+    {
+      "id": "po-qb-20260921",
+      "source": "Quillon Bank Transfers",
+      "amount": 8184.79,
+      "scheduled_date": "2026-09-21",
+      "status": "received",
+      "paid_date": "2026-09-21"
+    },
+    {
+      "id": "po-ng-20260922",
+      "source": "Northgate Payments",
+      "amount": 23010.5,
+      "scheduled_date": "2026-09-22",
+      "status": "received",
+      "paid_date": "2026-09-27"
+    },
+    {
+      "id": "po-ng-20260929",
+      "source": "Northgate Payments",
+      "amount": 24537.89,
+      "scheduled_date": "2026-09-29",
+      "status": "received",
+      "paid_date": "2026-10-03"
+    },
+    {
+      "id": "po-qb-20261005",
+      "source": "Quillon Bank Transfers",
+      "amount": 8998.57,
+      "scheduled_date": "2026-10-05",
+      "status": "received",
+      "paid_date": "2026-10-05"
+    },
+    {
+      "id": "po-ng-20261006",
+      "source": "Northgate Payments",
+      "amount": 25056.47,
+      "scheduled_date": "2026-10-06",
+      "status": "received",
+      "paid_date": "2026-10-08"
+    },
+    {
+      "id": "po-ng-20261013",
+      "source": "Northgate Payments",
+      "amount": 25508.01,
+      "scheduled_date": "2026-10-13",
+      "status": "received",
+      "paid_date": "2026-10-17"
+    },
+    {
+      "id": "po-qb-20261019",
+      "source": "Quillon Bank Transfers",
+      "amount": 8615.93,
+      "scheduled_date": "2026-10-19",
+      "status": "received",
+      "paid_date": "2026-10-20"
+    },
+    {
+      "id": "po-ng-20261020",
+      "source": "Northgate Payments",
+      "amount": 23703.58,
+      "scheduled_date": "2026-10-20",
+      "status": "received",
+      "paid_date": "2026-10-25"
+    },
+    {
+      "id": "po-ng-20261027",
+      "source": "Northgate Payments",
+      "amount": 25653.6,
+      "scheduled_date": "2026-10-27",
+      "status": "received",
+      "paid_date": "2026-10-30"
+    },
+    {
+      "id": "po-qb-20261102",
+      "source": "Quillon Bank Transfers",
+      "amount": 9166.77,
+      "scheduled_date": "2026-11-02",
+      "status": "received",
+      "paid_date": "2026-11-02"
+    },
+    {
+      "id": "po-ng-20261103",
+      "source": "Northgate Payments",
+      "amount": 24189.13,
+      "scheduled_date": "2026-11-03",
+      "status": "received",
+      "paid_date": "2026-11-07"
+    },
+    {
+      "id": "po-ng-20261110",
+      "source": "Northgate Payments",
+      "amount": 24520.91,
+      "scheduled_date": "2026-11-10",
+      "status": "received",
+      "paid_date": "2026-11-14"
+    },
+    {
+      "id": "po-qb-20261116",
+      "source": "Quillon Bank Transfers",
+      "amount": 9255.45,
+      "scheduled_date": "2026-11-16",
+      "status": "received",
+      "paid_date": "2026-11-16"
+    },
+    {
+      "id": "po-ng-20261117",
+      "source": "Northgate Payments",
+      "amount": 26425.67,
+      "scheduled_date": "2026-11-17",
+      "status": "received",
+      "paid_date": "2026-11-22"
+    },
+    {
+      "id": "po-ng-20261124",
+      "source": "Northgate Payments",
+      "amount": 25128.35,
+      "scheduled_date": "2026-11-24",
+      "status": "received",
+      "paid_date": "2026-11-27"
+    },
+    {
+      "id": "po-ng-reserve-2026q3",
+      "source": "Northgate Payments",
+      "amount": 87912.46,
+      "scheduled_date": "2026-11-27",
+      "status": "received",
+      "paid_date": "2026-11-30",
+      "note": "Quarterly reserve release."
+    },
+    {
+      "id": "po-qb-20261130",
+      "source": "Quillon Bank Transfers",
+      "amount": 9651.37,
+      "scheduled_date": "2026-11-30",
+      "status": "received",
+      "paid_date": "2026-11-30"
+    },
+    {
+      "id": "po-ng-20261201",
+      "source": "Northgate Payments",
+      "amount": 26325.58,
+      "scheduled_date": "2026-12-01",
+      "status": "received",
+      "paid_date": "2026-12-05"
+    },
+    {
+      "id": "po-ng-20261208",
+      "source": "Northgate Payments",
+      "amount": 25836.12,
+      "scheduled_date": "2026-12-08",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-qb-20261214",
+      "source": "Quillon Bank Transfers",
+      "amount": 9292.01,
+      "scheduled_date": "2026-12-14",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-ng-20261215",
+      "source": "Northgate Payments",
+      "amount": 26980.18,
+      "scheduled_date": "2026-12-15",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-ng-20261222",
+      "source": "Northgate Payments",
+      "amount": 27103.4,
+      "scheduled_date": "2026-12-22",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-qb-20261228",
+      "source": "Quillon Bank Transfers",
+      "amount": 9634.09,
+      "scheduled_date": "2026-12-28",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-ng-20261229",
+      "source": "Northgate Payments",
+      "amount": 26865.47,
+      "scheduled_date": "2026-12-29",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-ng-20270105",
+      "source": "Northgate Payments",
+      "amount": 26657.41,
+      "scheduled_date": "2027-01-05",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-qb-20270111",
+      "source": "Quillon Bank Transfers",
+      "amount": 9874.74,
+      "scheduled_date": "2027-01-11",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-ng-20270112",
+      "source": "Northgate Payments",
+      "amount": 26770.87,
+      "scheduled_date": "2027-01-12",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-ng-20270119",
+      "source": "Northgate Payments",
+      "amount": 26644.94,
+      "scheduled_date": "2027-01-19",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-qb-20270125",
+      "source": "Quillon Bank Transfers",
+      "amount": 9420.97,
+      "scheduled_date": "2027-01-25",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-ng-20270126",
+      "source": "Northgate Payments",
+      "amount": 27276.21,
+      "scheduled_date": "2027-01-26",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-ng-20270202",
+      "source": "Northgate Payments",
+      "amount": 27899.75,
+      "scheduled_date": "2027-02-02",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-qb-20270208",
+      "source": "Quillon Bank Transfers",
+      "amount": 9624.47,
+      "scheduled_date": "2027-02-08",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-ng-20270209",
+      "source": "Northgate Payments",
+      "amount": 28166.7,
+      "scheduled_date": "2027-02-09",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-ng-20270216",
+      "source": "Northgate Payments",
+      "amount": 28438.03,
+      "scheduled_date": "2027-02-16",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-qb-20270222",
+      "source": "Quillon Bank Transfers",
+      "amount": 9590.91,
+      "scheduled_date": "2027-02-22",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-ng-20270223",
+      "source": "Northgate Payments",
+      "amount": 28236.35,
+      "scheduled_date": "2027-02-23",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-ng-20270302",
+      "source": "Northgate Payments",
+      "amount": 27908.54,
+      "scheduled_date": "2027-03-02",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-qb-20270308",
+      "source": "Quillon Bank Transfers",
+      "amount": 9985.73,
+      "scheduled_date": "2027-03-08",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-ng-20270309",
+      "source": "Northgate Payments",
+      "amount": 29235.41,
+      "scheduled_date": "2027-03-09",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-ng-20270316",
+      "source": "Northgate Payments",
+      "amount": 28759.26,
+      "scheduled_date": "2027-03-16",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-qb-20270322",
+      "source": "Quillon Bank Transfers",
+      "amount": 9766.08,
+      "scheduled_date": "2027-03-22",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-ng-20270323",
+      "source": "Northgate Payments",
+      "amount": 29256.21,
+      "scheduled_date": "2027-03-23",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-ng-20270330",
+      "source": "Northgate Payments",
+      "amount": 28815.7,
+      "scheduled_date": "2027-03-30",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-qb-20270405",
+      "source": "Quillon Bank Transfers",
+      "amount": 9855.5,
+      "scheduled_date": "2027-04-05",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-ng-20270406",
+      "source": "Northgate Payments",
+      "amount": 29572.8,
+      "scheduled_date": "2027-04-06",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-ng-20270413",
+      "source": "Northgate Payments",
+      "amount": 28355.52,
+      "scheduled_date": "2027-04-13",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-qb-20270419",
+      "source": "Quillon Bank Transfers",
+      "amount": 9997.49,
+      "scheduled_date": "2027-04-19",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-ng-20270420",
+      "source": "Northgate Payments",
+      "amount": 29389.62,
+      "scheduled_date": "2027-04-20",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-ng-20270427",
+      "source": "Northgate Payments",
+      "amount": 29697.77,
+      "scheduled_date": "2027-04-27",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-qb-20270503",
+      "source": "Quillon Bank Transfers",
+      "amount": 10305.08,
+      "scheduled_date": "2027-05-03",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-ng-20270504",
+      "source": "Northgate Payments",
+      "amount": 30334.45,
+      "scheduled_date": "2027-05-04",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-ng-20270511",
+      "source": "Northgate Payments",
+      "amount": 30070.88,
+      "scheduled_date": "2027-05-11",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-qb-20270517",
+      "source": "Quillon Bank Transfers",
+      "amount": 10547.0,
+      "scheduled_date": "2027-05-17",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-ng-20270518",
+      "source": "Northgate Payments",
+      "amount": 30300.63,
+      "scheduled_date": "2027-05-18",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-ng-20270525",
+      "source": "Northgate Payments",
+      "amount": 30083.56,
+      "scheduled_date": "2027-05-25",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-qb-20270531",
+      "source": "Quillon Bank Transfers",
+      "amount": 10242.69,
+      "scheduled_date": "2027-05-31",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-ng-20270601",
+      "source": "Northgate Payments",
+      "amount": 29569.52,
+      "scheduled_date": "2027-06-01",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-ng-20270608",
+      "source": "Northgate Payments",
+      "amount": 30131.11,
+      "scheduled_date": "2027-06-08",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-qb-20270614",
+      "source": "Quillon Bank Transfers",
+      "amount": 10835.99,
+      "scheduled_date": "2027-06-14",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-ng-20270615",
+      "source": "Northgate Payments",
+      "amount": 30589.99,
+      "scheduled_date": "2027-06-15",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-ng-20270622",
+      "source": "Northgate Payments",
+      "amount": 29847.25,
+      "scheduled_date": "2027-06-22",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-qb-20270628",
+      "source": "Quillon Bank Transfers",
+      "amount": 10366.36,
+      "scheduled_date": "2027-06-28",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-ng-20270629",
+      "source": "Northgate Payments",
+      "amount": 31351.35,
+      "scheduled_date": "2027-06-29",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-ng-20270706",
+      "source": "Northgate Payments",
+      "amount": 31154.53,
+      "scheduled_date": "2027-07-06",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-qb-20270712",
+      "source": "Quillon Bank Transfers",
+      "amount": 11020.13,
+      "scheduled_date": "2027-07-12",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-ng-20270713",
+      "source": "Northgate Payments",
+      "amount": 30227.21,
+      "scheduled_date": "2027-07-13",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-ng-20270720",
+      "source": "Northgate Payments",
+      "amount": 30783.24,
+      "scheduled_date": "2027-07-20",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-qb-20270726",
+      "source": "Quillon Bank Transfers",
+      "amount": 10986.65,
+      "scheduled_date": "2027-07-26",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-ng-20270727",
+      "source": "Northgate Payments",
+      "amount": 31326.17,
+      "scheduled_date": "2027-07-27",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-ng-20270803",
+      "source": "Northgate Payments",
+      "amount": 30810.97,
+      "scheduled_date": "2027-08-03",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-qb-20270809",
+      "source": "Quillon Bank Transfers",
+      "amount": 11161.21,
+      "scheduled_date": "2027-08-09",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-ng-20270810",
+      "source": "Northgate Payments",
+      "amount": 32344.18,
+      "scheduled_date": "2027-08-10",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-ng-20270817",
+      "source": "Northgate Payments",
+      "amount": 30896.43,
+      "scheduled_date": "2027-08-17",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-qb-20270823",
+      "source": "Quillon Bank Transfers",
+      "amount": 10805.09,
+      "scheduled_date": "2027-08-23",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-ng-20270824",
+      "source": "Northgate Payments",
+      "amount": 31574.83,
+      "scheduled_date": "2027-08-24",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-ng-20270831",
+      "source": "Northgate Payments",
+      "amount": 32170.57,
+      "scheduled_date": "2027-08-31",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-qb-20270906",
+      "source": "Quillon Bank Transfers",
+      "amount": 11404.33,
+      "scheduled_date": "2027-09-06",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-ng-20270907",
+      "source": "Northgate Payments",
+      "amount": 32939.01,
+      "scheduled_date": "2027-09-07",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-ng-20270914",
+      "source": "Northgate Payments",
+      "amount": 32339.51,
+      "scheduled_date": "2027-09-14",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-qb-20270920",
+      "source": "Quillon Bank Transfers",
+      "amount": 11574.71,
+      "scheduled_date": "2027-09-20",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-ng-20270921",
+      "source": "Northgate Payments",
+      "amount": 33065.15,
+      "scheduled_date": "2027-09-21",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-ng-20270928",
+      "source": "Northgate Payments",
+      "amount": 33264.66,
+      "scheduled_date": "2027-09-28",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-qb-20271004",
+      "source": "Quillon Bank Transfers",
+      "amount": 11121.61,
+      "scheduled_date": "2027-10-04",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-ng-20271005",
+      "source": "Northgate Payments",
+      "amount": 33767.98,
+      "scheduled_date": "2027-10-05",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-ng-20271012",
+      "source": "Northgate Payments",
+      "amount": 34039.49,
+      "scheduled_date": "2027-10-12",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-qb-20271018",
+      "source": "Quillon Bank Transfers",
+      "amount": 11482.34,
+      "scheduled_date": "2027-10-18",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-ng-20271019",
+      "source": "Northgate Payments",
+      "amount": 32708.31,
+      "scheduled_date": "2027-10-19",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-ng-20271026",
+      "source": "Northgate Payments",
+      "amount": 32596.1,
+      "scheduled_date": "2027-10-26",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-qb-20271101",
+      "source": "Quillon Bank Transfers",
+      "amount": 11236.86,
+      "scheduled_date": "2027-11-01",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-ng-20271102",
+      "source": "Northgate Payments",
+      "amount": 33064.5,
+      "scheduled_date": "2027-11-02",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-ng-20271109",
+      "source": "Northgate Payments",
+      "amount": 34243.48,
+      "scheduled_date": "2027-11-09",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-qb-20271115",
+      "source": "Quillon Bank Transfers",
+      "amount": 11916.7,
+      "scheduled_date": "2027-11-15",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-ng-20271116",
+      "source": "Northgate Payments",
+      "amount": 34042.65,
+      "scheduled_date": "2027-11-16",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-ng-20271123",
+      "source": "Northgate Payments",
+      "amount": 34438.84,
+      "scheduled_date": "2027-11-23",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-qb-20271129",
+      "source": "Quillon Bank Transfers",
+      "amount": 11590.39,
+      "scheduled_date": "2027-11-29",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-ng-20271130",
+      "source": "Northgate Payments",
+      "amount": 33605.83,
+      "scheduled_date": "2027-11-30",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-ng-20271207",
+      "source": "Northgate Payments",
+      "amount": 34436.97,
+      "scheduled_date": "2027-12-07",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-qb-20271213",
+      "source": "Quillon Bank Transfers",
+      "amount": 12155.47,
+      "scheduled_date": "2027-12-13",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-ng-20271214",
+      "source": "Northgate Payments",
+      "amount": 33743.13,
+      "scheduled_date": "2027-12-14",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-ng-20271221",
+      "source": "Northgate Payments",
+      "amount": 35843.49,
+      "scheduled_date": "2027-12-21",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-qb-20271227",
+      "source": "Quillon Bank Transfers",
+      "amount": 12255.4,
+      "scheduled_date": "2027-12-27",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-ng-20271228",
+      "source": "Northgate Payments",
+      "amount": 35471.31,
+      "scheduled_date": "2027-12-28",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-ng-20280104",
+      "source": "Northgate Payments",
+      "amount": 35574.77,
+      "scheduled_date": "2028-01-04",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-qb-20280110",
+      "source": "Quillon Bank Transfers",
+      "amount": 12400.51,
+      "scheduled_date": "2028-01-10",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-ng-20280111",
+      "source": "Northgate Payments",
+      "amount": 35678.57,
+      "scheduled_date": "2028-01-11",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-ng-20280118",
+      "source": "Northgate Payments",
+      "amount": 34719.47,
+      "scheduled_date": "2028-01-18",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-qb-20280124",
+      "source": "Quillon Bank Transfers",
+      "amount": 12583.34,
+      "scheduled_date": "2028-01-24",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-ng-20280125",
+      "source": "Northgate Payments",
+      "amount": 35341.43,
+      "scheduled_date": "2028-01-25",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-ng-20280201",
+      "source": "Northgate Payments",
+      "amount": 35845.98,
+      "scheduled_date": "2028-02-01",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-qb-20280207",
+      "source": "Quillon Bank Transfers",
+      "amount": 12286.0,
+      "scheduled_date": "2028-02-07",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-ng-20280208",
+      "source": "Northgate Payments",
+      "amount": 36100.85,
+      "scheduled_date": "2028-02-08",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-ng-20280215",
+      "source": "Northgate Payments",
+      "amount": 35191.82,
+      "scheduled_date": "2028-02-15",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-qb-20280221",
+      "source": "Quillon Bank Transfers",
+      "amount": 12448.79,
+      "scheduled_date": "2028-02-21",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-ng-20280222",
+      "source": "Northgate Payments",
+      "amount": 37319.52,
+      "scheduled_date": "2028-02-22",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-ng-20280229",
+      "source": "Northgate Payments",
+      "amount": 36509.51,
+      "scheduled_date": "2028-02-29",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-qb-20280306",
+      "source": "Quillon Bank Transfers",
+      "amount": 12408.26,
+      "scheduled_date": "2028-03-06",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-ng-20280307",
+      "source": "Northgate Payments",
+      "amount": 35926.38,
+      "scheduled_date": "2028-03-07",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-ng-20280314",
+      "source": "Northgate Payments",
+      "amount": 37191.1,
+      "scheduled_date": "2028-03-14",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-qb-20280320",
+      "source": "Quillon Bank Transfers",
+      "amount": 13025.54,
+      "scheduled_date": "2028-03-20",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-ng-20280321",
+      "source": "Northgate Payments",
+      "amount": 37837.94,
+      "scheduled_date": "2028-03-21",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-ng-20280328",
+      "source": "Northgate Payments",
+      "amount": 37076.94,
+      "scheduled_date": "2028-03-28",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-qb-20280403",
+      "source": "Quillon Bank Transfers",
+      "amount": 12509.6,
+      "scheduled_date": "2028-04-03",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-ng-20280404",
+      "source": "Northgate Payments",
+      "amount": 38341.29,
+      "scheduled_date": "2028-04-04",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-ng-20280411",
+      "source": "Northgate Payments",
+      "amount": 37707.01,
+      "scheduled_date": "2028-04-11",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-qb-20280417",
+      "source": "Quillon Bank Transfers",
+      "amount": 12719.76,
+      "scheduled_date": "2028-04-17",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-ng-20280418",
+      "source": "Northgate Payments",
+      "amount": 38068.91,
+      "scheduled_date": "2028-04-18",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-ng-20280425",
+      "source": "Northgate Payments",
+      "amount": 37604.21,
+      "scheduled_date": "2028-04-25",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-qb-20280501",
+      "source": "Quillon Bank Transfers",
+      "amount": 13115.21,
+      "scheduled_date": "2028-05-01",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-ng-20280502",
+      "source": "Northgate Payments",
+      "amount": 38181.08,
+      "scheduled_date": "2028-05-02",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-ng-20280509",
+      "source": "Northgate Payments",
+      "amount": 38923.64,
+      "scheduled_date": "2028-05-09",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-qb-20280515",
+      "source": "Quillon Bank Transfers",
+      "amount": 12744.74,
+      "scheduled_date": "2028-05-15",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-ng-20280516",
+      "source": "Northgate Payments",
+      "amount": 38540.13,
+      "scheduled_date": "2028-05-16",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-ng-20280523",
+      "source": "Northgate Payments",
+      "amount": 39484.87,
+      "scheduled_date": "2028-05-23",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-qb-20280529",
+      "source": "Quillon Bank Transfers",
+      "amount": 13470.52,
+      "scheduled_date": "2028-05-29",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-ng-20280530",
+      "source": "Northgate Payments",
+      "amount": 38127.73,
+      "scheduled_date": "2028-05-30",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-ng-20280606",
+      "source": "Northgate Payments",
+      "amount": 40358.79,
+      "scheduled_date": "2028-06-06",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-qb-20280612",
+      "source": "Quillon Bank Transfers",
+      "amount": 13123.15,
+      "scheduled_date": "2028-06-12",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-ng-20280613",
+      "source": "Northgate Payments",
+      "amount": 38817.4,
+      "scheduled_date": "2028-06-13",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-ng-20280620",
+      "source": "Northgate Payments",
+      "amount": 39808.91,
+      "scheduled_date": "2028-06-20",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-qb-20280626",
+      "source": "Quillon Bank Transfers",
+      "amount": 13151.9,
+      "scheduled_date": "2028-06-26",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-ng-20280627",
+      "source": "Northgate Payments",
+      "amount": 40058.16,
+      "scheduled_date": "2028-06-27",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-ng-20280704",
+      "source": "Northgate Payments",
+      "amount": 38988.38,
+      "scheduled_date": "2028-07-04",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-qb-20280710",
+      "source": "Quillon Bank Transfers",
+      "amount": 13888.9,
+      "scheduled_date": "2028-07-10",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-ng-20280711",
+      "source": "Northgate Payments",
+      "amount": 40609.91,
+      "scheduled_date": "2028-07-11",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-ng-20280718",
+      "source": "Northgate Payments",
+      "amount": 40262.71,
+      "scheduled_date": "2028-07-18",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-qb-20280724",
+      "source": "Quillon Bank Transfers",
+      "amount": 13482.72,
+      "scheduled_date": "2028-07-24",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-ng-20280725",
+      "source": "Northgate Payments",
+      "amount": 40746.94,
+      "scheduled_date": "2028-07-25",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-ng-20280801",
+      "source": "Northgate Payments",
+      "amount": 40971.28,
+      "scheduled_date": "2028-08-01",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-qb-20280807",
+      "source": "Quillon Bank Transfers",
+      "amount": 14140.16,
+      "scheduled_date": "2028-08-07",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-ng-20280808",
+      "source": "Northgate Payments",
+      "amount": 40193.94,
+      "scheduled_date": "2028-08-08",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-ng-20280815",
+      "source": "Northgate Payments",
+      "amount": 40583.52,
+      "scheduled_date": "2028-08-15",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-qb-20280821",
+      "source": "Quillon Bank Transfers",
+      "amount": 14314.68,
+      "scheduled_date": "2028-08-21",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-ng-20280822",
+      "source": "Northgate Payments",
+      "amount": 41507.77,
+      "scheduled_date": "2028-08-22",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-ng-20280829",
+      "source": "Northgate Payments",
+      "amount": 41369.18,
+      "scheduled_date": "2028-08-29",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-qb-20280904",
+      "source": "Quillon Bank Transfers",
+      "amount": 13846.77,
+      "scheduled_date": "2028-09-04",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-ng-20280905",
+      "source": "Northgate Payments",
+      "amount": 41887.41,
+      "scheduled_date": "2028-09-05",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-ng-20280912",
+      "source": "Northgate Payments",
+      "amount": 41039.99,
+      "scheduled_date": "2028-09-12",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-qb-20280918",
+      "source": "Quillon Bank Transfers",
+      "amount": 14177.69,
+      "scheduled_date": "2028-09-18",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-ng-20280919",
+      "source": "Northgate Payments",
+      "amount": 42706.36,
+      "scheduled_date": "2028-09-19",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-ng-20280926",
+      "source": "Northgate Payments",
+      "amount": 42369.39,
+      "scheduled_date": "2028-09-26",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-qb-20281002",
+      "source": "Quillon Bank Transfers",
+      "amount": 14328.22,
+      "scheduled_date": "2028-10-02",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-ng-20281003",
+      "source": "Northgate Payments",
+      "amount": 41927.44,
+      "scheduled_date": "2028-10-03",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-ng-20281010",
+      "source": "Northgate Payments",
+      "amount": 42848.99,
+      "scheduled_date": "2028-10-10",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-qb-20281016",
+      "source": "Quillon Bank Transfers",
+      "amount": 14563.62,
+      "scheduled_date": "2028-10-16",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-ng-20281017",
+      "source": "Northgate Payments",
+      "amount": 43938.96,
+      "scheduled_date": "2028-10-17",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-ng-20281024",
+      "source": "Northgate Payments",
+      "amount": 43057.41,
+      "scheduled_date": "2028-10-24",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-qb-20281030",
+      "source": "Quillon Bank Transfers",
+      "amount": 14249.14,
+      "scheduled_date": "2028-10-30",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-ng-20281031",
+      "source": "Northgate Payments",
+      "amount": 43455.69,
+      "scheduled_date": "2028-10-31",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-ng-20281107",
+      "source": "Northgate Payments",
+      "amount": 42564.11,
+      "scheduled_date": "2028-11-07",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-qb-20281113",
+      "source": "Quillon Bank Transfers",
+      "amount": 14717.37,
+      "scheduled_date": "2028-11-13",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-ng-20281114",
+      "source": "Northgate Payments",
+      "amount": 43752.01,
+      "scheduled_date": "2028-11-14",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-ng-20281121",
+      "source": "Northgate Payments",
+      "amount": 44243.1,
+      "scheduled_date": "2028-11-21",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-qb-20281127",
+      "source": "Quillon Bank Transfers",
+      "amount": 14957.21,
+      "scheduled_date": "2028-11-27",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-ng-20281128",
+      "source": "Northgate Payments",
+      "amount": 43566.23,
+      "scheduled_date": "2028-11-28",
+      "status": "scheduled"
+    },
+    {
+      "id": "po-ng-20281205",
+      "source": "Northgate Payments",
+      "amount": 44408.2,
+      "scheduled_date": "2028-12-05",
+      "status": "scheduled"
+    }
+  ]
+}

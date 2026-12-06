@@ -1,0 +1,28 @@
+{
+  "id": "danger",
+  "name": "Larkfield Pay",
+  "description": "A held payout and rising vendor fees.",
+  "as_of": "2026-12-05",
+  "primary_processor": "Northgate Payments",
+  "suggested_questions": [
+    "What if our processor pays 30 days late?",
+    "What if payment volume drops 20%?",
+    "What if we close a $400k bridge round on Feb 1?"
+  ],
+  "accounts": [
+    {
+      "account_id": "acct_operating",
+      "account_name": "Operating",
+      "type": "operating",
+      "balance": 349206.18,
+      "currency": "USD"
+    },
+    {
+      "account_id": "acct_fbo",
+      "account_name": "Customer funds (FBO)",
+      "type": "customer_funds",
+      "balance": 4186352.4,
+      "currency": "USD"
+    }
+  ]
+}
