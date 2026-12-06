@@ -118,7 +118,8 @@ def build() -> dict[str, tuple[list[str], list[dict]]]:
         invoices.append({
             "invoice_id": inv["id"], "account_id": operating, "counterparty_id": slug(inv["client"]),
             "counterparty_name": inv["client"], "direction": "receivable",
-            "issue_date": (due - timedelta(days=30)).isoformat(), "due_date": due.isoformat(),
+            "issue_date": min(due - timedelta(days=30), as_of - timedelta(days=4)).isoformat(),
+            "due_date": due.isoformat(),
             "amount": money(inv["amount"]), "currency": currency, "description": "Integration work"})
         if inv["status"] == "paid":
             add(inv["paid_date"], "completed", operating, inv["client"], inv["amount"],

@@ -157,3 +157,37 @@ dataset list, and the upload flow as three numbered steps. The navy gradient and
 pastel fill from the design direction are kept as accents on one panel and one row.
 
 **Sync before push.** `git fetch --all`: `origin/main` still at `93704ef`, nothing to merge, nothing switched to team code.
+
+**The Data screen leads with the upload.** Feedback: the screen still felt odd and the
+upload should be shown in the demo. The navy panel repeated the dashboard, so it is now
+one row ("In the forecast now"), the import steps come next, and the sample datasets
+moved to the bottom.
+
+**Sample CSVs are the danger dataset, exported.** The team's `data/sample` CSVs are a
+freelancer's books with no customer funds account, so `data/demo/make_csv.py` writes the
+danger dataset as three CSVs (`data/demo/csv/`, and `web/public/sample-files/` for the
+"Use sample files" button). Uploaded, they give the same 4.3 months and Apr 16, 2027; a
+test asserts that and that both copies match the generator. Biweekly payroll and dated
+bills are written as scheduled transactions because the upload path only infers monthly
+costs.
+
+**"Biggest customer pays late" on data without payouts.** An upload lists expected money
+in as invoices, so a late-payout change there is applied as the same delay for the named
+payer, or the one owed the most (`_fit_data`). This fixes the dead-end suggested question
+noted earlier.
+
+**Sync: merged `origin/main` at `b6c9f98`.** First time main moved. It brings the team's
+CSV loader (`src/data/data_processing.py`, `src/data/recurring.py`), optional
+`day_of_month` and `skip_dates` on bills, and `processing_warnings` in the forecast
+output. Merged cleanly, theirs untouched; all API tests and `make check` pass on the
+merged engine.
+
+**Uploads stay on the adapter for now.** The team's loader was tried on the sample CSVs:
+it adds every account balance together, so customer funds are counted as operating cash
+($4,535,558.58 instead of $349,206.18), and it has no way to tag accounts. That breaks
+the one rule of the product, so the upload path was not switched. Logged for the team in
+`docs/integration-notes.md`.
+
+**`make test` and an empty team tests folder.** Newer Pythons exit with an error when
+`unittest` finds no tests. The target now says so and carries on; real failures still
+fail.

@@ -44,12 +44,18 @@ The numbers below are what the danger dataset produces. `make check` asserts the
 **0:00 Data screen.** Open http://localhost:3000 (the **Data** tab).
 "This is for an early-stage fintech. Two questions: do we have enough operating cash,
 and how long is our runway. Money we hold for customers never counts."
-Point at the current dataset panel (the customer funds account is marked **Not
-counted**), the dataset list, and the upload steps below (three CSVs, row preview, tag
-each account as operating or customer funds).
+Point at the row at the top: what the forecast is running on now, with the customer
+funds account marked **Not counted**.
 
-**0:25 Open the forecast.** The danger dataset ("A held payout and rising vendor fees")
-is already loaded. Click **Open forecast**.
+**0:15 Upload.** In **Import files**, click **Use sample files** (or browse to the three
+files in `data/demo/csv/`). Click **Check files**. The page moves to the review: a
+preview of each file, then the two accounts with a suggested tag. "It read the account
+names and suggested that the FBO account is customer funds. I confirm that, and nothing
+loads until I do." Click **Load and forecast**.
+
+The files are the danger dataset written out as CSV, so the forecast opens on the same
+numbers as the sample. If you would rather skip the upload, click **Open forecast**
+instead and carry on from the next step.
 
 **0:35 The warning.** The dashboard opens on **4.3 months of runway**, status **Urgent**,
 cash runs out **Apr 16, 2027**.
@@ -63,8 +69,9 @@ down.
 that. One large payout is being held until mid January. And the usage-based vendor fees
 are climbing every month." Toggle 30 / 60 / 90 days; the lowest point is marked.
 
-**1:30 Ask.** In the panel on the right, click **What if our processor pays 30 days
-late?**
+**1:30 Ask.** In the panel on the right, click the first suggested question. After the
+upload it reads **What if our biggest customer pays 30 days late?** (on the sample
+dataset, **What if our processor pays 30 days late?**). Both delay Northgate Payments.
 The runway counts down from 4.3 to **2.2 months**, cash-out moves to **Feb 10, 2027**,
 and a second line draws on the chart and drops below zero in the 90-day view.
 "Same forecast, one change. The explanation is written from the forecast's own numbers."
@@ -73,9 +80,12 @@ on why (for example which payments land on the day cash runs short). You can als
 your own question here, such as "what if we drop the office lease" or "push the audit
 out two months".
 
-**2:10 Follow-up.** Click **What if we close a $400k bridge round on Feb 1?**
-Runway goes to **7.1 months**, cash-out **Jul 10, 2027**, and the status chip flips from
-**Urgent** to **Watch**. The panel shows both changes applied.
+**2:10 Follow-up.** Ask **What if we close a $400k bridge round on Feb 1?** After the
+upload, type it; on the sample dataset it is a suggested question. The status chip flips
+from **Urgent** to **Watch** and the panel shows both changes applied. Runway goes to
+**7.6 months**, cash-out **Jul 23, 2027** after the upload, or **7.1 months**, cash-out
+**Jul 10, 2027** on the sample dataset. (The sample also expects the processor's usual
+four days of lateness from its payout history; uploaded files carry no payout history.)
 "Changes stack, so this is the late processor and the bridge together."
 
 **2:40 Reset.** Click **Back to baseline**. Runway returns to 4.3 months, Urgent.
@@ -110,7 +120,10 @@ safe (20.4 months).
   question. They cover the suggested questions and common phrasings, and give the same
   numbers.
 - **Standing in:** the CSV loader. `src/api/adapter.py` maps uploaded CSVs to the
-  forecast's input until the team's loader exists.
+  forecast's input. The team's loader (`src/data/data_processing.py`) is not used yet
+  because it adds customer funds into operating cash. It counts money in only when it is
+  invoiced or scheduled, so the sample CSVs list scheduled payouts 24 months ahead, the
+  same as the sample dataset. `python data/demo/make_csv.py` rewrites them.
 
 To use the model, put `ANTHROPIC_API_KEY=...` in a `.env` file in the repo root (it is
 not committed). `make demo` loads it. http://localhost:8000/health shows `"llm": true`

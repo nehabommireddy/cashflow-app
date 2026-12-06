@@ -48,7 +48,7 @@ api: setup
 
 test: setup
 	@$(BIN)/python -m pytest -p no:cacheprovider src/api/tests -q
-	@$(BIN)/python -m unittest discover -s tests
+	@$(BIN)/python -m unittest discover -s tests; s=$$?; if [ $$s -eq 5 ]; then echo "The team tests folder has no tests yet."; elif [ $$s -ne 0 ]; then exit $$s; fi
 
 check: setup
 	@$(BIN)/python data/demo/verify.py
